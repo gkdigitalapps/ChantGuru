@@ -1,0 +1,180 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		CA0000000000000000000003 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (CA0000000000000000000004 /* App Group */, CA0000000000000000000005 /* Content Group */, CA0000000000000000000006 /* Products */,);
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000004 /* App Group */ = {
+			isa = PBXGroup;
+			children = (CA0000000000000000000007 /* ChantGuruApp.swift */, CA0000000000000000000009 /* LearningSession.swift */, CA000000000000000000000B /* RootView.swift */,);
+			path = "ChantGuru";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000005 /* Content Group */ = {
+			isa = PBXGroup;
+			children = (CA000000000000000000000D /* candidate-segments.json */, CA0000000000000000000020 /* learning-section.json */,);
+			name = "Shared development content";
+			path = "../Content/Development/VishnuSahasranamam/Section01";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (CA000000000000000000000F /* ChantGuru.app */,);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000007 /* ChantGuruApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "ChantGuruApp.swift";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000008 /* ChantGuruApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA0000000000000000000007 /* ChantGuruApp.swift */;
+		};
+		CA0000000000000000000009 /* LearningSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "LearningSession.swift";
+			sourceTree = "<group>";
+		};
+		CA000000000000000000000A /* LearningSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA0000000000000000000009 /* LearningSession.swift */;
+		};
+		CA000000000000000000000B /* RootView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "RootView.swift";
+			sourceTree = "<group>";
+		};
+		CA000000000000000000000C /* RootView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA000000000000000000000B /* RootView.swift */;
+		};
+		CA000000000000000000000D /* candidate-segments.json */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.json";
+			path = "candidate-segments.json";
+			sourceTree = "<group>";
+		};
+		CA000000000000000000000E /* candidate-segments.json in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA000000000000000000000D /* candidate-segments.json */;
+		};
+		CA0000000000000000000020 /* learning-section.json */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.json";
+			path = "learning-section.json";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000021 /* learning-section.json in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA0000000000000000000020 /* learning-section.json */;
+		};
+		CA000000000000000000000F /* ChantGuru.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "ChantGuru.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		CA0000000000000000000010 /* ChantGuruCore package */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "ChantGuruCore";
+		};
+		CA0000000000000000000011 /* ChantGuruCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA0000000000000000000010 /* ChantGuruCore package */;
+			productName = "ChantGuruCore";
+		};
+		CA0000000000000000000012 /* ChantGuruCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = CA0000000000000000000011 /* ChantGuruCore */;
+		};
+		CA0000000000000000000013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CA0000000000000000000008 /* ChantGuruApp.swift in Sources */, CA000000000000000000000A /* LearningSession.swift in Sources */, CA000000000000000000000C /* RootView.swift in Sources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CA0000000000000000000012 /* ChantGuruCore in Frameworks */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CA000000000000000000000E /* candidate-segments.json in Resources */, CA0000000000000000000021 /* learning-section.json in Resources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000000016 /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = { CLANG_ENABLE_MODULES = "YES"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; SDKROOT = "iphoneos"; SWIFT_VERSION = "5.0"; CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = "YES"; ENABLE_USER_SCRIPT_SANDBOXING = "YES"; DEBUG_INFORMATION_FORMAT = "dwarf"; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)",); SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; };
+			name = "Debug";
+		};
+		CA0000000000000000000017 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = { CLANG_ENABLE_MODULES = "YES"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; SDKROOT = "iphoneos"; SWIFT_VERSION = "5.0"; CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = "YES"; ENABLE_USER_SCRIPT_SANDBOXING = "YES"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = "wholemodule"; SWIFT_OPTIMIZATION_LEVEL = "-O"; };
+			name = "Release";
+		};
+		CA0000000000000000000018 /* Target Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = { CODE_SIGN_STYLE = "Automatic"; CURRENT_PROJECT_VERSION = "1"; GENERATE_INFOPLIST_FILE = "YES"; INFOPLIST_KEY_CFBundleDisplayName = "Chant Guru"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES"; INFOPLIST_KEY_UILaunchScreen_Generation = "YES"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); MARKETING_VERSION = "0.1"; PRODUCT_BUNDLE_IDENTIFIER = "com.gkdigitalapps.chantguru"; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = "NO"; SWIFT_EMIT_LOC_STRINGS = "YES"; SWIFT_VERSION = "5.0"; TARGETED_DEVICE_FAMILY = "1,2"; };
+			name = "Debug";
+		};
+		CA0000000000000000000019 /* Target Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = { CODE_SIGN_STYLE = "Automatic"; CURRENT_PROJECT_VERSION = "1"; GENERATE_INFOPLIST_FILE = "YES"; INFOPLIST_KEY_CFBundleDisplayName = "Chant Guru"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES"; INFOPLIST_KEY_UILaunchScreen_Generation = "YES"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); MARKETING_VERSION = "0.1"; PRODUCT_BUNDLE_IDENTIFIER = "com.gkdigitalapps.chantguru"; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = "NO"; SWIFT_EMIT_LOC_STRINGS = "YES"; SWIFT_VERSION = "5.0"; TARGETED_DEVICE_FAMILY = "1,2"; };
+			name = "Release";
+		};
+		CA000000000000000000001A /* Project Config */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (CA0000000000000000000016 /* Project Debug */, CA0000000000000000000017 /* Project Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		CA000000000000000000001B /* Target Config */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (CA0000000000000000000018 /* Target Debug */, CA0000000000000000000019 /* Target Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		CA0000000000000000000002 /* ChantGuru target */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA000000000000000000001B /* Target Config */;
+			buildPhases = (CA0000000000000000000013 /* Sources */, CA0000000000000000000014 /* Frameworks */, CA0000000000000000000015 /* Resources */,);
+			buildRules = ();
+			dependencies = ();
+			name = "ChantGuru";
+			packageProductDependencies = (CA0000000000000000000011 /* ChantGuruCore */,);
+			productName = "ChantGuru";
+			productReference = CA000000000000000000000F /* ChantGuru.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CA0000000000000000000001 /* Project */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = "2600"; LastUpgradeCheck = "2600"; TargetAttributes = { CA0000000000000000000002 = { CreatedOnToolsVersion = "26.3"; }; }; };
+			buildConfigurationList = CA000000000000000000001A /* Project Config */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = ("en", "Base",);
+			mainGroup = CA0000000000000000000003 /* Main Group */;
+			packageReferences = (CA0000000000000000000010 /* ChantGuruCore package */,);
+			productRefGroup = CA0000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (CA0000000000000000000002 /* ChantGuru target */,);
+		};
+	};
+	rootObject = CA0000000000000000000001 /* Project object */;
+}
