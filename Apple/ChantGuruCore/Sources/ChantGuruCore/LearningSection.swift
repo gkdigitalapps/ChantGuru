@@ -114,6 +114,21 @@ public struct LearningSection: Decodable, Sendable {
     public func clip(for item: Item, catalogue: CandidateSection) -> Clip? {
         clip(first: item.firstIndex, last: item.lastIndex, catalogue: catalogue)
     }
+    /// Continuous Chant Along: nil starts with the opening invocation; an
+    /// actual printed sloka starts at its first pada. The end is always the
+    /// end of the supplied recording, keeping any intervening headings.
+    public func continuousClip(startingAtPrintedSloka number: Int?,
+                               catalogue: CandidateSection) -> Clip? {
+        let first: Int
+        if let number {
+            guard let item = sloka(number: number) else { return nil }
+            first = item.firstIndex
+        } else {
+            first = 0
+        }
+        return clip(first: first, last: catalogue.segments.count - 1, catalogue: catalogue)
+    }
+
     /// Range endpoints use printed book numbering; intervening speaker labels and
     /// invocations are included naturally because the recording is continuous.
     public func slokaRange(from firstNumber: Int, through lastNumber: Int,

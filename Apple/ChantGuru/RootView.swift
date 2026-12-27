@@ -80,6 +80,7 @@ struct RootView: View {
                                        description: Text("The private text or recording catalogue could not be loaded."))
             } else {
                 switch page {
+                case .catalogue: CatalogueScreen(session: session)
                 case .learn: LearnScreen(session: session, importAudio: { importing = true })
                 case .chant: ChantScreen(session: session, importAudio: { importing = true })
                 }
@@ -114,18 +115,73 @@ private struct Brand: View {
     }
 }
 
-private struct StotraHeading: View {
-    var showSection = true
+/// Only real, loaded stotras appear here. Learn remains the first-launch
+/// destination; selecting an entry opens the existing learning position.
+@MainActor
+private struct CatalogueScreen: View {
+    @ObservedObject var session: LearningSession
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Vishnu Sahasranamam")
-                .font(.headline.weight(.semibold)).foregroundStyle(Palette.accent)
-            if showSection {
-                Text("పూర్వపీఠికా · Purva Pithika")
-                    .font(.subheadline).foregroundStyle(.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Brand()
+                Text("Catalogue").font(.title2.weight(.semibold))
+                    .foregroundStyle(Palette.accent)
+                ForEach(session.availableStotras) { entry in
+                    let selected = session.selectedStotraID == entry.id
+                    Button { session.chooseStotra(entry.id) } label: {
+                        Surface {
+                            VStack(alignment: .leading, spacing: 12) {
+                                HStack(alignment: .top, spacing: 12) {
+                                    Image(systemName: "book.closed")
+                                        .font(.title2).foregroundStyle(Palette.accent)
+                                        .frame(width: 46, height: 46)
+                                        .background(Palette.soft, in: RoundedRectangle(cornerRadius: 11))
+                                    VStack(alignment: .leading, spacing: 5) {
+                                        Text(entry.title)
+                                            .font(.headline.weight(.semibold))
+                                            .foregroundStyle(Palette.accent)
+                                        Text("\(entry.sectionTitle) · \(entry.recordedSlokas) recorded slokas")
+                                            .font(.subheadline).foregroundStyle(.secondary)
+                                    }
+                                    Spacer(minLength: 4)
+                                    if selected {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .font(.title3).foregroundStyle(Palette.accent)
+                                    }
+                                }
+                                HStack {
+                                    Text(selected ? "Continue learning · Sloka \(session.selectedSlokaNumber)" : "Start learning")
+                                        .font(.subheadline.weight(.medium))
+                                    Spacer(minLength: 4)
+                                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                                }
+                                .foregroundStyle(Palette.accent)
+                                .padding(12).frame(minHeight: 44)
+                                .background(Palette.soft, in: RoundedRectangle(cornerRadius: 10))
+                            }
+                        }.contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
             }
+            .padding(16).frame(maxWidth: 670).frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct StotraHeading: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.headline.weight(.semibold))
+            .foregroundStyle(Palette.accent)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -171,6 +227,8 @@ private struct LearnScreen: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ScaledMetric(relativeTo: .title2) private var verseFontSize: CGFloat = 26
     @State private var showSlokas = false
+    @State private var verseAvailableWidth: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { geometry in
@@ -190,9 +248,7 @@ private struct LearnScreen: View {
             } else {
                 VStack(alignment: .leading, spacing: 10) {
                     compactHeader
-                    ScrollView {
-                        readingArea.padding(.bottom, 4)
-                    }
+                    scrollReading
                     playback
                     compactControls
                 }
@@ -206,37 +262,29 @@ private struct LearnScreen: View {
     private var compactHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
             Brand()
-            StotraHeading(showSection: false)
-            groupBand
+            StotraHeading(title: session.stotraTitle)
             navigation
         }
     }
 
-    // No artificial library or empty decorative panel. A real group controls
-    // the sloka list; when there is only one group it is a plain title.
+    // The wide workspace retains its useful selection sidebar; the selector
+    // is a calendar grid instead of a long list, and the reading area is clear.
     private func wideLayout(width: CGFloat) -> some View {
         VStack(spacing: 13) {
             Brand()
             HStack(alignment: .top, spacing: 18) {
                 VStack(alignment: .leading, spacing: 12) {
-                    StotraHeading(showSection: false)
+                    StotraHeading(title: session.stotraTitle)
                     Divider()
-                    HStack {
-                        Text("Slokas").font(.headline).foregroundStyle(Palette.accent)
-                        Spacer()
-                        Text("\(session.groupSlokas.count)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
-                    }
-                    ScrollViewReader { proxy in
-                        ScrollView {
-                            LazyVStack(spacing: 3) {
-                                ForEach(session.groupSlokas) { item in
-                                    slokaRow(item, compact: true).id(item.id)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 14) {
+                            ForEach(session.groups) { group in
+                                if session.groups.count > 1 {
+                                    Text(group.title).font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(Palette.accent)
                                 }
+                                slokaGrid(group, dismiss: false)
                             }
-                        }
-                        .onAppear { if let id = session.selectedSloka?.id { proxy.scrollTo(id, anchor: .center) } }
-                        .onChange(of: session.selectedSlokaNumber) { _, _ in
-                            if let id = session.selectedSloka?.id { proxy.scrollTo(id, anchor: .center) }
                         }
                     }
                     .frame(maxHeight: .infinity)
@@ -248,12 +296,8 @@ private struct LearnScreen: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: 18))
                 VStack(alignment: .leading, spacing: 12) {
-                    groupBand
                     navigation
-                    ScrollView {
-                        readingArea.padding(.bottom, 4)
-                    }
-                    .frame(maxHeight: .infinity)
+                    scrollReading.frame(maxHeight: .infinity)
                     playback
                     DevelopmentNote()
                 }
@@ -263,32 +307,23 @@ private struct LearnScreen: View {
         .padding(20).frame(maxWidth: 1260).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    @ViewBuilder private var groupBand: some View {
-        if session.groups.count > 1 {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(session.groups) { group in
-                        let active = session.selectedGroup?.id == group.id
-                        Button { session.selectGroup(group) } label: {
-                            Text(group.rangeLabel)
-                                .font(.subheadline.weight(active ? .semibold : .regular))
-                                .padding(.horizontal, 16).frame(minHeight: 44)
-                                .foregroundStyle(active ? Palette.buttonText : Palette.accent)
-                                .background(active ? Palette.button : Palette.soft, in: RoundedRectangle(cornerRadius: 10))
-                        }.buttonStyle(.plain).accessibilityLabel("\(group.title), slokas \(group.rangeLabel)")
-                            .accessibilityAddTraits(active ? .isSelected : [])
-                    }
+    private var scrollReading: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                readingArea.padding(.bottom, 4)
+            }
+            .onChange(of: session.selectedSlokaNumber) { _, _ in
+                if let index = session.selectedSloka?.phrases.first?.segmentIndex {
+                    proxy.scrollTo(index, anchor: .top)
                 }
             }
-        }
-        if let group = session.selectedGroup {
-            HStack(spacing: 5) {
-                Text(group.teluguTitle).font(.subheadline.weight(.medium)).foregroundStyle(Palette.accent)
-                Spacer(minLength: 4)
-                Text("\(group.rangeLabel) · \(group.printedVerseNumbers.count) slokas")
-                    .font(.caption).foregroundStyle(.secondary)
+            .onChange(of: session.activeSegmentIndex) { _, index in
+                guard session.page == .learn, let index else { return }
+                // Nil anchor only moves the scroll viewport if required.
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+                    proxy.scrollTo(index)
+                }
             }
-            .padding(10).background(Palette.soft, in: RoundedRectangle(cornerRadius: 10))
         }
     }
 
@@ -297,24 +332,50 @@ private struct LearnScreen: View {
             if let sloka = session.selectedSloka {
                 Surface {
                     VStack(spacing: 8) {
-                        ForEach(sloka.phrases) { phrase in phraseLine(phrase) }
-                        Text("Tap a word to practise its pada")
+                        let size = fittedVerseFont(for: sloka)
+                        ForEach(sloka.phrases) { phrase in
+                            phraseLine(phrase, fontSize: size).id(phrase.segmentIndex)
+                        }
+                        Text("Tap a word to practice it")
                             .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .background {
+                        GeometryReader { geometry in
+                            Color.clear.preference(key: VerseWidthKey.self, value: geometry.size.width)
+                        }
+                    }
+                    .onPreferenceChange(VerseWidthKey.self) { width in
+                        if width > 0, abs(verseAvailableWidth - width) > 0.5 {
+                            verseAvailableWidth = width
+                        }
                     }
                 }
             }
             if session.selectedWord != nil { practicePanel }
-            else if session.learnMode == .guided {
-                Text("The teacher chants each pada, then pauses for you to repeat.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if session.selectedSlokaNumber >= 7 {
-                Text("Book numbering retained; sloka 6 is absent from this recording.")
-                    .font(.caption2).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
         }
     }
+
+    // Fit the longest pada, then apply the same size to the whole verse.
+    // Large accessibility text is never reduced; narrow widths wrap by word.
+    private func fittedVerseFont(for sloka: LearningSection.Item) -> CGFloat {
+        let base = verseFontSize * (horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize ? 1.24 : 1)
+        guard !dynamicTypeSize.isAccessibilitySize, verseAvailableWidth > 0 else { return base }
+        let minimum = base * 0.82
+        let sizes: [CGFloat] = [base, base * 0.96, base * 0.92, base * 0.88, minimum]
+        for size in sizes {
+            let font = UIFont.systemFont(ofSize: size, weight: .medium)
+            let widest = sloka.phrases.map { phrase -> CGFloat in
+                let words = (phrase.text ?? "").split(whereSeparator: \.isWhitespace)
+                return words.reduce(CGFloat(0)) { sum, word in
+                    sum + (String(word) as NSString).size(withAttributes: [.font: font]).width + 4
+                } + CGFloat(max(0, words.count - 1)) * 3
+            }.max() ?? 0
+            if widest + 5 <= verseAvailableWidth { return size }
+        }
+        return minimum
+    }
+
     private var playback: some View {
         Group {
             if session.hasAudio {
@@ -333,10 +394,9 @@ private struct LearnScreen: View {
                 Text("0.75×").tag(Float(0.75))
                 Text("1×").tag(Float(1))
             }.pickerStyle(.segmented)
-            Text("Repeat").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-            Picker("Repeat", selection: Binding(get: { session.repeatCount }, set: { session.setRepeat($0) })) {
-                ForEach([1, 3, 5, 10], id: \.self) { Text("\($0)×").tag($0) }
-            }.pickerStyle(.segmented)
+            if session.usesLearnerPause {
+                LearnerPauseControl(session: session)
+            }
             if session.selectedWord == nil {
                 Text("Learning mode").font(.caption.weight(.medium)).foregroundStyle(.secondary)
                 ForEach(LearningSession.LearnMode.allCases) { mode in
@@ -363,31 +423,42 @@ private struct LearnScreen: View {
                     ForEach(LearningSession.LearnMode.allCases) { mode in Text(mode.rawValue).tag(mode) }
                 }.pickerStyle(.segmented)
             }
-            HStack(spacing: 10) {
-                Menu {
-                    ForEach([Float(0.5), Float(0.75), Float(1)], id: \.self) { speed in
-                        let label = speed == 0.5 ? "0.5×" : speed == 0.75 ? "0.75×" : "1×"
-                        Button { session.setSpeed(speed) } label: {
-                            if speed == session.speed { Label(label, systemImage: "checkmark") }
-                            else { Text(label) }
-                        }
+            if session.usesLearnerPause {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: 8) {
+                        speedMenu(stacked: true)
+                        LearnerPauseControl(session: session)
                     }
-                } label: {
-                    compactSetting("Speed", session.speedLabel, icon: "speedometer")
-                }
-                Menu {
-                    ForEach([1, 3, 5, 10], id: \.self) { count in
-                        Button { session.setRepeat(count) } label: {
-                            if count == session.repeatCount { Label("\(count)×", systemImage: "checkmark") }
-                            else { Text("\(count)×") }
-                        }
+                } else {
+                    HStack(spacing: 10) {
+                        speedMenu(stacked: true)
+                        LearnerPauseControl(session: session)
                     }
-                } label: {
-                    compactSetting("Repeat", "\(session.repeatCount)×", icon: "repeat")
                 }
+            } else {
+                speedMenu(stacked: false).frame(maxWidth: 220).frame(maxWidth: .infinity)
             }
         }
     }
+
+    private func speedMenu(stacked: Bool) -> some View {
+        Menu {
+            ForEach([Float(0.5), Float(0.75), Float(1)], id: \.self) { speed in
+                let label = speed == 0.5 ? "0.5×" : speed == 0.75 ? "0.75×" : "1×"
+                Button { session.setSpeed(speed) } label: {
+                    if speed == session.speed { Label(label, systemImage: "checkmark") }
+                    else { Text(label) }
+                }
+            }
+        } label: {
+            if stacked {
+                LearningControlTile(title: "Speed", value: session.speedLabel, showsChevron: true)
+            } else {
+                compactSetting("Speed", session.speedLabel, icon: "speedometer")
+            }
+        }
+    }
+
     private func compactSetting(_ title: String, _ value: String, icon: String) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 5) {
@@ -418,10 +489,8 @@ private struct LearnScreen: View {
                 VStack(spacing: 2) {
                     HStack(spacing: 5) {
                         Text("Sloka \(session.selectedSlokaNumber)").font(.title2.weight(.semibold))
-                        Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+                        Image(systemName: "square.grid.3x3").font(.subheadline.weight(.medium))
                     }
-                    Text("\(session.learningPosition) of \(session.slokas.count) recorded")
-                        .font(.caption).foregroundStyle(.secondary)
                 }
                 .frame(minHeight: 44)
                 .foregroundStyle(Palette.accent)
@@ -437,68 +506,74 @@ private struct LearnScreen: View {
                 .background(Palette.soft.opacity(disabled ? 0.4 : 1), in: RoundedRectangle(cornerRadius: 10))
         }.buttonStyle(.plain).disabled(disabled).opacity(disabled ? 0.3 : 1).accessibilityLabel(label)
     }
-    private func slokaRow(_ item: LearningSection.Item, compact: Bool) -> some View {
-        let selected = item.printedVerseNumber == session.selectedSlokaNumber
-        return Button {
-            if let number = item.printedVerseNumber { session.selectSloka(number) }
-            if !compact { showSlokas = false }
-        } label: {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Sloka \(item.printedVerseNumber ?? 0)")
-                        .font(.subheadline.weight(selected ? .semibold : .regular))
-                    Text(item.phrases.first?.text ?? "").font(.caption)
-                        .foregroundStyle(.secondary).lineLimit(1)
+    private func slokaGrid(_ group: LearningSection.LearningGroup, dismiss: Bool) -> some View {
+        let first = group.printedVerseNumbers.first ?? 1
+        let last = group.printedVerseNumbers.last ?? first
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 66 : 44, maximum: 80), spacing: 8)],
+                         spacing: 8) {
+            ForEach(first...last, id: \.self) { number in
+                let available = group.printedVerseNumbers.contains(number)
+                let selected = available && number == session.selectedSlokaNumber
+                Button {
+                    session.selectSloka(number)
+                    if dismiss { showSlokas = false }
+                } label: {
+                    Text("\(number)").font(.headline.monospacedDigit())
+                        .strikethrough(!available)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundStyle(selected ? Palette.buttonText : (available ? Palette.accent : Color.secondary))
+                        .background(selected ? Palette.button : (available ? Palette.soft : Color.secondary.opacity(0.10)),
+                                    in: RoundedRectangle(cornerRadius: 9))
                 }
-                Spacer(minLength: 0)
-                if selected { Image(systemName: "checkmark").font(.caption.weight(.medium)) }
+                .buttonStyle(.plain)
+                .disabled(!available)
+                .accessibilityLabel(available ? "Sloka \(number)" : "Sloka \(number), unavailable")
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
-            .padding(8).frame(minHeight: 44)
-            .foregroundStyle(Palette.accent)
-            .background(selected ? Palette.soft : Color.clear, in: RoundedRectangle(cornerRadius: 9))
-            .contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+        }
     }
+
     private var slokaSheet: some View {
         NavigationStack {
-            List {
-                ForEach(session.groups) { group in
-                    Section(group.title) {
-                        ForEach(session.slokas.filter { item in
-                            guard let number = item.printedVerseNumber else { return false }
-                            return group.printedVerseNumbers.contains(number)
-                        }) { item in slokaRow(item, compact: false) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    ForEach(session.groups) { group in
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(group.title).font(.headline).foregroundStyle(Palette.accent)
+                            slokaGrid(group, dismiss: true)
+                        }
                     }
-                }
+                    if let omitted = session.section?.omittedPrintedVerses, !omitted.isEmpty {
+                        Text("Not in this recording: " + omitted.map(String.init).joined(separator: ", "))
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }.padding(20)
             }
             .navigationTitle("Choose a sloka").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { showSlokas = false } } }
         }
     }
-    private func phraseLine(_ phrase: LearningSection.Phrase) -> some View {
+
+    private func phraseLine(_ phrase: LearningSection.Phrase, fontSize: CGFloat) -> some View {
         let words = (phrase.text ?? "").split(whereSeparator: \.isWhitespace).map(String.init)
         let playing = session.activeSegmentIndex == phrase.segmentIndex
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 3) { wordButtons(words, phrase: phrase) }
-            VStack(spacing: 3) { wordButtons(words, phrase: phrase) }
+        return WordFlowLayout(spacing: 3) {
+            ForEach(Array(words.enumerated()), id: \.offset) { pair in
+                let selected = session.selectedWord?.segmentIndex == phrase.segmentIndex &&
+                    session.selectedWord?.wordIndex == pair.offset
+                Button {
+                    session.selectWord(pair.element, index: pair.offset, phraseIndex: phrase.segmentIndex)
+                } label: {
+                    Text(pair.element).font(.system(size: fontSize, weight: .medium))
+                        .foregroundStyle(Palette.accent).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 2).padding(.vertical, 6).frame(minHeight: 44)
+                        .background(selected ? Palette.selection : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+            }
         }
         .padding(.vertical, 3).frame(maxWidth: .infinity)
         .background(playing ? Palette.soft : Color.clear, in: RoundedRectangle(cornerRadius: 10))
-    }
-    @ViewBuilder
-    private func wordButtons(_ words: [String], phrase: LearningSection.Phrase) -> some View {
-        ForEach(Array(words.enumerated()), id: \.offset) { pair in
-            let selected = session.selectedWord?.segmentIndex == phrase.segmentIndex &&
-                session.selectedWord?.wordIndex == pair.offset
-            Button {
-                session.selectWord(pair.element, index: pair.offset, phraseIndex: phrase.segmentIndex)
-            } label: {
-                Text(pair.element).font(.system(size: verseFontSize * (horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize ? 1.24 : 1), weight: .medium))
-                    .foregroundStyle(Palette.accent).multilineTextAlignment(.center)
-                    .padding(.horizontal, 3).padding(.vertical, 6).frame(minHeight: 44)
-                    .background(selected ? Palette.selection : Color.clear, in: RoundedRectangle(cornerRadius: 8))
-            }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
-        }
     }
     private var practicePanel: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -521,6 +596,158 @@ private struct LearnScreen: View {
     }
 }
 
+private struct VerseWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+/// Keeps the words of a pada on one centered line if they fit. When wrapping
+/// is genuinely necessary, retain as many words as fit rather than stacking
+/// every word vertically, and preserve each word's individual tap action.
+private struct WordFlowLayout: Layout {
+    var spacing: CGFloat = 3
+
+    private struct Row {
+        var entries: [(Int, CGSize)] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func rows(width: CGFloat, subviews: Subviews) -> [Row] {
+        var result: [Row] = []
+        var row = Row()
+        for index in subviews.indices {
+            let ideal = subviews[index].sizeThatFits(.unspecified)
+            let size = ideal.width > width
+                ? subviews[index].sizeThatFits(ProposedViewSize(width: width, height: nil))
+                : ideal
+            let gap = row.entries.isEmpty ? 0 : spacing
+            if !row.entries.isEmpty && row.width + gap + size.width > width + 0.25 {
+                result.append(row)
+                row = Row()
+            }
+            row.width += (row.entries.isEmpty ? 0 : spacing) + size.width
+            row.height = max(row.height, size.height)
+            row.entries.append((index, size))
+        }
+        if !row.entries.isEmpty { result.append(row) }
+        return result
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let natural = subviews.reduce(CGFloat(0)) { $0 + $1.sizeThatFits(.unspecified).width }
+            + CGFloat(max(0, subviews.count - 1)) * spacing
+        let suggested = proposal.width ?? natural
+        let width = max(1, suggested.isFinite ? suggested : natural)
+        let lines = rows(width: width, subviews: subviews)
+        return CGSize(width: width, height: lines.reduce(CGFloat(0)) { $0 + $1.height }
+                      + CGFloat(max(0, lines.count - 1)) * spacing)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(width: max(1, bounds.width), subviews: subviews) {
+            var x = bounds.minX + max(0, (bounds.width - row.width) / 2)
+            for (index, size) in row.entries {
+                subviews[index].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
+                                      anchor: .topLeading,
+                                      proposal: ProposedViewSize(width: size.width, height: size.height))
+                x += size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+}
+
+/// Fixed-size timer tile; a ring and colour distinguish the active turn.
+private struct LearningControlTile: View {
+    let title: String
+    let value: String
+    var showsChevron = false
+    var turnFraction: Double? = nil
+    @ScaledMetric(relativeTo: .subheadline) private var dialSize: CGFloat = 38
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 2) {
+            // Account for both titles even at enlarged type sizes.
+            ZStack {
+                Text("Practice time").hidden().accessibilityHidden(true)
+                Text("Your turn").hidden().accessibilityHidden(true)
+                Text(title)
+            }.font(.caption.weight(.medium))
+            ZStack {
+                if let fraction = turnFraction {
+                    Circle().stroke(Palette.accent.opacity(0.18), lineWidth: 2.5)
+                        .frame(width: dialSize, height: dialSize)
+                    Circle().trim(from: 0, to: CGFloat(fraction))
+                        .stroke(Palette.accent, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .frame(width: dialSize, height: dialSize)
+                }
+                HStack(spacing: 3) {
+                    Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
+                    if showsChevron {
+                        Image(systemName: "chevron.down").font(.caption2.weight(.medium))
+                    }
+                }
+            }.frame(height: dialSize)
+        }
+        .foregroundStyle(Palette.accent)
+        .padding(.vertical, 5)
+        .frame(maxWidth: .infinity, minHeight: 64)
+        .background(turnFraction != nil ? Palette.selection : Palette.soft,
+                    in: RoundedRectangle(cornerRadius: 10))
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: turnFraction != nil)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+@MainActor
+private struct LearnerPauseControl: View {
+    @ObservedObject var session: LearningSession
+
+    private var countdown: LearnerPauseCountdown? {
+        session.isLearnerTurn ? session.learnerCountdown : nil
+    }
+
+    private var tile: some View {
+        LearningControlTile(title: countdown == nil ? "Practice time" : "Your turn",
+                            value: countdown == nil && session.learnerPauseSeconds == 0 ? "Off" :
+                                "\(countdown?.displayedSeconds ?? session.learnerPauseSeconds)s",
+                            showsChevron: !session.isPlaying && countdown == nil,
+                            turnFraction: countdown?.fraction)
+    }
+
+    var body: some View {
+        Group {
+            if session.isPlaying {
+                tile
+            } else {
+                Menu {
+                    ForEach(LearnerPauseCountdown.supportedSeconds, id: \.self) { seconds in
+                        Button { session.setLearnerPauseSeconds(seconds) } label: {
+                            let label = seconds == 0 ? "No pause" : "\(seconds) sec"
+                            if seconds == session.learnerPauseSeconds {
+                                Label(label, systemImage: "checkmark")
+                            } else {
+                                Text(label)
+                            }
+                        }
+                    }
+                } label: { tile }
+                .buttonStyle(.plain)
+            }
+        }
+        .accessibilityLabel(countdown == nil ? "Practice time" : "Your turn to chant")
+        .accessibilityValue(countdown == nil ? (session.learnerPauseSeconds == 0 ? "No pause" : "\(session.learnerPauseSeconds) seconds") :
+            "\(countdown?.displayedSeconds ?? 0) seconds remaining" + (session.isPlaying ? "" : ", paused"))
+        .accessibilityHint(session.isPlaying ? "Pause playback to adjust the duration" : "Choose a pause duration")
+    }
+}
+
 @MainActor
 private struct PlaybackControls: View {
     @ObservedObject var session: LearningSession
@@ -537,7 +764,7 @@ private struct PlaybackControls: View {
             HStack(spacing: 20) {
                 Button { session.restart() } label: {
                     Image(systemName: "backward.end.fill")
-                        .font(.title2).frame(width: 44, height: 44)
+                        .font(.title2).frame(width: session.page == .learn ? 78 : 44, height: 44)
                 }.accessibilityLabel("Restart selection")
                 Button(action: action) {
                     Image(systemName: session.isPlaying ? "pause.fill" : "play.fill")
@@ -555,15 +782,29 @@ private struct PlaybackControls: View {
                     }.accessibilityLabel(session.chantLoop ? "Turn off repeat" : "Repeat selection")
                         .accessibilityAddTraits(session.chantLoop ? .isSelected : [])
                 } else {
-                    // The third position stays empty rather than adding a second redundant mode control.
-                    Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+                    Menu {
+                        ForEach([1, 3, 5, 10], id: \.self) { count in
+                            Button { session.setRepeat(count) } label: {
+                                let label = count == 1 ? "Off (play once)" : "\(count) times"
+                                if count == session.repeatCount { Label(label, systemImage: "checkmark") }
+                                else { Text(label) }
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "repeat").font(.title3.weight(.medium))
+                            Text(session.repeatCount == 1 ? "Off" : "\(session.repeatCount)×")
+                                .font(.subheadline.weight(.semibold)).monospacedDigit()
+                        }
+                        .frame(width: 78, height: 44)
+                        .foregroundStyle(session.repeatCount == 1 ? Palette.accent : Palette.buttonText)
+                        .background(session.repeatCount == 1 ? Palette.soft : Palette.button,
+                                    in: RoundedRectangle(cornerRadius: 10))
+                    }
+                    .accessibilityLabel("Repeat")
+                    .accessibilityValue(session.repeatCount == 1 ? "Off, play once" : "\(session.repeatCount) times")
                 }
             }.buttonStyle(.plain).foregroundStyle(Palette.accent)
-            if session.isLearnerTurn {
-                Text("Your turn · repeat the pada")
-                    .font(.subheadline.weight(.medium)).foregroundStyle(Palette.accent)
-                    .accessibilityLabel("Your turn to chant")
-            }
         }.padding(.horizontal, 4)
     }
 }
@@ -572,55 +813,109 @@ private struct PlaybackControls: View {
 private struct ChantScreen: View {
     @ObservedObject var session: LearningSession
     let importAudio: () -> Void
-    @State private var showRange = false
+    @State private var showStart = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         VStack(spacing: 12) {
             Brand()
-            StotraHeading()
+            StotraHeading(title: session.stotraTitle)
             Button {
                 session.pause()
-                showRange = true
+                showStart = true
             } label: {
-                HStack {
-                    Image(systemName: "list.bullet.rectangle").font(.title3)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(session.chantLabel).font(.headline)
-                        Text("\(session.chantSlokaCount) slokas selected").font(.caption)
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Start at").font(.caption.weight(.medium))
+                        Text(session.chantStartLabel).font(.headline)
                     }
-                    Spacer()
-                    Image(systemName: "chevron.down").font(.subheadline)
+                    Spacer(minLength: 8)
+                    Image(systemName: "square.grid.3x3").font(.title2.weight(.medium))
                 }
                 .foregroundStyle(Palette.accent)
-                .padding(13).background(Palette.soft, in: RoundedRectangle(cornerRadius: 13))
-            }.buttonStyle(.plain)
+                .padding(12).frame(minHeight: 44)
+                .background(Palette.soft, in: RoundedRectangle(cornerRadius: 13))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Choose starting sloka, current \(session.chantStartLabel)")
+
+            Text("Tap a sloka to start chanting there.")
+                .font(.caption).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 18) {
+                    LazyVStack(alignment: .leading, spacing: 15) {
                         ForEach(session.chantItems) { item in
-                            chantItem(item).id(item.id)
+                            selectableItem(item).id(item.id)
                         }
                     }.padding(14)
                 }
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: 18))
-                .onChange(of: session.activeItemID) { _, new in
-                    if let id = new { withAnimation(.easeInOut(duration: 0.25)) { proxy.scrollTo(id, anchor: .top) } }
+                .onAppear {
+                    if let id = session.chantStartItemID { proxy.scrollTo(id, anchor: .top) }
                 }
-                .onChange(of: session.chantItems.map(\.id)) { _, ids in
-                    if let id = ids.first { proxy.scrollTo(id, anchor: .top) }
+                .onChange(of: session.page) { _, page in
+                    if page == .chant, let id = session.chantStartItemID {
+                        proxy.scrollTo(id, anchor: .top)
+                    }
+                }
+                .onChange(of: session.chantStartRevision) { _, _ in
+                    if session.page == .chant, let id = session.chantStartItemID {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                            proxy.scrollTo(id, anchor: .top)
+                        }
+                    }
+                }
+                .onChange(of: session.activeItemID) { _, new in
+                    if session.page == .chant, let id = new {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                            proxy.scrollTo(id, anchor: .top)
+                        }
+                    }
                 }
             }
             if session.hasAudio { PlaybackControls(session: session, action: session.toggleChantPlayback) }
             else { AudioImportNotice(action: importAudio) }
-            Text("Pada highlighting · printed sloka 6 omitted")
-                .font(.caption2).foregroundStyle(.secondary)
         }
         .padding(16).frame(maxWidth: 740).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .sheet(isPresented: $showRange) { rangeSheet }
+        .sheet(isPresented: $showStart) { startSheet }
     }
+
+    @ViewBuilder
+    private func selectableItem(_ item: LearningSection.Item) -> some View {
+        if let number = item.printedVerseNumber {
+            Button {
+                session.startChant(from: number)
+            } label: {
+                chantItem(item).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Start chanting from sloka \(number)")
+        } else if item.kind == "opening" {
+            Button {
+                session.startChant(from: nil)
+            } label: { chantItem(item).contentShape(Rectangle()) }
+            .buttonStyle(.plain)
+            .accessibilityHint("Start from the beginning")
+        } else {
+            chantItem(item)
+        }
+    }
+
     private func chantItem(_ item: LearningSection.Item) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             if let number = item.printedVerseNumber {
-                Text("శ్లోకం \(number)").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                HStack {
+                    Text("శ్లోకం \(number)").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                    Spacer()
+                    if number == session.chantStartNumber {
+                        Label("Start", systemImage: "play.circle")
+                            .font(.caption.weight(.medium)).foregroundStyle(Palette.accent)
+                    }
+                }
             }
             ForEach(item.phrases) { phrase in
                 Text(phrase.text ?? "Opening invocation (audio only)")
@@ -636,37 +931,72 @@ private struct ChantScreen: View {
         .padding(.bottom, 7)
         .overlay(alignment: .bottom) { Divider() }
     }
-    private var rangeSheet: some View {
+
+    private func chooseStart(_ number: Int?) {
+        showStart = false
+        session.startChant(from: number)
+    }
+
+    private var startSheet: some View {
         NavigationStack {
-            Form {
-                Section {
-                    Picker("What to chant", selection: Binding(get: { session.chantMode }, set: { session.setChantMode($0) })) {
-                        ForEach(LearningSession.ChantMode.allCases) { mode in Text(mode.rawValue).tag(mode) }
-                    }.pickerStyle(.inline)
-                }
-                if session.chantMode == .single {
-                    Section("Sloka") {
-                        Picker("Number", selection: Binding(get: { session.chantSingle }, set: { session.setChantSingle($0) })) {
-                            ForEach(session.printedNumbers, id: \.self) { Text("Sloka \($0)").tag($0) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Button { chooseStart(nil) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "play.circle")
+                            Text("Beginning").font(.headline)
+                            Spacer()
+                            if session.chantStartNumber == nil { Image(systemName: "checkmark") }
+                        }
+                        .foregroundStyle(session.chantStartNumber == nil ? Palette.buttonText : Palette.accent)
+                        .padding(12).frame(minHeight: 44)
+                        .background(session.chantStartNumber == nil ? Palette.button : Palette.soft,
+                                    in: RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(session.chantStartNumber == nil ? .isSelected : [])
+                    ForEach(session.groups) { group in
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(group.title).font(.headline).foregroundStyle(Palette.accent)
+                            startGrid(group)
                         }
                     }
-                } else if session.chantMode == .range {
-                    Section("Printed sloka numbers") {
-                        Picker("From", selection: Binding(get: { session.chantFrom }, set: { session.setChantFrom($0) })) {
-                            ForEach(session.printedNumbers, id: \.self) { Text("\($0)").tag($0) }
-                        }
-                        Picker("To", selection: Binding(get: { session.chantTo }, set: { session.setChantTo($0) })) {
-                            ForEach(session.printedNumbers.filter { $0 >= session.chantFrom }, id: \.self) { Text("\($0)").tag($0) }
-                        }
+                    if let omitted = session.section?.omittedPrintedVerses, !omitted.isEmpty {
+                        Text("Not in this recording: " + omitted.map(String.init).joined(separator: ", "))
+                            .font(.footnote).foregroundStyle(.secondary)
                     }
-                }
-                Section { Text("\(session.chantSlokaCount) slokas · \(formatTime(session.chantClip?.durationMs ?? 0))") }
-                Section { Text("Printed sloka 6 is not in the recording. All slokas includes the opening invocation and speaker introductions.") }
-                    .font(.footnote).foregroundStyle(.secondary)
+                }.padding(20)
             }
-            .navigationTitle("Choose chant range")
+            .navigationTitle("Start chanting from")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showRange = false } } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { showStart = false } }
+            }
+        }
+    }
+
+    private func startGrid(_ group: LearningSection.LearningGroup) -> some View {
+        let first = group.printedVerseNumbers.first ?? 1
+        let last = group.printedVerseNumbers.last ?? first
+        return LazyVGrid(columns: [
+            GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 66 : 44, maximum: 80), spacing: 8)
+        ], spacing: 8) {
+            ForEach(first...last, id: \.self) { number in
+                let available = group.printedVerseNumbers.contains(number)
+                let selected = available && number == session.chantStartNumber
+                Button { chooseStart(number) } label: {
+                    Text("\(number)").font(.headline.monospacedDigit())
+                        .strikethrough(!available)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundStyle(selected ? Palette.buttonText : (available ? Palette.accent : Color.secondary))
+                        .background(selected ? Palette.button : (available ? Palette.soft : Color.secondary.opacity(0.10)),
+                                    in: RoundedRectangle(cornerRadius: 9))
+                }
+                .buttonStyle(.plain)
+                .disabled(!available)
+                .accessibilityLabel(available ? "Start from sloka \(number)" : "Sloka \(number), unavailable")
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
         }
     }
 }

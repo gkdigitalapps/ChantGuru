@@ -9,10 +9,11 @@ import ChantGuruCore
 @MainActor
 final class LearningSession: ObservableObject {
     enum Page: String, CaseIterable, Identifiable {
-        case learn = "Learn", chant = "Chant Along"
+        case catalogue = "Catalogue", learn = "Learn", chant = "Chant Along"
         var id: String { rawValue }
         var icon: String {
             switch self {
+            case .catalogue: return "books.vertical"
             case .learn: return "book"
             case .chant: return "headphones"
             }
@@ -22,9 +23,13 @@ final class LearningSession: ObservableObject {
         case whole = "Full sloka", guided = "Pada by pada"
         var id: String { rawValue }
     }
-    enum ChantMode: String, CaseIterable, Identifiable {
-        case all = "All slokas", single = "Single sloka", range = "Selected range"
-        var id: String { rawValue }
+    /// A catalogue entry represents content actually loaded by this build,
+    /// never a placeholder for an unavailable recording.
+    struct StotraEntry: Identifiable {
+        let id: String
+        let title: String
+        let sectionTitle: String
+        let recordedSlokas: Int
     }
     struct WordSelection: Equatable {
         let segmentIndex: Int
@@ -44,6 +49,8 @@ final class LearningSession: ObservableObject {
     @Published private(set) var positionMs = 0
     @Published private(set) var isPlaying = false
     @Published private(set) var isLearnerTurn = false
+    @Published private(set) var learnerPauseSeconds = LearnerPauseCountdown.defaultSeconds
+    @Published private(set) var learnerCountdown: LearnerPauseCountdown?
     @Published private(set) var hasAudio = false
     @Published private(set) var message: String?
     @Published private(set) var learnMode: LearnMode = .whole
@@ -51,27 +58,21 @@ final class LearningSession: ObservableObject {
     @Published private(set) var selectedWord: WordSelection?
     @Published private(set) var repeatCount = 1
     @Published private(set) var practiceGap = true
-    @Published private(set) var chantMode: ChantMode = .all
-    @Published private(set) var chantFrom = 1
-    @Published private(set) var chantTo = 1
-    @Published private(set) var chantSingle = 1
+    // nil = beginning of recording, including the opening invocation.
+    // Start choice is session-only, independent of saved Learn progress.
+    @Published private(set) var chantStartNumber: Int?
+    @Published private(set) var chantStartRevision = 0
     @Published private(set) var chantLoop = false
 
     private var player: AVAudioPlayer?
     private var plan: Plan?
     private var clipIndex = 0
-    private var gapUntil: Date?
-    private var gapRemaining: TimeInterval?
     private let defaults = UserDefaults.standard
     private let slokaKey = "chantguru.section01.last-sloka"
     private let speedKey = "chantguru.learn.speed"
     private let repeatKey = "chantguru.learn.repeat"
     private let learnModeKey = "chantguru.learn.mode"
     private let practiceGapKey = "chantguru.learn.practice-gap"
-    private let chantModeKey = "chantguru.section01.chant-mode"
-    private let chantFromKey = "chantguru.section01.chant-from"
-    private let chantToKey = "chantguru.section01.chant-to"
-    private let chantSingleKey = "chantguru.section01.chant-single"
     private let fileManager = FileManager.default
 
     init() {
@@ -84,22 +85,11 @@ final class LearningSession: ObservableObject {
             let learning = try LearningSection.decode(Data(contentsOf: content), catalogue: decoded)
             catalogue = decoded
             section = learning
+            learnerPauseSeconds = LearnerPauseCountdown.validatedSeconds(
+                defaults.object(forKey: LearnerPauseCountdown.preferenceKey(stotraID: learning.stotraId)) as? Int
+            )
             let stored = defaults.integer(forKey: slokaKey)
             selectedSlokaNumber = learning.sloka(number: stored)?.printedVerseNumber ?? learning.slokas.first?.printedVerseNumber ?? 1
-            chantSingle = selectedSlokaNumber
-            chantFrom = learning.slokas.first?.printedVerseNumber ?? 1
-            chantTo = learning.slokas.last?.printedVerseNumber ?? 1
-            if let savedMode = defaults.string(forKey: chantModeKey).flatMap(ChantMode.init(rawValue:)) {
-                chantMode = savedMode
-            }
-            let from = defaults.integer(forKey: chantFromKey)
-            let to = defaults.integer(forKey: chantToKey)
-            let single = defaults.integer(forKey: chantSingleKey)
-            if learning.sloka(number: from) != nil, learning.sloka(number: to) != nil, to >= from {
-                chantFrom = from
-                chantTo = to
-            }
-            if learning.sloka(number: single) != nil { chantSingle = single }
             let savedSpeed = defaults.float(forKey: speedKey)
             if [Float(0.5), Float(0.75), Float(1.0)].contains(savedSpeed) { speed = savedSpeed }
             let savedRepeat = defaults.integer(forKey: repeatKey)
@@ -114,6 +104,23 @@ final class LearningSession: ObservableObject {
         } catch {
             message = error.localizedDescription
         }
+    }
+
+    var selectedStotraID: String? { section?.stotraId }
+    var stotraTitle: String {
+        // Section metadata carries the section title; this identifies the
+        // currently supported stotra. Future content needs its own metadata.
+        section?.stotraId == "vishnu-sahasranamam" ? "Vishnu Sahasranamam" : (section?.stotraId ?? "")
+    }
+    var availableStotras: [StotraEntry] {
+        guard let section else { return [] }
+        return [StotraEntry(id: section.stotraId, title: stotraTitle,
+                            sectionTitle: section.title, recordedSlokas: section.slokas.count)]
+    }
+    func chooseStotra(_ id: String) {
+        guard id == selectedStotraID else { return }
+        // Retain the already saved sloka and all learning preferences.
+        changePage(to: .learn)
     }
 
     var slokas: [LearningSection.Item] { section?.slokas ?? [] }
@@ -132,6 +139,24 @@ final class LearningSession: ObservableObject {
     func selectGroup(_ group: LearningSection.LearningGroup) {
         if let first = group.printedVerseNumbers.first { selectSloka(first) }
     }
+    var usesLearnerPause: Bool {
+        selectedWord != nil ? practiceGap : learnMode == .guided
+    }
+
+    /// Changes are allowed only when playback is paused or stopped.
+    /// If paused during a learner turn, start the chosen interval paused.
+    func setLearnerPauseSeconds(_ seconds: Int) {
+        guard page == .learn, !isPlaying, LearnerPauseCountdown.supportedSeconds.contains(seconds),
+              let section else { return }
+        guard learnerPauseSeconds != seconds else { return }
+        learnerPauseSeconds = seconds
+        defaults.set(seconds, forKey: LearnerPauseCountdown.preferenceKey(stotraID: section.stotraId))
+        if isLearnerTurn {
+            learnerCountdown = seconds == 0 ? nil : LearnerPauseCountdown(seconds: seconds,
+                now: ProcessInfo.processInfo.systemUptime, running: false)
+        }
+    }
+
     var speedLabel: String {
         if speed == 0.5 { return "0.5×" }
         if speed == 0.75 { return "0.75×" }
@@ -152,23 +177,18 @@ final class LearningSession: ObservableObject {
     }
     var chantClip: LearningSection.Clip? {
         guard let section, let catalogue else { return nil }
-        switch chantMode {
-        case .all: return section.clip(first: 0, last: catalogue.segments.count - 1, catalogue: catalogue)
-        case .single: return section.slokaRange(from: chantSingle, through: chantSingle, catalogue: catalogue)
-        case .range: return section.slokaRange(from: chantFrom, through: chantTo, catalogue: catalogue)
-        }
+        return section.continuousClip(startingAtPrintedSloka: chantStartNumber, catalogue: catalogue)
     }
-    var chantItems: [LearningSection.Item] {
-        guard let section, let clip = chantClip else { return [] }
-        return section.items.filter { $0.firstIndex >= clip.firstIndex && $0.lastIndex <= clip.lastIndex }
+    // Always show the complete reading text so that one can jump backward
+    // or forward; only the playback clip is narrowed to the chosen start.
+    var chantItems: [LearningSection.Item] { section?.items ?? [] }
+    var chantStartItemID: String? {
+        if let number = chantStartNumber { return section?.sloka(number: number)?.id }
+        return section?.items.first?.id
     }
-    var chantSlokaCount: Int { chantItems.filter(\.isSloka).count }
-    var chantLabel: String {
-        switch chantMode {
-        case .all: return "All slokas"
-        case .single: return "Sloka \(chantSingle)"
-        case .range: return "Slokas \(chantFrom)–\(chantTo)"
-        }
+    var chantStartLabel: String {
+        if let number = chantStartNumber { return "Sloka \(number)" }
+        return "Beginning"
     }
     var activeSegmentIndex: Int? {
         guard let plan, plan.clips.indices.contains(clipIndex) else { return nil }
@@ -183,8 +203,11 @@ final class LearningSession: ObservableObject {
         return section?.item(containing: index)?.id
     }
     var currentClip: LearningSection.Clip? {
-        if page == .chant { return chantClip }
-        return practiceClip ?? learnClip
+        switch page {
+        case .catalogue: return nil
+        case .chant: return chantClip
+        case .learn: return practiceClip ?? learnClip
+        }
     }
     var relativePositionMs: Int {
         guard let clip = currentClip else { return 0 }
@@ -255,34 +278,18 @@ final class LearningSession: ObservableObject {
         defaults.set(enabled, forKey: practiceGapKey)
         seek(to: currentClip?.startMs ?? 0)
     }
-    func setChantMode(_ mode: ChantMode) {
+    /// Select a start position and begin uninterrupted playback to the end.
+    /// The currently loaded teacher recording and Learn bookmark are untouched.
+    func startChant(from number: Int?) {
+        guard page == .chant, let catalogue, let section,
+              let clip = section.continuousClip(startingAtPrintedSloka: number, catalogue: catalogue) else { return }
         resetPlayback()
-        chantMode = mode
-        defaults.set(mode.rawValue, forKey: chantModeKey)
-        seek(to: chantClip?.startMs ?? 0)
-    }
-    func setChantSingle(_ number: Int) {
-        guard printedNumbers.contains(number) else { return }
-        resetPlayback()
-        chantSingle = number
-        defaults.set(number, forKey: chantSingleKey)
-        seek(to: chantClip?.startMs ?? 0)
-    }
-    func setChantFrom(_ number: Int) {
-        guard printedNumbers.contains(number) else { return }
-        resetPlayback()
-        chantFrom = number
-        if chantTo < number { chantTo = number }
-        defaults.set(chantFrom, forKey: chantFromKey)
-        defaults.set(chantTo, forKey: chantToKey)
-        seek(to: chantClip?.startMs ?? 0)
-    }
-    func setChantTo(_ number: Int) {
-        guard printedNumbers.contains(number), number >= chantFrom else { return }
-        resetPlayback()
-        chantTo = number
-        defaults.set(number, forKey: chantToKey)
-        seek(to: chantClip?.startMs ?? 0)
+        chantStartNumber = number
+        chantStartRevision += 1
+        seek(to: clip.startMs)
+        if hasAudio {
+            begin(Plan(clips: [clip], learnerGap: false, looping: chantLoop))
+        }
     }
     func setChantLoop(_ enabled: Bool) {
         chantLoop = enabled
@@ -334,8 +341,7 @@ final class LearningSession: ObservableObject {
     private func startClip() {
         guard let plan, plan.clips.indices.contains(clipIndex) else { resetPlayback(); return }
         isLearnerTurn = false
-        gapUntil = nil
-        gapRemaining = nil
+        learnerCountdown = nil
         seek(to: plan.clips[clipIndex].startMs)
         startAudio()
     }
@@ -350,9 +356,9 @@ final class LearningSession: ObservableObject {
         } catch { resetPlayback(); report(error) }
     }
     func pause() {
-        if let until = gapUntil {
-            gapRemaining = max(0, until.timeIntervalSinceNow)
-            gapUntil = nil
+        if var countdown = learnerCountdown {
+            countdown.pause(now: ProcessInfo.processInfo.systemUptime)
+            learnerCountdown = countdown
         }
         player?.pause()
         isPlaying = false
@@ -360,8 +366,10 @@ final class LearningSession: ObservableObject {
     private func resume() {
         guard plan != nil else { return }
         if isLearnerTurn {
-            gapUntil = Date().addingTimeInterval(gapRemaining ?? 0)
-            gapRemaining = nil
+            if learnerPauseSeconds == 0 { advanceClip(); return }
+            guard var countdown = learnerCountdown else { resetPlayback(); return }
+            countdown.resume(now: ProcessInfo.processInfo.systemUptime)
+            learnerCountdown = countdown
             isPlaying = true
         } else { startAudio() }
     }
@@ -371,8 +379,7 @@ final class LearningSession: ObservableObject {
         isLearnerTurn = false
         plan = nil
         clipIndex = 0
-        gapUntil = nil
-        gapRemaining = nil
+        learnerCountdown = nil
     }
     private func advanceClip() {
         guard let plan else { resetPlayback(); return }
@@ -391,7 +398,13 @@ final class LearningSession: ObservableObject {
     func tick() {
         guard let plan, isPlaying, let player, plan.clips.indices.contains(clipIndex) else { return }
         if isLearnerTurn {
-            if let until = gapUntil, Date() >= until { advanceClip() }
+            guard var countdown = learnerCountdown else { resetPlayback(); return }
+            countdown.update(now: ProcessInfo.processInfo.systemUptime)
+            if countdown.remaining <= 0 {
+                advanceClip()
+            } else {
+                learnerCountdown = countdown
+            }
             return
         }
         let clip = plan.clips[clipIndex]
@@ -400,9 +413,10 @@ final class LearningSession: ObservableObject {
         if time >= clip.endMs || !player.isPlaying {
             player.pause()
             seek(to: clip.endMs)
-            if plan.learnerGap {
+            if LearnerPauseCountdown.shouldWait(learnerGap: plan.learnerGap, seconds: learnerPauseSeconds) {
+                learnerCountdown = LearnerPauseCountdown(seconds: learnerPauseSeconds,
+                    now: ProcessInfo.processInfo.systemUptime)
                 isLearnerTurn = true
-                gapUntil = Date().addingTimeInterval(Double(clip.durationMs) / (1000 * Double(speed)))
             } else { advanceClip() }
         } else if positionMs != time { positionMs = time }
     }

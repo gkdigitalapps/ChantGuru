@@ -44,6 +44,28 @@ final class LearningSectionTests: XCTestCase {
         XCTAssertNil(t.slokaRange(from: 15, through: 10, catalogue: a))
         XCTAssertNil(t.clip(first: -1, last: 88, catalogue: a))
     }
+    func testContinuousChantStartsAnywhereAndRunsToRecordingEnd() throws {
+        let (audio, section) = try load()
+        let beginning = try XCTUnwrap(section.continuousClip(startingAtPrintedSloka: nil, catalogue: audio))
+        XCTAssertEqual(beginning.firstIndex, 0)
+        XCTAssertEqual(beginning.lastIndex, 88)
+        XCTAssertEqual(beginning.startMs, 0)
+        XCTAssertEqual(beginning.endMs, audio.audio.decodedEditDurationMs)
+
+        // Every available printed number starts at its own first pada and
+        // continues to the recording end, including intervening invocations.
+        for item in section.slokas {
+            let number = try XCTUnwrap(item.printedVerseNumber)
+            let clip = try XCTUnwrap(section.continuousClip(startingAtPrintedSloka: number, catalogue: audio))
+            XCTAssertEqual(clip.firstIndex, item.firstIndex)
+            XCTAssertEqual(clip.startMs, audio.segments[item.firstIndex].startMs)
+            XCTAssertEqual(clip.lastIndex, beginning.lastIndex)
+            XCTAssertEqual(clip.endMs, beginning.endMs)
+        }
+        XCTAssertNil(section.continuousClip(startingAtPrintedSloka: 6, catalogue: audio))
+        XCTAssertNil(section.continuousClip(startingAtPrintedSloka: 23, catalogue: audio))
+    }
+
     func testRejectClaimOfWordTiming() throws {
         let (a, _) = try load()
         var json = try XCTUnwrap(JSONSerialization.jsonObject(with: fixture("learning-section.json")) as? [String: Any])
