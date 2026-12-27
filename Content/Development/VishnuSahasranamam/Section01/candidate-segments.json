@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-01",
+  "alignmentStatus": "acoustic-candidate",
+  "audio": {
+    "assetName": "Section 01 - Teacher Only.mp3",
+    "sha256": "1ed6341f24f5c011ef921bb5ce31916dbe6b58bf8415dcb5f4307a0f0cff7a51",
+    "byteCount": 6493911,
+    "containerDurationMs": 270550,
+    "decodedEditDurationMs": 270501,
+    "crossfadeMs": 35,
+    "distributionRightsVerified": false
+  },
+  "transcriptStatus": "not-yet-verified",
+  "segmentCount": 89,
+  "segments": [
+    {
+      "segmentId": "s01-a000",
+      "index": 0,
+      "kind": "opening-invocation-candidate",
+      "startMs": 0,
+      "endMs": 2780,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a001",
+      "index": 1,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 2745,
+      "endMs": 5525,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a002",
+      "index": 2,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 5490,
+      "endMs": 8210,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a003",
+      "index": 3,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 8175,
+      "endMs": 10915,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a004",
+      "index": 4,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 10880,
+      "endMs": 13880,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a005",
+      "index": 5,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 13845,
+      "endMs": 17185,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a006",
+      "index": 6,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 17150,
+      "endMs": 20430,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a007",
+      "index": 7,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 20395,
+      "endMs": 23335,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a008",
+      "index": 8,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 23300,
+      "endMs": 26100,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a009",
+      "index": 9,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 26065,
+      "endMs": 29165,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a010",
+      "index": 10,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 29130,
+      "endMs": 32350,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a011",
+      "index": 11,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 32315,
+      "endMs": 35415,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a012",
+      "index": 12,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 35380,
+      "endMs": 38440,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a013",
+      "index": 13,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 38405,
+      "endMs": 41165,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a014",
+      "index": 14,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 41130,
+      "endMs": 44110,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a015",
+      "index": 15,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 44075,
+      "endMs": 46835,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a016",
+      "index": 16,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 46800,
+      "endMs": 49820,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a017",
+      "index": 17,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 49785,
+      "endMs": 52785,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a018",
+      "index": 18,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 52750,
+      "endMs": 56090,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a019",
+      "index": 19,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 56055,
+      "endMs": 58875,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a020",
+      "index": 20,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 58840,
+      "endMs": 61920,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a021",
+      "index": 21,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 61885,
+      "endMs": 66085,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a022",
+      "index": 22,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 66050,
+      "endMs": 69530,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a023",
+      "index": 23,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 69495,
+      "endMs": 72675,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a024",
+      "index": 24,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 72640,
+      "endMs": 75320,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a025",
+      "index": 25,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 75285,
+      "endMs": 78345,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a026",
+      "index": 26,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 78310,
+      "endMs": 81390,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a027",
+      "index": 27,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 81355,
+      "endMs": 84015,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a028",
+      "index": 28,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 83980,
+      "endMs": 87220,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a029",
+      "index": 29,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 87185,
+      "endMs": 90765,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a030",
+      "index": 30,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 90730,
+      "endMs": 93670,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a031",
+      "index": 31,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 93635,
+      "endMs": 97055,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a032",
+      "index": 32,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 97020,
+      "endMs": 100620,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a033",
+      "index": 33,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 100585,
+      "endMs": 103125,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a034",
+      "index": 34,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 103090,
+      "endMs": 106030,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a035",
+      "index": 35,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 105995,
+      "endMs": 109355,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a036",
+      "index": 36,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 109320,
+      "endMs": 112420,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a037",
+      "index": 37,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 112385,
+      "endMs": 115305,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a038",
+      "index": 38,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 115270,
+      "endMs": 118150,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a039",
+      "index": 39,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 118115,
+      "endMs": 120835,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a040",
+      "index": 40,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 120800,
+      "endMs": 123340,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a041",
+      "index": 41,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 123305,
+      "endMs": 126465,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a042",
+      "index": 42,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 126430,
+      "endMs": 129310,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a043",
+      "index": 43,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 129275,
+      "endMs": 132715,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a044",
+      "index": 44,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 132680,
+      "endMs": 135660,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a045",
+      "index": 45,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 135626,
+      "endMs": 138386,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a046",
+      "index": 46,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 138351,
+      "endMs": 141251,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a047",
+      "index": 47,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 141216,
+      "endMs": 144956,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a048",
+      "index": 48,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 144921,
+      "endMs": 148261,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a049",
+      "index": 49,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 148226,
+      "endMs": 151446,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a050",
+      "index": 50,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 151411,
+      "endMs": 154891,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a051",
+      "index": 51,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 154856,
+      "endMs": 158116,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a052",
+      "index": 52,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 158081,
+      "endMs": 161041,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a053",
+      "index": 53,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 161006,
+      "endMs": 164186,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a054",
+      "index": 54,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 164151,
+      "endMs": 166951,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a055",
+      "index": 55,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 166916,
+      "endMs": 170476,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a056",
+      "index": 56,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 170441,
+      "endMs": 173521,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a057",
+      "index": 57,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 173486,
+      "endMs": 176226,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a058",
+      "index": 58,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 176191,
+      "endMs": 178871,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a059",
+      "index": 59,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 178836,
+      "endMs": 181476,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a060",
+      "index": 60,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 181441,
+      "endMs": 184301,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a061",
+      "index": 61,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 184266,
+      "endMs": 187586,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a062",
+      "index": 62,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 187551,
+      "endMs": 190811,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a063",
+      "index": 63,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 190776,
+      "endMs": 193836,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a064",
+      "index": 64,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 193801,
+      "endMs": 197501,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a065",
+      "index": 65,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 197466,
+      "endMs": 200486,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a066",
+      "index": 66,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 200451,
+      "endMs": 203451,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a067",
+      "index": 67,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 203416,
+      "endMs": 206656,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a068",
+      "index": 68,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 206621,
+      "endMs": 209341,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a069",
+      "index": 69,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 209306,
+      "endMs": 212266,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a070",
+      "index": 70,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 212231,
+      "endMs": 215391,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a071",
+      "index": 71,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 215356,
+      "endMs": 218576,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a072",
+      "index": 72,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 218541,
+      "endMs": 221341,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a073",
+      "index": 73,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 221306,
+      "endMs": 224426,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a074",
+      "index": 74,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 224391,
+      "endMs": 227431,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a075",
+      "index": 75,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 227396,
+      "endMs": 229996,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a076",
+      "index": 76,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 229961,
+      "endMs": 233241,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a077",
+      "index": 77,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 233206,
+      "endMs": 236486,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a078",
+      "index": 78,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 236451,
+      "endMs": 239651,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a079",
+      "index": 79,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 239616,
+      "endMs": 243036,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a080",
+      "index": 80,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 243001,
+      "endMs": 246061,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a081",
+      "index": 81,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 246026,
+      "endMs": 249306,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a082",
+      "index": 82,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 249271,
+      "endMs": 252171,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a083",
+      "index": 83,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 252136,
+      "endMs": 254896,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a084",
+      "index": 84,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 254861,
+      "endMs": 258241,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a085",
+      "index": 85,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 258206,
+      "endMs": 261446,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a086",
+      "index": 86,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 261411,
+      "endMs": 264491,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a087",
+      "index": 87,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 264456,
+      "endMs": 267716,
+      "verified": false
+    },
+    {
+      "segmentId": "s01-a088",
+      "index": 88,
+      "kind": "teacher-phrase-candidate",
+      "startMs": 267681,
+      "endMs": 270501,
+      "verified": false
+    }
+  ]
+}

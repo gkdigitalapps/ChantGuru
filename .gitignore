@@ -1,0 +1,24 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.ipa
+*.apk
+*.aab
+.gradle/
+local.properties
+*.keystore
+*.p12
+*.mobileprovision
+.env
+.env.*
+__pycache__/
+Content/Private/
+# Raw/master audio must remain outside Git until its rights and release workflow are approved.
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
