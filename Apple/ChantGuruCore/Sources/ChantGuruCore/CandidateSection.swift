@@ -21,7 +21,7 @@ public struct CandidateSection: Decodable, Sendable {
         public var id: String { segmentId }
         public var durationMs: Int { endMs - startMs }
         public var title: String {
-            index == 0 ? "Opening invocation" : String(format: "Segment %02d", index)
+            kind == "opening-invocation-candidate" ? "Opening invocation" : String(format: "Segment %02d", index)
         }
     }
 
@@ -56,7 +56,8 @@ public struct CandidateSection: Decodable, Sendable {
         guard !segments.isEmpty, segments.count == segmentCount else {
             throw CandidateError.invalid("Segment count mismatch")
         }
-        guard segments[0].kind == "opening-invocation-candidate",
+        let firstKind = sectionId == "section-01" ? "opening-invocation-candidate" : "teacher-phrase-candidate"
+        guard segments[0].kind == firstKind,
               segments[0].startMs == 0,
               segments.last?.endMs == audio.decodedEditDurationMs else {
             throw CandidateError.invalid("Segment coverage mismatch")
@@ -64,7 +65,7 @@ public struct CandidateSection: Decodable, Sendable {
         var ids = Set<String>()
         for (i, s) in segments.enumerated() {
             guard s.index == i, !s.verified,
-                  s.kind == (i == 0 ? "opening-invocation-candidate" : "teacher-phrase-candidate"),
+                  s.kind == (i == 0 ? firstKind : "teacher-phrase-candidate"),
                   ids.insert(s.id).inserted,
                   s.startMs >= 0, s.endMs > s.startMs,
                   s.endMs <= audio.decodedEditDurationMs else {
@@ -99,5 +100,22 @@ public enum CandidateError: LocalizedError {
     case invalid(String)
     public var errorDescription: String? {
         switch self { case .invalid(let message): return message }
+    }
+}
+
+
+// Additional sections are audio-only acoustic candidates. Exact order and
+// unique source identity prevent a section/recording mismatch.
+public enum AdditionalCandidateCatalogue {
+    public static func decode(_ data: Data) throws -> [CandidateSection] {
+        let entries = try JSONDecoder().decode([CandidateSection].self, from: data)
+        let expected = (2...6).map { String(format: "section-%02d", $0) }
+        guard entries.map(\.sectionId) == expected,
+              entries.allSatisfy({ $0.stotraId == "vishnu-sahasranamam" }),
+              Set(entries.map { $0.audio.sha256 }).count == entries.count else {
+            throw CandidateError.invalid("Invalid additional section catalogue")
+        }
+        for entry in entries { try entry.validate() }
+        return entries
     }
 }

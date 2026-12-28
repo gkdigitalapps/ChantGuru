@@ -46,3 +46,42 @@ final class CandidateSectionTests: XCTestCase {
         XCTAssertThrowsError(try CandidateSection.decode(JSONSerialization.data(withJSONObject: object)))
     }
 }
+
+extension CandidateSectionTests {
+    private func additionalFixture() throws -> Data {
+        var url = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { url.deleteLastPathComponent() }
+        return try Data(contentsOf: url.appendingPathComponent("Content/Development/VishnuSahasranamam/additional-audio-catalogue.json"))
+    }
+
+    func testFiveAdditionalSectionsAndExactTimingCoverage() throws {
+        let additional = try AdditionalCandidateCatalogue.decode(additionalFixture())
+        XCTAssertEqual(additional.map(\.sectionId), ["section-02", "section-03", "section-04", "section-05", "section-06"])
+        XCTAssertEqual(additional.map(\.segmentCount), [17, 49, 13, 36, 36])
+        XCTAssertEqual(additional.reduce(0) { $0 + $1.segmentCount }, 151)
+        XCTAssertEqual(additional.map { $0.audio.decodedEditDurationMs }, [71950, 163010, 45410, 110910, 112270])
+        for section in additional {
+            XCTAssertEqual(section.segments.first?.kind, "teacher-phrase-candidate")
+            XCTAssertFalse(section.audio.distributionRightsVerified)
+            XCTAssertEqual(section.audio.crossfadeMs, 0)
+            for s in section.segments {
+                XCTAssertEqual(section.segment(atMs: s.startMs)?.id, s.id)
+                XCTAssertEqual(section.segment(atMs: s.endMs - 1)?.id, s.id)
+                XCTAssertFalse(s.verified)
+            }
+            XCTAssertNil(section.segment(atMs: section.audio.decodedEditDurationMs))
+        }
+    }
+
+    func testRejectExtraSectionInvocationOrWrongOrder() throws {
+        let data = try additionalFixture()
+        var entries = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: Any]])
+        entries.swapAt(0, 1)
+        XCTAssertThrowsError(try AdditionalCandidateCatalogue.decode(JSONSerialization.data(withJSONObject: entries)))
+        entries.swapAt(0, 1)
+        var segments = try XCTUnwrap(entries[0]["segments"] as? [[String: Any]])
+        segments[0]["kind"] = "opening-invocation-candidate"
+        entries[0]["segments"] = segments
+        XCTAssertThrowsError(try AdditionalCandidateCatalogue.decode(JSONSerialization.data(withJSONObject: entries)))
+    }
+}

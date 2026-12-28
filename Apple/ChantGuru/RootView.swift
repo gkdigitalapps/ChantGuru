@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 import AVFoundation
 import ChantGuruCore
 import Combine
+import CryptoKit
 
 private enum Palette {
     static let paper = Color(uiColor: UIColor { tc in
@@ -120,6 +121,9 @@ private struct Brand: View {
 @MainActor
 private struct CatalogueScreen: View {
     @ObservedObject var session: LearningSession
+    @State private var additional: [CandidateSection] = []
+    @State private var additionalError: String?
+    @State private var review: AudioReviewSelection?
 
     var body: some View {
         ScrollView {
@@ -166,8 +170,49 @@ private struct CatalogueScreen: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(selected ? .isSelected : [])
                 }
+                if !additional.isEmpty {
+                    Text("Additional sections").font(.headline)
+                        .foregroundStyle(Palette.accent)
+                    Text("Private audio review. Text alignment pending.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    ForEach(additional, id: \.sectionId) { entry in
+                        Button {
+                            session.pause()
+                            review = AudioReviewSelection(section: entry)
+                        } label: {
+                            Surface {
+                                HStack(spacing: 12) {
+                                    Image(systemName: "waveform").foregroundStyle(Palette.accent)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(sectionLabel(entry)).font(.headline).foregroundStyle(Palette.accent)
+                                        Text("\(entry.segmentCount) candidate blocks · \(formatTime(entry.audio.decodedEditDurationMs))")
+                                            .font(.subheadline).foregroundStyle(.secondary)
+                                    }
+                                    Spacer(minLength: 4)
+                                    Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                if let additionalError {
+                    Text(additionalError).font(.caption).foregroundStyle(.secondary)
+                }
             }
             .padding(16).frame(maxWidth: 670).frame(maxWidth: .infinity)
+        }
+        .task {
+            do {
+                guard let url = Bundle.main.url(forResource: "additional-audio-catalogue", withExtension: "json") else {
+                    throw CandidateError.invalid("Additional audio catalogue missing.")
+                }
+                additional = try AdditionalCandidateCatalogue.decode(Data(contentsOf: url))
+                additionalError = nil
+            } catch { additionalError = "Additional sections unavailable: \(error.localizedDescription)" }
+        }
+        .sheet(item: $review) { entry in
+            AdditionalAudioReviewScreen(section: entry.section)
         }
     }
 }
@@ -998,5 +1043,256 @@ private struct ChantScreen: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+    }
+}
+
+private func sectionLabel(_ section: CandidateSection) -> String {
+    "Section " + (section.sectionId.split(separator: "-").last.map(String.init) ?? section.sectionId)
+}
+
+private struct AudioReviewSelection: Identifiable {
+    let section: CandidateSection
+    var id: String { section.sectionId }
+}
+
+/// Independent private review player, never using or changing Section 01's
+/// player, saved sloka, text or learning preferences.
+@MainActor
+private final class AdditionalAudioReviewSession: ObservableObject {
+    enum Scope: String, CaseIterable, Identifiable {
+        case block = "Block", section = "Full section"
+        var id: String { rawValue }
+    }
+
+    let section: CandidateSection
+    @Published private(set) var scope: Scope = .block
+    @Published private(set) var selectedIndex = 0
+    @Published private(set) var positionMs = 0
+    @Published private(set) var hasAudio = false
+    @Published private(set) var isPlaying = false
+    @Published var loopBlock = false
+    @Published var message: String?
+    private var player: AVAudioPlayer?
+
+    init(section: CandidateSection) {
+        self.section = section
+        if let url = try? privateURL(), FileManager.default.fileExists(atPath: url.path) {
+            do { try load(Data(contentsOf: url, options: .mappedIfSafe), persist: false) }
+            catch { message = error.localizedDescription }
+        }
+    }
+
+    var selected: CandidateSection.Segment { section.segments[selectedIndex] }
+    var startMs: Int { scope == .block ? selected.startMs : 0 }
+    var endMs: Int { scope == .block ? selected.endMs : section.audio.decodedEditDurationMs }
+    var relativeMs: Int { max(0, min(positionMs - startMs, endMs - startMs)) }
+
+    func select(_ index: Int) {
+        guard section.segments.indices.contains(index) else { return }
+        pause()
+        selectedIndex = index
+        scope = .block
+        seek(to: selected.startMs)
+    }
+    func changeScope(_ value: Scope) {
+        guard scope != value else { return }
+        pause()
+        scope = value
+        if scope == .section { selectedIndex = 0 }
+        seek(to: startMs)
+    }
+    func restart() {
+        pause()
+        if scope == .section { selectedIndex = 0 }
+        seek(to: startMs)
+    }
+    func pause() {
+        player?.pause()
+        isPlaying = false
+    }
+    private func seek(to ms: Int) {
+        positionMs = ms
+        player?.currentTime = Double(ms) / 1000
+    }
+    func toggle() {
+        if isPlaying { pause(); return }
+        guard hasAudio, let player else {
+            message = "Import the exact teacher-only recording first."
+            return
+        }
+        if positionMs < startMs || positionMs >= endMs {
+            if scope == .section { selectedIndex = 0 }
+            seek(to: startMs)
+        }
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+            try AVAudioSession.sharedInstance().setActive(true)
+            isPlaying = player.play()
+            if !isPlaying { message = "Playback could not start." }
+        } catch { message = error.localizedDescription }
+    }
+    func tick() {
+        guard isPlaying, let player else { return }
+        let ms = Int((player.currentTime * 1000).rounded())
+        if ms >= endMs || !player.isPlaying {
+            pause()
+            seek(to: endMs)
+            if scope == .block, loopBlock {
+                seek(to: startMs)
+                toggle()
+            }
+            return
+        }
+        if positionMs != ms { positionMs = ms }
+        if scope == .section,
+           let current = section.segment(atMs: ms), selectedIndex != current.index {
+            selectedIndex = current.index
+        }
+    }
+    private func privateURL() throws -> URL {
+        let base = try FileManager.default.url(for: .applicationSupportDirectory,
+                                              in: .userDomainMask, appropriateFor: nil, create: true)
+        let directory = base.appendingPathComponent("ChantGuru", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let suffix = section.sectionId.replacingOccurrences(of: "-", with: "")
+        return directory.appendingPathComponent("teacher-\(suffix).mp3")
+    }
+    func importAudio(_ url: URL) {
+        pause()
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        do { try load(Data(contentsOf: url, options: .mappedIfSafe), persist: true) }
+        catch { message = error.localizedDescription }
+    }
+    private func load(_ data: Data, persist: Bool) throws {
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard data.count == section.audio.byteCount, digest == section.audio.sha256 else {
+            throw CandidateError.invalid("Select the exact \(section.audio.assetName) file.")
+        }
+        let replacement = try AVAudioPlayer(data: data)
+        let duration = Int((replacement.duration * 1000).rounded())
+        guard abs(duration - section.audio.containerDurationMs) < 250 else {
+            throw CandidateError.invalid("Audio duration differs from the candidate catalogue.")
+        }
+        replacement.prepareToPlay()
+        if persist { try data.write(to: privateURL(), options: .atomic) }
+        player?.stop()
+        player = replacement
+        hasAudio = true
+        seek(to: startMs)
+    }
+}
+
+@MainActor
+private struct AdditionalAudioReviewScreen: View {
+    @StateObject private var review: AdditionalAudioReviewSession
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var importing = false
+    private let clock = Timer.publish(every: 0.025, on: .main, in: .common).autoconnect()
+
+    init(section: CandidateSection) {
+        _review = StateObject(wrappedValue: AdditionalAudioReviewSession(section: section))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Vishnu Sahasranamam").font(.headline).foregroundStyle(Palette.accent)
+                    Text("Audio only · \(review.section.segmentCount) candidate blocks. Text alignment and listening verification pending.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Surface {
+                        VStack(alignment: .leading, spacing: 12) {
+                            if !review.hasAudio {
+                                AudioImportNotice { importing = true }
+                            }
+                            Picker("Playback", selection: Binding(
+                                get: { review.scope }, set: { review.changeScope($0) })) {
+                                ForEach(AdditionalAudioReviewSession.Scope.allCases) { scope in
+                                    Text(scope.rawValue).tag(scope)
+                                }
+                            }.pickerStyle(.segmented)
+                            ProgressView(value: Double(review.relativeMs),
+                                         total: Double(max(1, review.endMs - review.startMs)))
+                            HStack {
+                                Text(formatTime(review.relativeMs))
+                                Spacer()
+                                Text(formatTime(review.endMs - review.startMs))
+                            }.font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            HStack(spacing: 12) {
+                                Button { review.restart() } label: {
+                                    Image(systemName: "backward.end.fill").frame(minWidth: 44, minHeight: 44)
+                                }.accessibilityLabel("Restart")
+                                PrimaryAction(title: review.isPlaying ? "Pause" : "Play",
+                                              icon: review.isPlaying ? "pause.fill" : "play.fill") {
+                                    review.toggle()
+                                }.disabled(!review.hasAudio)
+                            }
+                            if review.scope == .block {
+                                Toggle("Loop block", isOn: $review.loopBlock)
+                                HStack {
+                                    Button { review.select(review.selectedIndex - 1) } label: {
+                                        Label("Previous", systemImage: "chevron.left")
+                                    }.disabled(review.selectedIndex == 0)
+                                    Spacer()
+                                    Text("Block \(review.selectedIndex + 1) of \(review.section.segmentCount)")
+                                        .font(.caption.monospacedDigit())
+                                    Spacer()
+                                    Button { review.select(review.selectedIndex + 1) } label: {
+                                        Label("Next", systemImage: "chevron.right")
+                                    }.disabled(review.selectedIndex + 1 == review.section.segmentCount)
+                                }.font(.subheadline)
+                            }
+                        }
+                    }
+                    Text("Recitation blocks").font(.headline).foregroundStyle(Palette.accent)
+                    LazyVStack(spacing: 6) {
+                        ForEach(review.section.segments) { segment in
+                            Button { review.select(segment.index) } label: {
+                                HStack {
+                                    Image(systemName: review.selectedIndex == segment.index ? "waveform.circle.fill" : "waveform")
+                                        .frame(width: 28)
+                                    Text("Block \(segment.index + 1)").font(.subheadline.weight(.medium))
+                                    Spacer()
+                                    Text(String(format: "%.2f s", Double(segment.durationMs) / 1000))
+                                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                                }
+                                .foregroundStyle(Palette.accent)
+                                .padding(12).frame(minHeight: 44)
+                                .background(review.selectedIndex == segment.index ? Palette.soft : Palette.card,
+                                            in: RoundedRectangle(cornerRadius: 10))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(review.selectedIndex == segment.index ? .isSelected : [])
+                        }
+                    }
+                    Text("Private development only · recording distribution rights unverified.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }.padding(16).frame(maxWidth: 670).frame(maxWidth: .infinity)
+            }
+            .background(Palette.paper.ignoresSafeArea())
+            .navigationTitle(sectionLabel(review.section))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Done") { review.pause(); dismiss() }
+                }
+            }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { result in
+            switch result {
+            case .success(let url): review.importAudio(url)
+            case .failure(let error): review.message = error.localizedDescription
+            }
+        }
+        .alert("Chant Guru", isPresented: Binding(get: { review.message != nil },
+                                                set: { if !$0 { review.message = nil } })) {
+            Button("OK") { review.message = nil }
+        } message: { Text(review.message ?? "") }
+        .onReceive(clock) { _ in review.tick() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in review.pause() }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { review.pause() } }
+        .onDisappear { review.pause() }
     }
 }
