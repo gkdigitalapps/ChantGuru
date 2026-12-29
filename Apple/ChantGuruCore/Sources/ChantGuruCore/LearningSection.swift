@@ -48,6 +48,23 @@ public struct LearningSection: Decodable, Sendable {
     public let items: [Item]
     public let groups: [LearningGroup]
 
+    // Practice keys are local to a section. Parts have no printed verse
+    // number. The single Om in Section 04 has its own unnumbered key.
+    public var isPassage: Bool { sectionId == "section-02" || sectionId == "section-03" }
+    public var lessons: [Item] { sectionId == "section-01" ? slokas : items }
+    public var lessonNumbers: [Int] { lessons.compactMap { key(for: $0) } }
+    public func key(for item: Item) -> Int? {
+        if item.kind == "passage" { return item.learningOrder }
+        if sectionId == "section-04", item.kind == "invocation" { return 0 }
+        return item.printedVerseNumber
+    }
+    public func lesson(_ number: Int) -> Item? {
+        lessons.first { key(for: $0) == number }
+    }
+    public func label(_ number: Int) -> String {
+        if number == 0 { return "Om" }
+        return isPassage ? "Part \(number)" : "Sloka \(number)"
+    }
     public var slokas: [Item] { items.filter(\.isSloka) }
     public func item(containing segmentIndex: Int) -> Item? {
         items.first { $0.firstIndex <= segmentIndex && segmentIndex <= $0.lastIndex }
@@ -66,10 +83,14 @@ public struct LearningSection: Decodable, Sendable {
               wordTimingStatus == "not-aligned", script == "Telugu",
               stotraId == catalogue.stotraId, sectionId == catalogue.sectionId,
               audioSHA256 == catalogue.audio.sha256, !catalogue.audio.distributionRightsVerified,
-              !items.isEmpty, printedSlokaCount > 0 else {
+              !items.isEmpty, printedSlokaCount >= 0 else {
             throw CandidateError.invalid("Learning section metadata mismatch")
         }
-        guard Set(items.map(\.id)).count == items.count,
+        if sectionId != "section-01" {
+            try validateAdditional(catalogue)
+            return
+        }
+        guard printedSlokaCount == 22, Set(items.map(\.id)).count == items.count,
               items.allSatisfy({ !$0.phrases.isEmpty && ["opening", "invocation", "speaker", "sloka"].contains($0.kind) }),
               items.first?.kind == "opening",
               items.flatMap({ $0.phrases.map(\.segmentIndex) }) == Array(catalogue.segments.indices) else {
@@ -106,6 +127,41 @@ public struct LearningSection: Decodable, Sendable {
             throw CandidateError.invalid("Learning groups must partition recorded slokas in order")
         }
     }
+    private func validateAdditional(_ catalogue: CandidateSection) throws {
+        let ranges: [String: ClosedRange<Int>] = [
+            "section-04": 1...3, "section-05": 4...12, "section-06": 13...21,
+            "section-07": 22...30, "section-08": 31...40, "section-09": 41...50
+        ]
+        let expected = ranges[sectionId].map { Array($0) } ?? []
+        let numbers = slokas.compactMap(\.printedVerseNumber)
+        let flat = items.flatMap(\.phrases)
+        guard isPassage || !expected.isEmpty, !title.isEmpty,
+              omittedPrintedVerses.isEmpty, printedSlokaCount == expected.count,
+              numbers == expected, groups.count == 1, groups.first?.printedVerseNumbers == numbers,
+              Set(items.map(\.id)).count == items.count, items.allSatisfy({ !$0.id.isEmpty }),
+              items.compactMap(\.learningOrder) == Array(1...items.count),
+              flat.map(\.segmentIndex) == Array(catalogue.segments.indices),
+              flat.allSatisfy({ !($0.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+            throw CandidateError.invalid("Incomplete learning content for \(sectionId)")
+        }
+        for (index, item) in items.enumerated() {
+            if isPassage {
+                guard item.kind == "passage", item.printedVerseNumber == nil, !item.phrases.isEmpty else {
+                    throw CandidateError.invalid("Expected an unnumbered passage")
+                }
+            } else if sectionId == "section-04" && index == 0 {
+                guard item.kind == "invocation", item.printedVerseNumber == nil,
+                      item.phrases.count == 1, item.phrases.first?.text == "ఓం" else {
+                    throw CandidateError.invalid("Invalid opening Om")
+                }
+            } else {
+                guard item.isSloka, item.printedVerseNumber != nil, item.phrases.count == 4 else {
+                    throw CandidateError.invalid("Expected a four-phrase sloka")
+                }
+            }
+        }
+    }
+
     public func clip(first: Int, last: Int, catalogue: CandidateSection) -> Clip? {
         guard catalogue.segments.indices.contains(first), catalogue.segments.indices.contains(last), first <= last else { return nil }
         return Clip(firstIndex: first, lastIndex: last,
@@ -135,5 +191,34 @@ public struct LearningSection: Decodable, Sendable {
                            catalogue: CandidateSection) -> Clip? {
         guard let first = sloka(number: firstNumber), let last = sloka(number: lastNumber) else { return nil }
         return clip(first: first.firstIndex, last: last.lastIndex, catalogue: catalogue)
+    }
+}
+
+/// The two manifests never carry recordings. Verify the pair before exposing it.
+public struct CourseSection: Identifiable, Sendable {
+    public let audio: CandidateSection
+    public let text: LearningSection
+    public var id: String { text.sectionId }
+    public var number: String { String(id.suffix(2)) }
+    public var heading: String { "Section " + number + " · " + text.title }
+    public var audioFile: String { "teacher-section" + number + ".mp3" }
+    public var bookmark: String { "chantguru.section" + number + ".last-sloka" }
+
+    public static func load(firstAudio: Data, firstText: Data, extraAudio: Data, extraText: Data) throws -> [Self] {
+        let first = try CandidateSection.decode(firstAudio)
+        let intro = try LearningSection.decode(firstText, catalogue: first)
+        let candidates = try AdditionalCandidateCatalogue.decode(extraAudio)
+        let readings = try JSONDecoder().decode([LearningSection].self, from: extraText)
+        guard first.sectionId == "section-01", first.stotraId == "vishnu-sahasranamam",
+              candidates.count == readings.count,
+              !candidates.contains(where: { $0.audio.sha256 == first.audio.sha256 }) else {
+            throw CandidateError.invalid("Incomplete Vishnu Sahasranamam course")
+        }
+        var course = [CourseSection(audio: first, text: intro)]
+        for (audio, text) in zip(candidates, readings) {
+            try text.validate(catalogue: audio)
+            course.append(CourseSection(audio: audio, text: text))
+        }
+        return course
     }
 }

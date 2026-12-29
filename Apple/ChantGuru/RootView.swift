@@ -4,7 +4,6 @@ import UniformTypeIdentifiers
 import AVFoundation
 import ChantGuruCore
 import Combine
-import CryptoKit
 
 private enum Palette {
     static let paper = Color(uiColor: UIColor { tc in
@@ -82,8 +81,8 @@ struct RootView: View {
             } else {
                 switch page {
                 case .catalogue: CatalogueScreen(session: session)
-                case .learn: LearnScreen(session: session, importAudio: { importing = true })
-                case .chant: ChantScreen(session: session, importAudio: { importing = true })
+                case .learn: LearnScreen(session: session, importAudio: { importing = true }).id(session.current?.id)
+                case .chant: ChantScreen(session: session, importAudio: { importing = true }).id(session.current?.id)
                 }
             }
         }
@@ -121,99 +120,65 @@ private struct Brand: View {
 @MainActor
 private struct CatalogueScreen: View {
     @ObservedObject var session: LearningSession
-    @State private var additional: [CandidateSection] = []
-    @State private var additionalError: String?
-    @State private var review: AudioReviewSelection?
-
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: 12) {
                 Brand()
-                Text("Catalogue").font(.title2.weight(.semibold))
-                    .foregroundStyle(Palette.accent)
-                ForEach(session.availableStotras) { entry in
-                    let selected = session.selectedStotraID == entry.id
-                    Button { session.chooseStotra(entry.id) } label: {
+                Text(session.stotraTitle).font(.title2.bold()).foregroundStyle(Palette.accent)
+                Text("9 sections · Main slokas 1–50").font(.subheadline).foregroundStyle(.secondary)
+                ForEach(session.course) { entry in
+                    let selected = session.current?.id == entry.id
+                    Button { session.chooseSection(entry) } label: {
                         Surface {
-                            VStack(alignment: .leading, spacing: 12) {
-                                HStack(alignment: .top, spacing: 12) {
-                                    Image(systemName: "book.closed")
-                                        .font(.title2).foregroundStyle(Palette.accent)
-                                        .frame(width: 46, height: 46)
-                                        .background(Palette.soft, in: RoundedRectangle(cornerRadius: 11))
-                                    VStack(alignment: .leading, spacing: 5) {
-                                        Text(entry.title)
-                                            .font(.headline.weight(.semibold))
-                                            .foregroundStyle(Palette.accent)
-                                        Text("\(entry.sectionTitle) · \(entry.recordedSlokas) recorded slokas")
-                                            .font(.subheadline).foregroundStyle(.secondary)
-                                    }
-                                    Spacer(minLength: 4)
+                            HStack(spacing: 12) {
+                                Text(entry.number).font(.headline.monospacedDigit())
+                                    .frame(width: 44, height: 44)
+                                    .foregroundStyle(selected ? Palette.buttonText : Palette.accent)
+                                    .background(selected ? Palette.button : Palette.soft, in: Circle())
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(entry.text.title).font(.headline).foregroundStyle(Palette.accent)
+                                    Text("\(entry.audio.segmentCount) phrases · \(formatTime(entry.audio.audio.decodedEditDurationMs))")
+                                        .font(.subheadline).foregroundStyle(.secondary)
                                     if selected {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .font(.title3).foregroundStyle(Palette.accent)
+                                        Text("Continue · " + entry.text.label(session.savedNumber(entry)))
+                                            .font(.caption.weight(.semibold)).foregroundStyle(Palette.accent)
                                     }
                                 }
-                                HStack {
-                                    Text(selected ? "Continue learning · Sloka \(session.selectedSlokaNumber)" : "Start learning")
-                                        .font(.subheadline.weight(.medium))
-                                    Spacer(minLength: 4)
-                                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
-                                }
-                                .foregroundStyle(Palette.accent)
-                                .padding(12).frame(minHeight: 44)
-                                .background(Palette.soft, in: RoundedRectangle(cornerRadius: 10))
-                            }
-                        }.contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityAddTraits(selected ? .isSelected : [])
-                }
-                if !additional.isEmpty {
-                    Text("Additional sections").font(.headline)
-                        .foregroundStyle(Palette.accent)
-                    Text("Private audio review. Text alignment pending.")
-                        .font(.caption).foregroundStyle(.secondary)
-                    ForEach(additional, id: \.sectionId) { entry in
-                        Button {
-                            session.pause()
-                            review = AudioReviewSelection(section: entry)
-                        } label: {
-                            Surface {
-                                HStack(spacing: 12) {
-                                    Image(systemName: "waveform").foregroundStyle(Palette.accent)
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(sectionLabel(entry)).font(.headline).foregroundStyle(Palette.accent)
-                                        Text("\(entry.segmentCount) candidate blocks · \(formatTime(entry.audio.decodedEditDurationMs))")
-                                            .font(.subheadline).foregroundStyle(.secondary)
-                                    }
-                                    Spacer(minLength: 4)
-                                    Image(systemName: "chevron.right").foregroundStyle(.secondary)
-                                }
+                                Spacer(minLength: 2)
+                                Image(systemName: "chevron.right").foregroundStyle(.secondary)
                             }
                         }
-                        .buttonStyle(.plain)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
-                if let additionalError {
-                    Text(additionalError).font(.caption).foregroundStyle(.secondary)
+                DevelopmentNote()
+            }.padding(16).frame(maxWidth: 680).frame(maxWidth: .infinity)
+        }
+    }
+}
+
+@MainActor
+private struct SectionMenu: View {
+    @ObservedObject var session: LearningSession
+    var body: some View {
+        Menu {
+            ForEach(session.course) { entry in
+                Button { session.chooseSection(entry, page: session.page) } label: {
+                    if entry.id == session.current?.id { Label(entry.heading, systemImage: "checkmark") }
+                    else { Text(entry.heading) }
                 }
             }
-            .padding(16).frame(maxWidth: 670).frame(maxWidth: .infinity)
-        }
-        .task {
-            do {
-                guard let url = Bundle.main.url(forResource: "additional-audio-catalogue", withExtension: "json") else {
-                    throw CandidateError.invalid("Additional audio catalogue missing.")
+        } label: {
+            HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(session.stotraTitle).font(.caption).foregroundStyle(.secondary)
+                    StotraHeading(title: session.sectionTitle)
                 }
-                additional = try AdditionalCandidateCatalogue.decode(Data(contentsOf: url))
-                additionalError = nil
-            } catch { additionalError = "Additional sections unavailable: \(error.localizedDescription)" }
+                Image(systemName: "chevron.down").font(.caption.bold())
+            }.foregroundStyle(Palette.accent).frame(minHeight: 36)
         }
-        .sheet(item: $review) { entry in
-            AdditionalAudioReviewScreen(section: entry.section)
-        }
+        .accessibilityLabel("Choose section, " + session.sectionTitle)
     }
 }
 
@@ -258,7 +223,7 @@ private struct AudioImportNotice: View {
 }
 private struct DevelopmentNote: View {
     var body: some View {
-        Text("Private development preview · Pada timings accepted for review; individual word timings and audio release rights pending.")
+        Text("Private development · Phrase playback only. Individual word timings and audio release rights pending.")
             .font(.caption2).foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -307,7 +272,7 @@ private struct LearnScreen: View {
     private var compactHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
             Brand()
-            StotraHeading(title: session.stotraTitle)
+            SectionMenu(session: session)
             navigation
         }
     }
@@ -319,7 +284,7 @@ private struct LearnScreen: View {
             Brand()
             HStack(alignment: .top, spacing: 18) {
                 VStack(alignment: .leading, spacing: 12) {
-                    StotraHeading(title: session.stotraTitle)
+                    SectionMenu(session: session)
                     Divider()
                     ScrollView {
                         VStack(alignment: .leading, spacing: 14) {
@@ -379,7 +344,16 @@ private struct LearnScreen: View {
                     VStack(spacing: 8) {
                         let size = fittedVerseFont(for: sloka)
                         ForEach(sloka.phrases) { phrase in
-                            phraseLine(phrase, fontSize: size).id(phrase.segmentIndex)
+                            HStack(alignment: .center, spacing: 3) {
+                                if session.current?.number != "01" && session.hasAudio {
+                                    Button { session.playPhrase(phrase) } label: {
+                                        Image(systemName: "play.circle").font(.title3)
+                                            .foregroundStyle(Palette.accent).frame(width: 44, height: 44)
+                                    }.buttonStyle(.plain)
+                                    .accessibilityLabel("Play phrase " + String(phrase.segmentIndex + 1))
+                                }
+                                phraseLine(phrase, fontSize: size)
+                            }.id(phrase.segmentIndex)
                         }
                         Text("Tap a word to practice it")
                             .font(.caption).foregroundStyle(.secondary)
@@ -416,7 +390,8 @@ private struct LearnScreen: View {
                     sum + (String(word) as NSString).size(withAttributes: [.font: font]).width + 4
                 } + CGFloat(max(0, words.count - 1)) * 3
             }.max() ?? 0
-            if widest + 5 <= verseAvailableWidth { return size }
+            let control: CGFloat = session.current?.number != "01" && session.hasAudio ? 47 : 0
+            if widest + control + 5 <= verseAvailableWidth { return size }
         }
         return minimum
     }
@@ -448,7 +423,7 @@ private struct LearnScreen: View {
                     let active = session.learnMode == mode
                     Button { session.setLearnMode(mode) } label: {
                         HStack {
-                            Text(mode.rawValue).font(.subheadline.weight(active ? .semibold : .regular))
+                            Text(session.modeTitle(mode)).font(.subheadline.weight(active ? .semibold : .regular))
                             Spacer()
                             if active { Image(systemName: "checkmark") }
                         }
@@ -465,7 +440,7 @@ private struct LearnScreen: View {
         VStack(spacing: 7) {
             if session.selectedWord == nil {
                 Picker("Learning mode", selection: Binding(get: { session.learnMode }, set: { session.setLearnMode($0) })) {
-                    ForEach(LearningSession.LearnMode.allCases) { mode in Text(mode.rawValue).tag(mode) }
+                    ForEach(LearningSession.LearnMode.allCases) { mode in Text(session.modeTitle(mode)).tag(mode) }
                 }.pickerStyle(.segmented)
             }
             if session.usesLearnerPause {
@@ -526,22 +501,22 @@ private struct LearnScreen: View {
 
     private var navigation: some View {
         HStack(spacing: 5) {
-            navButton("chevron.left", "Previous sloka", disabled: session.learningPosition <= 1) { session.moveSloka(-1) }
+            navButton("chevron.left", "Previous lesson", disabled: !session.canGoBack) { session.moveSloka(-1) }
             Spacer(minLength: 0)
             Button {
                 session.pause(); showSlokas = true
             } label: {
                 VStack(spacing: 2) {
                     HStack(spacing: 5) {
-                        Text("Sloka \(session.selectedSlokaNumber)").font(.title2.weight(.semibold))
+                        Text(session.label(session.selectedSlokaNumber)).font(.title2.weight(.semibold))
                         Image(systemName: "square.grid.3x3").font(.subheadline.weight(.medium))
                     }
                 }
                 .frame(minHeight: 44)
                 .foregroundStyle(Palette.accent)
-            }.buttonStyle(.plain).accessibilityLabel("Choose sloka, current \(session.selectedSlokaNumber)")
+            }.buttonStyle(.plain).accessibilityLabel("Choose lesson, " + session.label(session.selectedSlokaNumber))
             Spacer(minLength: 0)
-            navButton("chevron.right", "Next sloka", disabled: session.learningPosition >= session.slokas.count) { session.moveSloka(1) }
+            navButton("chevron.right", "Next lesson", disabled: !session.canGoForward) { session.moveSloka(1) }
         }
     }
     private func navButton(_ icon: String, _ label: String, disabled: Bool, action: @escaping () -> Void) -> some View {
@@ -552,18 +527,18 @@ private struct LearnScreen: View {
         }.buttonStyle(.plain).disabled(disabled).opacity(disabled ? 0.3 : 1).accessibilityLabel(label)
     }
     private func slokaGrid(_ group: LearningSection.LearningGroup, dismiss: Bool) -> some View {
-        let first = group.printedVerseNumbers.first ?? 1
-        let last = group.printedVerseNumbers.last ?? first
+        let first = session.printedNumbers.first ?? 1
+        let last = session.printedNumbers.last ?? first
         return LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 66 : 44, maximum: 80), spacing: 8)],
                          spacing: 8) {
             ForEach(first...last, id: \.self) { number in
-                let available = group.printedVerseNumbers.contains(number)
+                let available = session.printedNumbers.contains(number)
                 let selected = available && number == session.selectedSlokaNumber
                 Button {
                     session.selectSloka(number)
                     if dismiss { showSlokas = false }
                 } label: {
-                    Text("\(number)").font(.headline.monospacedDigit())
+                    Text(number == 0 ? "Om" : String(number)).font(.headline.monospacedDigit())
                         .strikethrough(!available)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .foregroundStyle(selected ? Palette.buttonText : (available ? Palette.accent : Color.secondary))
@@ -572,7 +547,7 @@ private struct LearnScreen: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!available)
-                .accessibilityLabel(available ? "Sloka \(number)" : "Sloka \(number), unavailable")
+                .accessibilityLabel(available ? session.label(number) : session.label(number) + ", unavailable")
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
@@ -594,7 +569,7 @@ private struct LearnScreen: View {
                     }
                 }.padding(20)
             }
-            .navigationTitle("Choose a sloka").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(session.isPassage ? "Choose a part" : "Choose a sloka").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { showSlokas = false } } }
         }
     }
@@ -623,17 +598,19 @@ private struct LearnScreen: View {
     private var practicePanel: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Practise selected word").font(.headline).foregroundStyle(Palette.accent)
+                Text(session.selectedWord?.wordIndex == -1 ? "Practise phrase" : "Practise selected word").font(.headline).foregroundStyle(Palette.accent)
                 Spacer()
                 Button { session.clearPractice() } label: {
                     Image(systemName: "xmark.circle.fill").font(.title3).frame(width: 44, height: 44)
-                }.accessibilityLabel("Clear word selection")
+                }.accessibilityLabel("Clear selection")
             }
-            Text(session.selectedWord?.text ?? "").font(.title2.weight(.semibold))
-                .foregroundStyle(Palette.accent).frame(maxWidth: .infinity)
-            Text(session.practicePhrase ?? "").font(.body).frame(maxWidth: .infinity, alignment: .center)
-            Text("Plays the containing pada until individual word timings are available.")
-                .font(.caption).foregroundStyle(.secondary)
+            if session.selectedWord?.wordIndex != -1 {
+                Text(session.selectedWord?.text ?? "").font(.title2.weight(.semibold))
+                    .foregroundStyle(Palette.accent).frame(maxWidth: .infinity)
+                Text(session.practicePhrase ?? "").font(.body).frame(maxWidth: .infinity, alignment: .center)
+                Text("Plays the containing phrase. Individual word timings are unavailable.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Toggle("Pause for me to repeat", isOn: Binding(get: { session.practiceGap }, set: { session.setPracticeGap($0) }))
                 .font(.subheadline).tint(Palette.accent)
         }
@@ -865,7 +842,7 @@ private struct ChantScreen: View {
     var body: some View {
         VStack(spacing: 12) {
             Brand()
-            StotraHeading(title: session.stotraTitle)
+            SectionMenu(session: session)
             Button {
                 session.pause()
                 showStart = true
@@ -874,6 +851,7 @@ private struct ChantScreen: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Start at").font(.caption.weight(.medium))
                         Text(session.chantStartLabel).font(.headline)
+                        if session.continueChant { Text("Through Section 09").font(.caption) }
                     }
                     Spacer(minLength: 8)
                     Image(systemName: "square.grid.3x3").font(.title2.weight(.medium))
@@ -883,9 +861,9 @@ private struct ChantScreen: View {
                 .background(Palette.soft, in: RoundedRectangle(cornerRadius: 13))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Choose starting sloka, current \(session.chantStartLabel)")
+            .accessibilityLabel("Choose starting point, current \(session.chantStartLabel)")
 
-            Text("Tap a sloka to start chanting there.")
+            Text("Tap a passage to start there.")
                 .font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -930,7 +908,7 @@ private struct ChantScreen: View {
 
     @ViewBuilder
     private func selectableItem(_ item: LearningSection.Item) -> some View {
-        if let number = item.printedVerseNumber {
+        if let number = session.section?.key(for: item) {
             Button {
                 session.startChant(from: number)
             } label: {
@@ -938,7 +916,7 @@ private struct ChantScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
-            .accessibilityHint("Start chanting from sloka \(number)")
+            .accessibilityHint("Start chanting from " + session.label(number))
         } else if item.kind == "opening" {
             Button {
                 session.startChant(from: nil)
@@ -952,9 +930,9 @@ private struct ChantScreen: View {
 
     private func chantItem(_ item: LearningSection.Item) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            if let number = item.printedVerseNumber {
+            if let number = session.section?.key(for: item) {
                 HStack {
-                    Text("శ్లోకం \(number)").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                    Text(item.isSloka ? "శ్లోకం \(number)" : session.label(number)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     Spacer()
                     if number == session.chantStartNumber {
                         Label("Start", systemImage: "play.circle")
@@ -964,8 +942,8 @@ private struct ChantScreen: View {
             }
             ForEach(item.phrases) { phrase in
                 Text(phrase.text ?? "Opening invocation (audio only)")
-                    .font(item.isSloka ? .title2 : .body)
-                    .foregroundStyle(item.isSloka ? Palette.accent : .secondary)
+                    .font((item.isSloka || session.isPassage) ? .title2 : .body)
+                    .foregroundStyle((item.isSloka || session.isPassage) ? Palette.accent : .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(5)
                     .background(session.activeSegmentIndex == phrase.segmentIndex ? Palette.soft : Color.clear,
@@ -986,6 +964,7 @@ private struct ChantScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    Toggle("Continue through Section 09", isOn: $session.continueChant)
                     Button { chooseStart(nil) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "play.circle")
@@ -1021,16 +1000,16 @@ private struct ChantScreen: View {
     }
 
     private func startGrid(_ group: LearningSection.LearningGroup) -> some View {
-        let first = group.printedVerseNumbers.first ?? 1
-        let last = group.printedVerseNumbers.last ?? first
+        let first = session.printedNumbers.first ?? 1
+        let last = session.printedNumbers.last ?? first
         return LazyVGrid(columns: [
             GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 66 : 44, maximum: 80), spacing: 8)
         ], spacing: 8) {
             ForEach(first...last, id: \.self) { number in
-                let available = group.printedVerseNumbers.contains(number)
+                let available = session.printedNumbers.contains(number)
                 let selected = available && number == session.chantStartNumber
                 Button { chooseStart(number) } label: {
-                    Text("\(number)").font(.headline.monospacedDigit())
+                    Text(number == 0 ? "Om" : String(number)).font(.headline.monospacedDigit())
                         .strikethrough(!available)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .foregroundStyle(selected ? Palette.buttonText : (available ? Palette.accent : Color.secondary))
@@ -1039,260 +1018,9 @@ private struct ChantScreen: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!available)
-                .accessibilityLabel(available ? "Start from sloka \(number)" : "Sloka \(number), unavailable")
+                .accessibilityLabel(available ? "Start from " + session.label(number) : session.label(number) + ", unavailable")
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
-    }
-}
-
-private func sectionLabel(_ section: CandidateSection) -> String {
-    "Section " + (section.sectionId.split(separator: "-").last.map(String.init) ?? section.sectionId)
-}
-
-private struct AudioReviewSelection: Identifiable {
-    let section: CandidateSection
-    var id: String { section.sectionId }
-}
-
-/// Independent private review player, never using or changing Section 01's
-/// player, saved sloka, text or learning preferences.
-@MainActor
-private final class AdditionalAudioReviewSession: ObservableObject {
-    enum Scope: String, CaseIterable, Identifiable {
-        case block = "Block", section = "Full section"
-        var id: String { rawValue }
-    }
-
-    let section: CandidateSection
-    @Published private(set) var scope: Scope = .block
-    @Published private(set) var selectedIndex = 0
-    @Published private(set) var positionMs = 0
-    @Published private(set) var hasAudio = false
-    @Published private(set) var isPlaying = false
-    @Published var loopBlock = false
-    @Published var message: String?
-    private var player: AVAudioPlayer?
-
-    init(section: CandidateSection) {
-        self.section = section
-        if let url = try? privateURL(), FileManager.default.fileExists(atPath: url.path) {
-            do { try load(Data(contentsOf: url, options: .mappedIfSafe), persist: false) }
-            catch { message = error.localizedDescription }
-        }
-    }
-
-    var selected: CandidateSection.Segment { section.segments[selectedIndex] }
-    var startMs: Int { scope == .block ? selected.startMs : 0 }
-    var endMs: Int { scope == .block ? selected.endMs : section.audio.decodedEditDurationMs }
-    var relativeMs: Int { max(0, min(positionMs - startMs, endMs - startMs)) }
-
-    func select(_ index: Int) {
-        guard section.segments.indices.contains(index) else { return }
-        pause()
-        selectedIndex = index
-        scope = .block
-        seek(to: selected.startMs)
-    }
-    func changeScope(_ value: Scope) {
-        guard scope != value else { return }
-        pause()
-        scope = value
-        if scope == .section { selectedIndex = 0 }
-        seek(to: startMs)
-    }
-    func restart() {
-        pause()
-        if scope == .section { selectedIndex = 0 }
-        seek(to: startMs)
-    }
-    func pause() {
-        player?.pause()
-        isPlaying = false
-    }
-    private func seek(to ms: Int) {
-        positionMs = ms
-        player?.currentTime = Double(ms) / 1000
-    }
-    func toggle() {
-        if isPlaying { pause(); return }
-        guard hasAudio, let player else {
-            message = "Import the exact teacher-only recording first."
-            return
-        }
-        if positionMs < startMs || positionMs >= endMs {
-            if scope == .section { selectedIndex = 0 }
-            seek(to: startMs)
-        }
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-            try AVAudioSession.sharedInstance().setActive(true)
-            isPlaying = player.play()
-            if !isPlaying { message = "Playback could not start." }
-        } catch { message = error.localizedDescription }
-    }
-    func tick() {
-        guard isPlaying, let player else { return }
-        let ms = Int((player.currentTime * 1000).rounded())
-        if ms >= endMs || !player.isPlaying {
-            pause()
-            seek(to: endMs)
-            if scope == .block, loopBlock {
-                seek(to: startMs)
-                toggle()
-            }
-            return
-        }
-        if positionMs != ms { positionMs = ms }
-        if scope == .section,
-           let current = section.segment(atMs: ms), selectedIndex != current.index {
-            selectedIndex = current.index
-        }
-    }
-    private func privateURL() throws -> URL {
-        let base = try FileManager.default.url(for: .applicationSupportDirectory,
-                                              in: .userDomainMask, appropriateFor: nil, create: true)
-        let directory = base.appendingPathComponent("ChantGuru", isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let suffix = section.sectionId.replacingOccurrences(of: "-", with: "")
-        return directory.appendingPathComponent("teacher-\(suffix).mp3")
-    }
-    func importAudio(_ url: URL) {
-        pause()
-        let access = url.startAccessingSecurityScopedResource()
-        defer { if access { url.stopAccessingSecurityScopedResource() } }
-        do { try load(Data(contentsOf: url, options: .mappedIfSafe), persist: true) }
-        catch { message = error.localizedDescription }
-    }
-    private func load(_ data: Data, persist: Bool) throws {
-        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-        guard data.count == section.audio.byteCount, digest == section.audio.sha256 else {
-            throw CandidateError.invalid("Select the exact \(section.audio.assetName) file.")
-        }
-        let replacement = try AVAudioPlayer(data: data)
-        let duration = Int((replacement.duration * 1000).rounded())
-        guard abs(duration - section.audio.containerDurationMs) < 250 else {
-            throw CandidateError.invalid("Audio duration differs from the candidate catalogue.")
-        }
-        replacement.prepareToPlay()
-        if persist { try data.write(to: privateURL(), options: .atomic) }
-        player?.stop()
-        player = replacement
-        hasAudio = true
-        seek(to: startMs)
-    }
-}
-
-@MainActor
-private struct AdditionalAudioReviewScreen: View {
-    @StateObject private var review: AdditionalAudioReviewSession
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var importing = false
-    private let clock = Timer.publish(every: 0.025, on: .main, in: .common).autoconnect()
-
-    init(section: CandidateSection) {
-        _review = StateObject(wrappedValue: AdditionalAudioReviewSession(section: section))
-    }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Vishnu Sahasranamam").font(.headline).foregroundStyle(Palette.accent)
-                    Text("Audio only · \(review.section.segmentCount) candidate blocks. Text alignment and listening verification pending.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    Surface {
-                        VStack(alignment: .leading, spacing: 12) {
-                            if !review.hasAudio {
-                                AudioImportNotice { importing = true }
-                            }
-                            Picker("Playback", selection: Binding(
-                                get: { review.scope }, set: { review.changeScope($0) })) {
-                                ForEach(AdditionalAudioReviewSession.Scope.allCases) { scope in
-                                    Text(scope.rawValue).tag(scope)
-                                }
-                            }.pickerStyle(.segmented)
-                            ProgressView(value: Double(review.relativeMs),
-                                         total: Double(max(1, review.endMs - review.startMs)))
-                            HStack {
-                                Text(formatTime(review.relativeMs))
-                                Spacer()
-                                Text(formatTime(review.endMs - review.startMs))
-                            }.font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                            HStack(spacing: 12) {
-                                Button { review.restart() } label: {
-                                    Image(systemName: "backward.end.fill").frame(minWidth: 44, minHeight: 44)
-                                }.accessibilityLabel("Restart")
-                                PrimaryAction(title: review.isPlaying ? "Pause" : "Play",
-                                              icon: review.isPlaying ? "pause.fill" : "play.fill") {
-                                    review.toggle()
-                                }.disabled(!review.hasAudio)
-                            }
-                            if review.scope == .block {
-                                Toggle("Loop block", isOn: $review.loopBlock)
-                                HStack {
-                                    Button { review.select(review.selectedIndex - 1) } label: {
-                                        Label("Previous", systemImage: "chevron.left")
-                                    }.disabled(review.selectedIndex == 0)
-                                    Spacer()
-                                    Text("Block \(review.selectedIndex + 1) of \(review.section.segmentCount)")
-                                        .font(.caption.monospacedDigit())
-                                    Spacer()
-                                    Button { review.select(review.selectedIndex + 1) } label: {
-                                        Label("Next", systemImage: "chevron.right")
-                                    }.disabled(review.selectedIndex + 1 == review.section.segmentCount)
-                                }.font(.subheadline)
-                            }
-                        }
-                    }
-                    Text("Recitation blocks").font(.headline).foregroundStyle(Palette.accent)
-                    LazyVStack(spacing: 6) {
-                        ForEach(review.section.segments) { segment in
-                            Button { review.select(segment.index) } label: {
-                                HStack {
-                                    Image(systemName: review.selectedIndex == segment.index ? "waveform.circle.fill" : "waveform")
-                                        .frame(width: 28)
-                                    Text("Block \(segment.index + 1)").font(.subheadline.weight(.medium))
-                                    Spacer()
-                                    Text(String(format: "%.2f s", Double(segment.durationMs) / 1000))
-                                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                                }
-                                .foregroundStyle(Palette.accent)
-                                .padding(12).frame(minHeight: 44)
-                                .background(review.selectedIndex == segment.index ? Palette.soft : Palette.card,
-                                            in: RoundedRectangle(cornerRadius: 10))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(review.selectedIndex == segment.index ? .isSelected : [])
-                        }
-                    }
-                    Text("Private development only · recording distribution rights unverified.")
-                        .font(.caption2).foregroundStyle(.secondary)
-                }.padding(16).frame(maxWidth: 670).frame(maxWidth: .infinity)
-            }
-            .background(Palette.paper.ignoresSafeArea())
-            .navigationTitle(sectionLabel(review.section))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { review.pause(); dismiss() }
-                }
-            }
-        }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { result in
-            switch result {
-            case .success(let url): review.importAudio(url)
-            case .failure(let error): review.message = error.localizedDescription
-            }
-        }
-        .alert("Chant Guru", isPresented: Binding(get: { review.message != nil },
-                                                set: { if !$0 { review.message = nil } })) {
-            Button("OK") { review.message = nil }
-        } message: { Text(review.message ?? "") }
-        .onReceive(clock) { _ in review.tick() }
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in review.pause() }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { review.pause() } }
-        .onDisappear { review.pause() }
     }
 }

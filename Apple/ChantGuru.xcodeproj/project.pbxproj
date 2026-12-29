@@ -6,7 +6,7 @@
 	objects = {
 		CA0000000000000000000003 /* Main Group */ = {
 			isa = PBXGroup;
-			children = (CA0000000000000000000004 /* App Group */, CA0000000000000000000005 /* Content Group */, CA0000000000000000000022 /* additional-audio-catalogue.json */, CA0000000000000000000006 /* Products */,);
+			children = (CA0000000000000000000004 /* App Group */, CA0000000000000000000005 /* Content Group */, CA0000000000000000000022 /* additional-audio-catalogue.json */, CA0000000000000000000024 /* additional-learning-sections.json */, CA0000000000000000000006 /* Products */,);
 			sourceTree = "<group>";
 		};
 		CA0000000000000000000004 /* App Group */ = {
@@ -89,6 +89,17 @@
 			isa = PBXBuildFile;
 			fileRef = CA0000000000000000000022 /* additional-audio-catalogue.json */;
 		};
+		CA0000000000000000000024 /* additional-learning-sections.json */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.json";
+			name = "additional-learning-sections.json";
+			path = "../Content/Development/VishnuSahasranamam/additional-learning-sections.json";
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000025 /* additional-learning-sections.json in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA0000000000000000000024 /* additional-learning-sections.json */;
+		};
 		CA000000000000000000000F /* ChantGuru.app */ = {
 			isa = PBXFileReference;
 			explicitFileType = "wrapper.application";
@@ -124,7 +135,7 @@
 		CA0000000000000000000015 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (CA000000000000000000000E /* candidate-segments.json in Resources */, CA0000000000000000000021 /* learning-section.json in Resources */, CA0000000000000000000023 /* additional-audio-catalogue.json in Resources */,);
+			files = (CA000000000000000000000E /* candidate-segments.json in Resources */, CA0000000000000000000021 /* learning-section.json in Resources */, CA0000000000000000000023 /* additional-audio-catalogue.json in Resources */, CA0000000000000000000025 /* additional-learning-sections.json in Resources */,);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CA0000000000000000000016 /* Project Debug */ = {

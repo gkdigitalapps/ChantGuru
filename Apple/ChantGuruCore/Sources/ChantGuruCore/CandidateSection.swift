@@ -104,12 +104,12 @@ public enum CandidateError: LocalizedError {
 }
 
 
-// Additional sections are audio-only acoustic candidates. Exact order and
+// Acoustic boundaries remain separate from accepted Telugu text. Exact order and
 // unique source identity prevent a section/recording mismatch.
 public enum AdditionalCandidateCatalogue {
     public static func decode(_ data: Data) throws -> [CandidateSection] {
         let entries = try JSONDecoder().decode([CandidateSection].self, from: data)
-        let expected = (2...6).map { String(format: "section-%02d", $0) }
+        let expected = (2...9).map { String(format: "section-%02d", $0) }
         guard entries.map(\.sectionId) == expected,
               entries.allSatisfy({ $0.stotraId == "vishnu-sahasranamam" }),
               Set(entries.map { $0.audio.sha256 }).count == entries.count else {

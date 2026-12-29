@@ -1,0 +1,49 @@
+#if canImport(AVFoundation)
+import AVFoundation
+import Foundation
+
+/// Build one bounded practice clip in memory. AVAudioPlayer reaches natural
+/// EOF at the boundary, independent of how frequently SwiftUI polls progress.
+public enum PracticeAudio {
+    public static func wave(source: URL, startMs: Int, endMs: Int) throws -> Data {
+        let file = try AVAudioFile(forReading: source, commonFormat: .pcmFormatInt16, interleaved: true)
+        let format = file.processingFormat
+        guard format.sampleRate == 44100, format.channelCount == 2,
+              startMs >= 0, endMs > startMs, endMs - startMs <= 90000 else {
+            throw CandidateError.invalid("Unexpected practice recording format or interval")
+        }
+        let first = AVAudioFramePosition((Double(startMs) * format.sampleRate / 1000).rounded())
+        let last = AVAudioFramePosition((Double(endMs) * format.sampleRate / 1000).rounded())
+        let count = AVAudioFrameCount(last - first)
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: count) else {
+            throw CandidateError.invalid("Cannot allocate the practice clip")
+        }
+        file.framePosition = first
+        try file.read(into: buffer, frameCount: count)
+        guard buffer.frameLength > 0, let samples = buffer.int16ChannelData,
+              count - buffer.frameLength <= 44 else {
+            throw CandidateError.invalid("Recording ended before the expected phrase")
+        }
+        let bytes = Int(buffer.frameLength) * 4
+        var data = Data(capacity: 44 + bytes)
+        func put<T: FixedWidthInteger>(_ value: T) {
+            var little = value.littleEndian
+            withUnsafeBytes(of: &little) { data.append(contentsOf: $0) }
+        }
+        data.append(Data("RIFF".utf8))
+        put(UInt32(bytes + 36))
+        data.append(Data("WAVEfmt ".utf8))
+        put(UInt32(16))
+        put(UInt16(1))
+        put(UInt16(2))
+        put(UInt32(44100))
+        put(UInt32(176400))
+        put(UInt16(4))
+        put(UInt16(16))
+        data.append(Data("data".utf8))
+        put(UInt32(bytes))
+        data.append(Data(bytes: samples[0], count: bytes))
+        return data
+    }
+}
+#endif

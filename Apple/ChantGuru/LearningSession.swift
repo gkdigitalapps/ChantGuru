@@ -23,14 +23,6 @@ final class LearningSession: ObservableObject {
         case whole = "Full sloka", guided = "Pada by pada"
         var id: String { rawValue }
     }
-    /// A catalogue entry represents content actually loaded by this build,
-    /// never a placeholder for an unavailable recording.
-    struct StotraEntry: Identifiable {
-        let id: String
-        let title: String
-        let sectionTitle: String
-        let recordedSlokas: Int
-    }
     struct WordSelection: Equatable {
         let segmentIndex: Int
         let wordIndex: Int
@@ -43,8 +35,18 @@ final class LearningSession: ObservableObject {
     }
 
     @Published var page: Page = .learn
-    @Published private(set) var catalogue: CandidateSection?
-    @Published private(set) var section: LearningSection?
+    private(set) var course: [CourseSection] = []
+    @Published private(set) var current: CourseSection?
+    var catalogue: CandidateSection? { current?.audio }
+    var section: LearningSection? { current?.text }
+    private let sectionKey = "chantguru.vishnu.last-section"
+    private var slokaKey: String { current?.bookmark ?? "chantguru.section01.last-sloka" }
+    private var recording: AVAudioPlayer?
+    private var clipOriginMs = 0
+    private var beforeAutoAdvance: CourseSection?
+    private var chantStarts: [String: Int] = [:]
+    private var chantOrigin: (id: String, number: Int?)?
+    @Published var continueChant = false
     @Published private(set) var selectedSlokaNumber = 1
     @Published private(set) var positionMs = 0
     @Published private(set) var isPlaying = false
@@ -68,7 +70,6 @@ final class LearningSession: ObservableObject {
     private var plan: Plan?
     private var clipIndex = 0
     private let defaults = UserDefaults.standard
-    private let slokaKey = "chantguru.section01.last-sloka"
     private let speedKey = "chantguru.learn.speed"
     private let repeatKey = "chantguru.learn.repeat"
     private let learnModeKey = "chantguru.learn.mode"
@@ -77,68 +78,74 @@ final class LearningSession: ObservableObject {
 
     init() {
         do {
-            guard let audioIndex = Bundle.main.url(forResource: "candidate-segments", withExtension: "json"),
-                  let content = Bundle.main.url(forResource: "learning-section", withExtension: "json") else {
-                throw CandidateError.invalid("Section 01 text or audio catalogue missing.")
+            func resource(_ name: String) throws -> Data {
+                guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
+                    throw CandidateError.invalid("Missing " + name)
+                }
+                return try Data(contentsOf: url)
             }
-            let decoded = try CandidateSection.decode(Data(contentsOf: audioIndex))
-            let learning = try LearningSection.decode(Data(contentsOf: content), catalogue: decoded)
-            catalogue = decoded
-            section = learning
+            course = try CourseSection.load(firstAudio: resource("candidate-segments"),
+                firstText: resource("learning-section"), extraAudio: resource("additional-audio-catalogue"),
+                extraText: resource("additional-learning-sections"))
+            guard let first = course.first else { throw CandidateError.invalid("No lessons available.") }
             learnerPauseSeconds = LearnerPauseCountdown.validatedSeconds(
-                defaults.object(forKey: LearnerPauseCountdown.preferenceKey(stotraID: learning.stotraId)) as? Int
+                defaults.object(forKey: LearnerPauseCountdown.preferenceKey(stotraID: first.text.stotraId)) as? Int
             )
-            let stored = defaults.integer(forKey: slokaKey)
-            selectedSlokaNumber = learning.sloka(number: stored)?.printedVerseNumber ?? learning.slokas.first?.printedVerseNumber ?? 1
             let savedSpeed = defaults.float(forKey: speedKey)
             if [Float(0.5), Float(0.75), Float(1.0)].contains(savedSpeed) { speed = savedSpeed }
             let savedRepeat = defaults.integer(forKey: repeatKey)
             if [1, 3, 5, 10].contains(savedRepeat) { repeatCount = savedRepeat }
             if let savedMode = defaults.string(forKey: learnModeKey).flatMap(LearnMode.init(rawValue:)) { learnMode = savedMode }
             if defaults.object(forKey: practiceGapKey) != nil { practiceGap = defaults.bool(forKey: practiceGapKey) }
-            positionMs = learnClip?.startMs ?? 0
-            if let url = try? privateAudioURL(), fileManager.fileExists(atPath: url.path) {
-                do { try openAudio(at: url) }
-                catch { message = "Stored audio could not be opened: \(error.localizedDescription)" }
-            }
-        } catch {
-            message = error.localizedDescription
-        }
+            let saved = defaults.string(forKey: sectionKey)
+            load(course.first(where: { $0.id == saved }) ?? first)
+        } catch { report(error) }
     }
 
-    var selectedStotraID: String? { section?.stotraId }
-    var stotraTitle: String {
-        // Section metadata carries the section title; this identifies the
-        // currently supported stotra. Future content needs its own metadata.
-        section?.stotraId == "vishnu-sahasranamam" ? "Vishnu Sahasranamam" : (section?.stotraId ?? "")
+    var stotraTitle: String { "Vishnu Sahasranamam" }
+    var sectionTitle: String { current?.heading ?? "" }
+    var isPassage: Bool { section?.isPassage == true }
+    func label(_ number: Int) -> String { section?.label(number) ?? "" }
+    func modeTitle(_ mode: LearnMode) -> String {
+        guard isPassage || selectedSlokaNumber == 0 else { return mode.rawValue }
+        return mode == .whole ? "Full part" : "Phrase by phrase"
     }
-    var availableStotras: [StotraEntry] {
-        guard let section else { return [] }
-        return [StotraEntry(id: section.stotraId, title: stotraTitle,
-                            sectionTitle: section.title, recordedSlokas: section.slokas.count)]
+    func savedNumber(_ entry: CourseSection) -> Int {
+        if let n = defaults.object(forKey: entry.bookmark) as? Int, entry.text.lesson(n) != nil { return n }
+        return entry.text.lessonNumbers.first ?? 1
     }
-    func chooseStotra(_ id: String) {
-        guard id == selectedStotraID else { return }
-        // Retain the already saved sloka and all learning preferences.
-        changePage(to: .learn)
+    func chooseSection(_ entry: CourseSection, page destination: Page = .learn) {
+        beforeAutoAdvance = nil
+        chantOrigin = nil
+        page = destination
+        if destination == .learn { defaults.set(entry.id, forKey: sectionKey) }
+        load(entry)
     }
-
-    var slokas: [LearningSection.Item] { section?.slokas ?? [] }
-    var selectedSloka: LearningSection.Item? { section?.sloka(number: selectedSlokaNumber) }
-    var printedNumbers: [Int] { slokas.compactMap(\.printedVerseNumber) }
+    private func load(_ entry: CourseSection) {
+        resetPlayback()
+        player?.stop()
+        player = nil
+        recording = nil
+        hasAudio = false
+        selectedWord = nil
+        current = entry
+        selectedSlokaNumber = savedNumber(entry)
+        chantStartNumber = chantStarts[entry.id]
+        positionMs = currentClip?.startMs ?? 0
+        do {
+            let url = try privateAudioURL()
+            if fileManager.fileExists(atPath: url.path) { try openAudio(at: url) }
+        } catch { report(error) }
+    }
+    var slokas: [LearningSection.Item] { section?.lessons ?? [] }
+    var selectedSloka: LearningSection.Item? { section?.lesson(selectedSlokaNumber) }
+    var printedNumbers: [Int] { section?.lessonNumbers ?? [] }
     var learningPosition: Int { selectedSloka?.learningOrder ?? 1 }
     var groups: [LearningSection.LearningGroup] { section?.groups ?? [] }
-    var selectedGroup: LearningSection.LearningGroup? { section?.group(containing: selectedSlokaNumber) }
-    var groupSlokas: [LearningSection.Item] {
-        guard let group = selectedGroup else { return slokas }
-        return slokas.filter { item in
-            guard let number = item.printedVerseNumber else { return false }
-            return group.printedVerseNumbers.contains(number)
-        }
-    }
-    func selectGroup(_ group: LearningSection.LearningGroup) {
-        if let first = group.printedVerseNumbers.first { selectSloka(first) }
-    }
+    var courseIndex: Int { course.firstIndex(where: { $0.id == current?.id }) ?? 0 }
+    var canGoBack: Bool { learningPosition > 1 || courseIndex > 0 }
+    var canGoForward: Bool { learningPosition < slokas.count || courseIndex + 1 < course.count }
+
     var usesLearnerPause: Bool {
         selectedWord != nil ? practiceGap : learnMode == .guided
     }
@@ -177,17 +184,18 @@ final class LearningSession: ObservableObject {
     }
     var chantClip: LearningSection.Clip? {
         guard let section, let catalogue else { return nil }
-        return section.continuousClip(startingAtPrintedSloka: chantStartNumber, catalogue: catalogue)
+        let first = chantStartNumber.flatMap { section.lesson($0)?.firstIndex } ?? 0
+        return section.clip(first: first, last: catalogue.segmentCount - 1, catalogue: catalogue)
     }
     // Always show the complete reading text so that one can jump backward
     // or forward; only the playback clip is narrowed to the chosen start.
     var chantItems: [LearningSection.Item] { section?.items ?? [] }
     var chantStartItemID: String? {
-        if let number = chantStartNumber { return section?.sloka(number: number)?.id }
+        if let number = chantStartNumber { return section?.lesson(number)?.id }
         return section?.items.first?.id
     }
     var chantStartLabel: String {
-        if let number = chantStartNumber { return "Sloka \(number)" }
+        if let number = chantStartNumber { return label(number) }
         return "Beginning"
     }
     var activeSegmentIndex: Int? {
@@ -216,17 +224,19 @@ final class LearningSession: ObservableObject {
     func clearMessage() { message = nil }
     func report(_ error: Error) { message = error.localizedDescription }
 
-    func changePage(to page: Page) {
-        resetPlayback()
-        self.page = page
-        seek(to: currentClip?.startMs ?? 0)
-    }
     func didChangePage() {
         resetPlayback()
+        if page == .learn {
+            if let previous = beforeAutoAdvance {
+                beforeAutoAdvance = nil
+                load(previous)
+            }
+            if let current { defaults.set(current.id, forKey: sectionKey) }
+        }
         seek(to: currentClip?.startMs ?? 0)
     }
     func selectSloka(_ number: Int) {
-        guard section?.sloka(number: number) != nil else { return }
+        guard section?.lesson(number) != nil else { return }
         resetPlayback()
         selectedWord = nil
         selectedSlokaNumber = number
@@ -236,7 +246,14 @@ final class LearningSession: ObservableObject {
     func moveSloka(_ delta: Int) {
         guard let index = printedNumbers.firstIndex(of: selectedSlokaNumber) else { return }
         let target = index + delta
-        if printedNumbers.indices.contains(target) { selectSloka(printedNumbers[target]) }
+        if printedNumbers.indices.contains(target) { selectSloka(printedNumbers[target]); return }
+        let neighbor = courseIndex + delta
+        guard course.indices.contains(neighbor) else { return }
+        let entry = course[neighbor]
+        let numbers = entry.text.lessonNumbers
+        guard let number = (delta > 0 ? numbers.first : numbers.last) else { return }
+        chooseSection(entry)
+        selectSloka(number)
     }
     func selectWord(_ word: String, index: Int, phraseIndex: Int) {
         guard selectedSloka?.phrases.contains(where: { $0.segmentIndex == phraseIndex }) == true else { return }
@@ -244,6 +261,14 @@ final class LearningSession: ObservableObject {
         resetPlayback()
         selectedWord = selectedWord == selection ? nil : selection
         seek(to: currentClip?.startMs ?? 0)
+    }
+    func playPhrase(_ phrase: LearningSection.Phrase) {
+        guard page == .learn, let text = phrase.text,
+              selectedSloka?.phrases.contains(phrase) == true else { return }
+        resetPlayback()
+        selectedWord = WordSelection(segmentIndex: phrase.segmentIndex, wordIndex: -1, text: text)
+        if hasAudio { toggleLearnPlayback() }
+        else { seek(to: currentClip?.startMs ?? 0) }
     }
     func clearPractice() {
         resetPlayback()
@@ -281,15 +306,15 @@ final class LearningSession: ObservableObject {
     /// Select a start position and begin uninterrupted playback to the end.
     /// The currently loaded teacher recording and Learn bookmark are untouched.
     func startChant(from number: Int?) {
-        guard page == .chant, let catalogue, let section,
-              let clip = section.continuousClip(startingAtPrintedSloka: number, catalogue: catalogue) else { return }
+        guard page == .chant, let current,
+              number == nil || current.text.lesson(number ?? -1) != nil else { return }
         resetPlayback()
+        chantOrigin = (current.id, number)
+        chantStarts[current.id] = number
         chantStartNumber = number
         chantStartRevision += 1
-        seek(to: clip.startMs)
-        if hasAudio {
-            begin(Plan(clips: [clip], learnerGap: false, looping: chantLoop))
-        }
+        seek(to: chantClip?.startMs ?? 0)
+        if hasAudio { toggleChantPlayback() }
     }
     func setChantLoop(_ enabled: Bool) {
         chantLoop = enabled
@@ -315,7 +340,8 @@ final class LearningSession: ObservableObject {
     func toggleChantPlayback() {
         if isPlaying { pause(); return }
         if plan != nil { resume(); return }
-        if let clip = chantClip {
+        if let clip = chantClip, let current {
+            chantOrigin = (current.id, chantStartNumber)
             begin(Plan(clips: [clip], learnerGap: false, looping: chantLoop))
         }
     }
@@ -326,11 +352,11 @@ final class LearningSession: ObservableObject {
     private func seek(to ms: Int) {
         let bounded = max(0, min(ms, catalogue?.audio.containerDurationMs ?? 0))
         positionMs = bounded
-        player?.currentTime = Double(bounded) / 1000
+        if page == .chant { recording?.currentTime = Double(bounded) / 1000 }
     }
     private func begin(_ plan: Plan) {
-        guard hasAudio, player != nil else {
-            message = "Import the exact teacher-only Section 01 MP3 first."
+        guard hasAudio, recording != nil else {
+            message = "Import the teacher recording for " + sectionTitle + "."
             return
         }
         guard !plan.clips.isEmpty else { return }
@@ -342,7 +368,20 @@ final class LearningSession: ObservableObject {
         guard let plan, plan.clips.indices.contains(clipIndex) else { resetPlayback(); return }
         isLearnerTurn = false
         learnerCountdown = nil
-        seek(to: plan.clips[clipIndex].startMs)
+        let clip = plan.clips[clipIndex]
+        seek(to: clip.startMs)
+        if page == .learn {
+            do {
+                let data = try PracticeAudio.wave(source: privateAudioURL(), startMs: clip.startMs, endMs: clip.endMs)
+                let bounded = try AVAudioPlayer(data: data)
+                bounded.enableRate = true
+                player = bounded
+                clipOriginMs = clip.startMs
+            } catch { resetPlayback(); report(error); return }
+        } else {
+            player = recording
+            clipOriginMs = 0
+        }
         startAudio()
     }
     private func startAudio() {
@@ -386,6 +425,25 @@ final class LearningSession: ObservableObject {
         if clipIndex + 1 < plan.clips.count {
             clipIndex += 1
             startClip()
+        } else if page == .chant && continueChant && (courseIndex + 1 < course.count || plan.looping) {
+            let next: CourseSection
+            let number: Int?
+            if courseIndex + 1 < course.count {
+                next = course[courseIndex + 1]
+                number = nil
+            } else if let origin = chantOrigin, let entry = course.first(where: { $0.id == origin.id }) {
+                next = entry
+                number = origin.number
+            } else { resetPlayback(); return }
+            if beforeAutoAdvance == nil { beforeAutoAdvance = current }
+            load(next)
+            chantStartNumber = number
+            chantStartRevision += 1
+            guard hasAudio, let clip = chantClip else {
+                message = "Import the teacher recording for " + next.heading + " to continue."
+                return
+            }
+            begin(Plan(clips: [clip], learnerGap: false, looping: plan.looping))
         } else if plan.looping {
             clipIndex = 0
             startClip()
@@ -393,8 +451,7 @@ final class LearningSession: ObservableObject {
             resetPlayback()
         }
     }
-    /// Actual media position drives highlighting, not a synthetic timer. Boundary
-    /// polling is approximate, preserving the existing crossfade candidate limits.
+    /// The display follows the media position. Practice clips end at their own EOF.
     func tick() {
         guard let plan, isPlaying, let player, plan.clips.indices.contains(clipIndex) else { return }
         if isLearnerTurn {
@@ -408,9 +465,9 @@ final class LearningSession: ObservableObject {
             return
         }
         let clip = plan.clips[clipIndex]
-        let time = Int((player.currentTime * 1000).rounded())
+        let time = clipOriginMs + Int((player.currentTime * 1000).rounded())
         // AVAudioPlayer may reset currentTime on natural EOF.
-        if time >= clip.endMs || !player.isPlaying {
+        if (page == .chant && time >= clip.endMs) || !player.isPlaying {
             player.pause()
             seek(to: clip.endMs)
             if LearnerPauseCountdown.shouldWait(learnerGap: plan.learnerGap, seconds: learnerPauseSeconds) {
@@ -426,7 +483,8 @@ final class LearningSession: ObservableObject {
                                        appropriateFor: nil, create: true)
         let folder = base.appendingPathComponent("ChantGuru", isDirectory: true)
         try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
-        return folder.appendingPathComponent("teacher-section01.mp3")
+        guard let current else { throw CandidateError.invalid("Select a section first.") }
+        return folder.appendingPathComponent(current.audioFile)
     }
     func importTeacherAudio(_ url: URL) {
         resetPlayback()
@@ -445,7 +503,7 @@ final class LearningSession: ObservableObject {
         guard let catalogue else { throw CandidateError.invalid("Catalogue not loaded.") }
         let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
         guard data.count == catalogue.audio.byteCount, digest == catalogue.audio.sha256 else {
-            throw CandidateError.invalid("Incorrect recording. Select the exact Section 01 - Teacher Only.mp3 file.")
+            throw CandidateError.invalid("Incorrect recording. Select " + catalogue.audio.assetName + ".")
         }
     }
     private func openAudio(at url: URL) throws {
@@ -460,6 +518,7 @@ final class LearningSession: ObservableObject {
             throw CandidateError.invalid("Audio duration differs from candidate metadata.")
         }
         player?.stop()
+        recording = replacement
         player = replacement
         hasAudio = true
         seek(to: currentClip?.startMs ?? 0)
