@@ -58,8 +58,6 @@ final class LearningSession: ObservableObject {
     @Published private(set) var learnMode: LearnMode = .whole
     @Published private(set) var speed: Float = 1.0
     @Published private(set) var selectedWord: WordSelection?
-    @Published private(set) var companionWordsVisible = true
-    private var companionHighlightTask: Task<Void, Never>?
     @Published private(set) var repeatCount = 1
     // nil = beginning of recording, including the opening invocation.
     // Start choice is session-only, independent of saved Learn progress.
@@ -261,7 +259,7 @@ final class LearningSession: ObservableObject {
     }
     func selectPracticePhrase(phraseIndex: Int, wordIndex: Int) {
         guard let phrase = selectedSloka?.phrases.first(where: { $0.segmentIndex == phraseIndex }) else { return }
-        // Preserve the pressed word as visual focus; the audio clip is still the complete pada.
+        // Retain the tapped word index for developer feedback; the audio and highlight are the full pada.
         playPhrase(phrase, tappedWordIndex: wordIndex)
     }
     func playPhrase(_ phrase: LearningSection.Phrase, tappedWordIndex: Int? = nil) {
@@ -270,18 +268,8 @@ final class LearningSession: ObservableObject {
         resetPlayback()
         let selection = WordSelection(segmentIndex: phrase.segmentIndex, wordIndex: tappedWordIndex ?? -1, text: text)
         selectedWord = selection
-        companionWordsVisible = tappedWordIndex == nil
         if hasAudio { toggleLearnPlayback() }
         else { seek(to: currentClip?.startMs ?? 0) }
-        if tappedWordIndex != nil {
-            // A short UI-only acknowledgement of the tap, not a claimed word timestamp.
-            companionHighlightTask = Task { @MainActor [weak self] in
-                do { try await Task.sleep(nanoseconds: 140_000_000) }
-                catch { return }
-                guard let self, self.selectedWord == selection, !Task.isCancelled else { return }
-                self.companionWordsVisible = true
-            }
-        }
     }
     func clearPractice() {
         resetPlayback()
@@ -420,9 +408,6 @@ final class LearningSession: ObservableObject {
         } else { startAudio() }
     }
     private func resetPlayback() {
-        companionHighlightTask?.cancel()
-        companionHighlightTask = nil
-        companionWordsVisible = true
         player?.pause()
         isPlaying = false
         isLearnerTurn = false

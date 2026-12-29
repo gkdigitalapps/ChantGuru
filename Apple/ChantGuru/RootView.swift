@@ -24,9 +24,6 @@ private enum Palette {
     static let selection = Color(uiColor: UIColor { tc in
         tc.userInterfaceStyle == .dark ? UIColor(red: 0.35, green: 0.27, blue: 0.12, alpha: 1) : UIColor(red: 0.98, green: 0.88, blue: 0.66, alpha: 1)
     })
-    static let pressedWord = Color(uiColor: UIColor { tc in
-        tc.userInterfaceStyle == .dark ? UIColor(red: 0.52, green: 0.39, blue: 0.15, alpha: 1) : UIColor(red: 1, green: 0.79, blue: 0.43, alpha: 1)
-    })
     static let button = Color(uiColor: UIColor { tc in
         tc.userInterfaceStyle == .dark ? UIColor(red: 0.63, green: 0.83, blue: 0.70, alpha: 1) : UIColor(red: 0.125, green: 0.30, blue: 0.24, alpha: 1)
     })
@@ -40,6 +37,11 @@ struct RootView: View {
     @ObservedObject var session: LearningSession
     @Environment(\.scenePhase) private var scenePhase
     @State private var importing = false
+    #if DEBUG
+    @AppStorage("chantguru.developer.showWordIDs") private var showWordIDs = false
+    #else
+    @State private var showWordIDs = false
+    #endif
     private let clock = Timer.publish(every: 0.025, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -86,9 +88,9 @@ struct RootView: View {
                                        description: Text("The private text or recording catalogue could not be loaded."))
             } else {
                 switch page {
-                case .catalogue: CatalogueScreen(session: session)
-                case .learn: LearnScreen(session: session, importAudio: { importing = true }).id(session.current?.id)
-                case .chant: ChantScreen(session: session, importAudio: { importing = true }).id(session.current?.id)
+                case .catalogue: CatalogueScreen(session: session, showWordIDs: $showWordIDs)
+                case .learn: LearnScreen(session: session, importAudio: { importing = true }, showWordIDs: showWordIDs).id(session.current?.id)
+                case .chant: ChantScreen(session: session, importAudio: { importing = true }, showWordIDs: showWordIDs).id(session.current?.id)
                 }
             }
         }
@@ -401,6 +403,7 @@ private struct StotraPortrait: View {
 @MainActor
 private struct CatalogueScreen: View {
     @ObservedObject var session: LearningSession
+    @Binding var showWordIDs: Bool
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
@@ -431,6 +434,16 @@ private struct CatalogueScreen: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                #if DEBUG
+                Surface {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Toggle("Developer review", isOn: $showWordIDs)
+                            .font(.headline).tint(Palette.accent)
+                        Text("Show stable word IDs in Learn and Chant Along.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                #endif
             }.padding(16).frame(maxWidth: 680).frame(maxWidth: .infinity)
         }
     }
@@ -578,6 +591,7 @@ private struct DevelopmentNote: View {
 private struct LearnScreen: View {
     @ObservedObject var session: LearningSession
     let importAudio: () -> Void
+    let showWordIDs: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ScaledMetric(relativeTo: .title2) private var accessibleVerseFont: CGFloat = 26
@@ -619,6 +633,7 @@ private struct LearnScreen: View {
             Brand()
             StotraHeading(title: session.stotraTitle)
             navigation
+            if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
         }
     }
 
@@ -646,6 +661,7 @@ private struct LearnScreen: View {
                 .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Palette.outline, lineWidth: 1.1) }
                 VStack(alignment: .leading, spacing: 12) {
                     navigation
+                    if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
                     scrollReading.frame(maxHeight: .infinity)
                     playback
                     DevelopmentNote()
@@ -668,13 +684,13 @@ private struct LearnScreen: View {
                     // The complete verse fits when possible; keep the active
                     // line reachable for a longer passage.
                     if let index = session.selectedSloka?.phrases.first?.segmentIndex {
-                        proxy.scrollTo(index)
+                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: 0))
                     }
                 }
                 .onChange(of: session.activeSegmentIndex) { _, index in
                     guard session.page == .learn, session.selectedWord == nil, let index else { return }
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                        proxy.scrollTo(index)
+                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: 0))
                     }
                 }
             }
@@ -969,24 +985,25 @@ private struct LearnScreen: View {
     }
 
     private func bookWord(_ word: BookWord, fontSize: CGFloat) -> some View {
-        let samePada = session.selectedWord?.segmentIndex == word.segmentIndex
-        let pressed = samePada && session.selectedWord?.wordIndex == word.wordIndex
-        let selected = samePada && (pressed || session.companionWordsVisible)
-        let speaking = !samePada && session.isPlaying && !session.isLearnerTurn &&
+        // Manual pada selection owns the highlight, even after one-shot
+        // playback ends. Never show an unrelated transport highlight while
+        // a word is selected. The containing pada remains the audio unit.
+        let selection = session.selectedWord
+        let selected = selection?.segmentIndex == word.segmentIndex
+        let speaking = selection == nil && session.isPlaying && !session.isLearnerTurn &&
             session.activeSegmentIndex == word.segmentIndex
+        // The audio unit is the complete pada. Every word in it gets one
+        // identical, simultaneous highlight; the tapped ID is only for review.
+        let fill: Color = selected ? Palette.selection : (speaking ? Palette.soft : Color.clear)
         return Button {
             session.selectPracticePhrase(phraseIndex: word.segmentIndex, wordIndex: word.wordIndex)
         } label: {
-            Text(word.text).font(TeluguTypography.font(size: fontSize))
+            labeledBookWord(word, size: fontSize, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil)
                 .foregroundStyle(Palette.accent).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 2).padding(.vertical, 3).frame(minHeight: 44)
-                .background(pressed ? Palette.pressedWord : (selected ? Palette.selection : (speaking ? Palette.soft : Color.clear)),
-                            in: RoundedRectangle(cornerRadius: 6))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6).strokeBorder(pressed ? Palette.accent : Color.clear, lineWidth: 1)
-                }
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: selected)
+                .background(fill, in: RoundedRectangle(cornerRadius: 6))
+                .animation(nil, value: selected)
         }.buttonStyle(.plain)
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityHint("Plays the entire highlighted phrase")
@@ -995,21 +1012,27 @@ private struct LearnScreen: View {
     private func bookLine(_ phrases: [LearningSection.Phrase], fontSize: CGFloat) -> some View {
         WordFlowLayout(spacing: 3) {
             ForEach(BookWord.words(in: phrases)) { word in
-                if word.wordIndex == 0 {
-                    bookWord(word, fontSize: fontSize).id(word.segmentIndex)
-                } else {
-                    bookWord(word, fontSize: fontSize)
-                }
+                bookWord(word, fontSize: fontSize)
+                    .id(WordScrollAnchor(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex))
             }
         }
         .frame(maxWidth: .infinity)
     }
 
+    private func selectedReviewID(segmentIndex: Int, wordIndex: Int) -> String? {
+        guard let catalogue = session.catalogue, catalogue.segments.indices.contains(segmentIndex),
+              wordIndex >= 0 else { return nil }
+        return catalogue.segments[segmentIndex].segmentId.uppercased()
+            + "-W" + String(format: "%02d", wordIndex + 1)
+    }
+
     private var verseFooter: some View {
         HStack(spacing: 6) {
-            if session.selectedWord != nil {
+            if let word = session.selectedWord {
+                let reviewID = showWordIDs && word.wordIndex >= 0 ?
+                    selectedReviewID(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex) : nil
                 Button { session.clearPractice() } label: {
-                    Label("Full sloka", systemImage: "xmark.circle.fill")
+                    Label(reviewID ?? "Full sloka", systemImage: "xmark.circle.fill")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(Palette.accent)
                         .frame(minHeight: 44)
@@ -1038,20 +1061,64 @@ private struct VerseWidthKey: PreferenceKey {
     }
 }
 
+/// A typed scroll anchor cannot collide with numeric printed-line IDs.
+private struct WordScrollAnchor: Hashable {
+    let segmentIndex: Int
+    let wordIndex: Int
+}
+
 /// One visual word keeps its original pada and local word index.
 private struct BookWord: Identifiable {
     let text: String
     let segmentIndex: Int
     let wordIndex: Int
+    let hasSourceText: Bool
     var id: String { "\(segmentIndex)-\(wordIndex)" }
+
+    func reviewID(in catalogue: CandidateSection?) -> String? {
+        guard hasSourceText, let catalogue,
+              catalogue.segments.indices.contains(segmentIndex) else { return nil }
+        return catalogue.segments[segmentIndex].segmentId.uppercased()
+            + "-W" + String(format: "%02d", wordIndex + 1)
+    }
 
     static func words(in phrases: [LearningSection.Phrase]) -> [BookWord] {
         phrases.flatMap { phrase in
             (phrase.text ?? "Opening invocation (audio only)")
                 .split(whereSeparator: \.isWhitespace).enumerated().map {
-                    BookWord(text: String($0.element), segmentIndex: phrase.segmentIndex, wordIndex: $0.offset)
+                    BookWord(text: String($0.element), segmentIndex: phrase.segmentIndex, wordIndex: $0.offset,
+                             hasSourceText: phrase.text != nil)
                 }
         }
+    }
+}
+
+/// The caption is purely a review identifier, never a word timestamp.
+@ViewBuilder
+private func labeledBookWord(_ word: BookWord, size: CGFloat, reviewID: String?) -> some View {
+    let wordText = Text(word.text).font(TeluguTypography.font(size: size))
+    if let reviewID {
+        VStack(spacing: 1) {
+            wordText
+            Text(reviewID)
+                .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                .foregroundStyle(Palette.accent)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+        .accessibilityElement(children: .combine)
+    } else {
+        wordText
+    }
+}
+
+private struct ReviewModeHeading: View {
+    let section: String
+    var body: some View {
+        Text("Developer review · Section " + section)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Palette.accent)
+            .frame(maxWidth: .infinity)
     }
 }
 
@@ -1296,6 +1363,7 @@ private struct PlaybackControls: View {
 private struct ChantScreen: View {
     @ObservedObject var session: LearningSession
     let importAudio: () -> Void
+    let showWordIDs: Bool
     @State private var showStart = false
     @State private var chantVerseWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .title2) private var chantVerseFont: CGFloat = 22
@@ -1306,6 +1374,7 @@ private struct ChantScreen: View {
         VStack(spacing: 12) {
             Brand()
             StotraHeading(title: session.stotraTitle)
+            if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
             Button {
                 session.pause()
                 showStart = true
@@ -1420,8 +1489,7 @@ private struct ChantScreen: View {
                 ForEach(Array(item.displayLines.enumerated()), id: \.offset) { entry in
                     WordFlowLayout(spacing: 3) {
                         ForEach(BookWord.words(in: entry.element)) { word in
-                            Text(word.text)
-                                .font(TeluguTypography.font(size: size))
+                            labeledBookWord(word, size: size, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil)
                                 .foregroundStyle(Palette.accent)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, 2).padding(.vertical, 5)
@@ -1433,14 +1501,27 @@ private struct ChantScreen: View {
                 }
             } else {
                 ForEach(item.phrases) { phrase in
-                    Text(phrase.text ?? "Opening invocation (audio only)")
-                        .font(session.isPassage ? .title2 : .body)
-                        .foregroundStyle(session.isPassage ? Palette.accent : .secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(5)
-                        .background(session.isPlaying && !session.isLearnerTurn &&
-                                    session.activeSegmentIndex == phrase.segmentIndex ? Palette.soft : Color.clear,
-                                    in: RoundedRectangle(cornerRadius: 8))
+                    Group {
+                        if showWordIDs, phrase.text != nil {
+                            WordFlowLayout(spacing: 3) {
+                                ForEach(BookWord.words(in: [phrase])) { word in
+                                    labeledBookWord(word, size: dynamicTypeSize.isAccessibilitySize ? chantVerseFont : 22,
+                                                    reviewID: word.reviewID(in: session.catalogue))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .padding(.horizontal, 2).padding(.vertical, 3)
+                                }
+                            }
+                        } else {
+                            Text(phrase.text ?? "Opening invocation (audio only)")
+                                .font(session.isPassage ? .title2 : .body)
+                        }
+                    }
+                    .foregroundStyle(session.isPassage ? Palette.accent : .secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(5)
+                    .background(session.isPlaying && !session.isLearnerTurn &&
+                                session.activeSegmentIndex == phrase.segmentIndex ? Palette.soft : Color.clear,
+                                in: RoundedRectangle(cornerRadius: 8))
                 }
             }
         }
