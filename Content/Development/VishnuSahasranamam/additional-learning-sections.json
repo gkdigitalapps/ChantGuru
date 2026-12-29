@@ -1842,5 +1842,3047 @@
         ]
       }
     ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-10",
+    "title": "Slokas 51–60",
+    "script": "Telugu",
+    "audioSHA256": "31eff16f77ebe8dd5bd1d89efdd3944d32e8eee5321f4a6bac6077d365d83201",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "b8c38be781d4244a73087dbf08b5541830f98d1ac8ed94af546dafcc329d76e3",
+    "items": [
+      {
+        "id": "s10-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 51,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "ధర్మగుబ్ధర్మకృద్ధర్మీ",
+            "segmentIndex": 0,
+            "sourceBlockId": "S10-B01"
+          },
+          {
+            "text": "సదసత్ క్షరమక్షరమ్",
+            "segmentIndex": 1,
+            "sourceBlockId": "S10-B02"
+          },
+          {
+            "text": "అవిజ్ఞాతా సహస్రాంశుః",
+            "segmentIndex": 2,
+            "sourceBlockId": "S10-B03"
+          },
+          {
+            "text": "విధాతా కృతలక్షణః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S10-B04"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 52,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "గభస్తినేమిః సత్త్వస్థః",
+            "segmentIndex": 4,
+            "sourceBlockId": "S10-B05"
+          },
+          {
+            "text": "సింహో భూతమహేశ్వరః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S10-B06"
+          },
+          {
+            "text": "ఆదిదేవో మహాదేవో",
+            "segmentIndex": 6,
+            "sourceBlockId": "S10-B07"
+          },
+          {
+            "text": "దేవేశో దేవభృద్గురుః",
+            "segmentIndex": 7,
+            "sourceBlockId": "S10-B08"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 53,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "ఉత్తరో గోపతిర్గోప్తా",
+            "segmentIndex": 8,
+            "sourceBlockId": "S10-B09"
+          },
+          {
+            "text": "జ్ఞానగమ్యః పురాతనః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S10-B10"
+          },
+          {
+            "text": "శరీరభూతభృద్భోక్తా",
+            "segmentIndex": 10,
+            "sourceBlockId": "S10-B11"
+          },
+          {
+            "text": "కపీంద్రో భూరిదక్షిణః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S10-B12"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 54,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "సోమపోఽమృతపః సోమః",
+            "segmentIndex": 12,
+            "sourceBlockId": "S10-B13"
+          },
+          {
+            "text": "పురుజిత్పురుసత్తమః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S10-B14"
+          },
+          {
+            "text": "వినయో జయః సత్యసంధో",
+            "segmentIndex": 14,
+            "sourceBlockId": "S10-B15"
+          },
+          {
+            "text": "దాశార్హః సాత్వతాం పతిః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S10-B16"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 55,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "జీవో వినయితా సాక్షీ",
+            "segmentIndex": 16,
+            "sourceBlockId": "S10-B17"
+          },
+          {
+            "text": "ముకుందోఽమితవిక్రమః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S10-B18"
+          },
+          {
+            "text": "అంభోనిధిరనంతాత్మా",
+            "segmentIndex": 18,
+            "sourceBlockId": "S10-B19"
+          },
+          {
+            "text": "మహోదధిశయోఽంతకః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S10-B20"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 56,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "అజో మహార్హః స్వాభావ్యో",
+            "segmentIndex": 20,
+            "sourceBlockId": "S10-B21"
+          },
+          {
+            "text": "జితామిత్రః ప్రమోదనః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S10-B22"
+          },
+          {
+            "text": "ఆనందో నందనో నందః",
+            "segmentIndex": 22,
+            "sourceBlockId": "S10-B23"
+          },
+          {
+            "text": "సత్యధర్మా త్రివిక్రమః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S10-B24"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 57,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "మహర్షిః కపిలాచార్యః",
+            "segmentIndex": 24,
+            "sourceBlockId": "S10-B25"
+          },
+          {
+            "text": "కృతజ్ఞో మేదినీపతిః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S10-B26"
+          },
+          {
+            "text": "త్రిపదస్త్రిదశాధ్యక్షో",
+            "segmentIndex": 26,
+            "sourceBlockId": "S10-B27"
+          },
+          {
+            "text": "మహాశృంగః కృతాంతకృత్",
+            "segmentIndex": 27,
+            "sourceBlockId": "S10-B28"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 58,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "మహావరాహో గోవిందః",
+            "segmentIndex": 28,
+            "sourceBlockId": "S10-B29"
+          },
+          {
+            "text": "సుషేణః కనకాంగదీ",
+            "segmentIndex": 29,
+            "sourceBlockId": "S10-B30"
+          },
+          {
+            "text": "గుహ్యో గభీరో గహనో",
+            "segmentIndex": 30,
+            "sourceBlockId": "S10-B31"
+          },
+          {
+            "text": "గుప్తశ్చక్రగదాధరః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S10-B32"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 59,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "వేధాః స్వాంగోఽజితః కృష్ణో",
+            "segmentIndex": 32,
+            "sourceBlockId": "S10-B33"
+          },
+          {
+            "text": "దృఢః సంకర్షణోఽచ్యుతః",
+            "segmentIndex": 33,
+            "sourceBlockId": "S10-B34"
+          },
+          {
+            "text": "వరుణో వారుణో వృక్షః",
+            "segmentIndex": 34,
+            "sourceBlockId": "S10-B35"
+          },
+          {
+            "text": "పుష్కరాక్షో మహామనాః",
+            "segmentIndex": 35,
+            "sourceBlockId": "S10-B36"
+          }
+        ]
+      },
+      {
+        "id": "s10-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 60,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "భగవాన్ భగహా నందీ",
+            "segmentIndex": 36,
+            "sourceBlockId": "S10-B37"
+          },
+          {
+            "text": "వనమాలీ హలాయుధః",
+            "segmentIndex": 37,
+            "sourceBlockId": "S10-B38"
+          },
+          {
+            "text": "ఆదిత్యో జ్యోతిరాదిత్యః",
+            "segmentIndex": 38,
+            "sourceBlockId": "S10-B39"
+          },
+          {
+            "text": "సహిష్ణుర్గతిసత్తమః",
+            "segmentIndex": 39,
+            "sourceBlockId": "S10-B40"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-10",
+        "title": "Slokas 51–60",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-11",
+    "title": "Slokas 61–70",
+    "script": "Telugu",
+    "audioSHA256": "d5337047465f98f47f683b027cada5a29cff97532409647ebf5b812ddcc1871f",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "b345770ba74ab9b47ff08b2c26e5006bdb3bca016874a564d719dde91a441296",
+    "items": [
+      {
+        "id": "s11-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 61,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "సుధన్వా ఖండపరశుః",
+            "segmentIndex": 0,
+            "sourceBlockId": "S11-B01"
+          },
+          {
+            "text": "దారుణో ద్రవిణప్రదః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S11-B02"
+          },
+          {
+            "text": "దివిస్పృక్ సర్వదృగ్వ్యాసో",
+            "segmentIndex": 2,
+            "sourceBlockId": "S11-B03"
+          },
+          {
+            "text": "వాచస్పతిరయోనిజః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S11-B04"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 62,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "త్రిసామా సామగః సామ",
+            "segmentIndex": 4,
+            "sourceBlockId": "S11-B05"
+          },
+          {
+            "text": "నిర్వాణం భేషజం భిషక్",
+            "segmentIndex": 5,
+            "sourceBlockId": "S11-B06"
+          },
+          {
+            "text": "సన్యాసకృచ్ఛమః శాంతో",
+            "segmentIndex": 6,
+            "sourceBlockId": "S11-B07"
+          },
+          {
+            "text": "నిష్ఠా శాంతిః పరాయణమ్",
+            "segmentIndex": 7,
+            "sourceBlockId": "S11-B08"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 63,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "శుభాంగః శాంతిదః స్రష్టా",
+            "segmentIndex": 8,
+            "sourceBlockId": "S11-B09"
+          },
+          {
+            "text": "కుముదః కువలేశయః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S11-B10"
+          },
+          {
+            "text": "గోహితో గోపతిర్గోప్తా",
+            "segmentIndex": 10,
+            "sourceBlockId": "S11-B11"
+          },
+          {
+            "text": "వృషభాక్షో వృషప్రియః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S11-B12"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 64,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "అనివర్తీ నివృత్తాత్మా",
+            "segmentIndex": 12,
+            "sourceBlockId": "S11-B13"
+          },
+          {
+            "text": "సంక్షేప్తా క్షేమకృచ్ఛివః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S11-B14"
+          },
+          {
+            "text": "శ్రీవత్సవక్షాః శ్రీవాసః",
+            "segmentIndex": 14,
+            "sourceBlockId": "S11-B15"
+          },
+          {
+            "text": "శ్రీపతిః శ్రీమతాం వరః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S11-B16"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 65,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "శ్రీదః శ్రీశః శ్రీనివాసః",
+            "segmentIndex": 16,
+            "sourceBlockId": "S11-B17"
+          },
+          {
+            "text": "శ్రీనిధిః శ్రీవిభావనః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S11-B18"
+          },
+          {
+            "text": "శ్రీధరః శ్రీకరః శ్రేయః",
+            "segmentIndex": 18,
+            "sourceBlockId": "S11-B19"
+          },
+          {
+            "text": "శ్రీమాన్ లోకత్రయాశ్రయః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S11-B20"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 66,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "స్వక్షః స్వంగః శతానందో",
+            "segmentIndex": 20,
+            "sourceBlockId": "S11-B21"
+          },
+          {
+            "text": "నందిర్జ్యోతిర్గణేశ్వరః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S11-B22"
+          },
+          {
+            "text": "విజితాత్మా విధేయాత్మా",
+            "segmentIndex": 22,
+            "sourceBlockId": "S11-B23"
+          },
+          {
+            "text": "సత్కీర్తిశ్ఛిన్నసంశయః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S11-B24"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 67,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "ఉదీర్ణః సర్వతశ్చక్షుః",
+            "segmentIndex": 24,
+            "sourceBlockId": "S11-B25"
+          },
+          {
+            "text": "అనీశః శాశ్వతస్థిరః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S11-B26"
+          },
+          {
+            "text": "భూశయో భూషణో భూతిః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S11-B27"
+          },
+          {
+            "text": "విశోకః శోకనాశనః",
+            "segmentIndex": 27,
+            "sourceBlockId": "S11-B28"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 68,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "అర్చిష్మానర్చితః కుంభో",
+            "segmentIndex": 28,
+            "sourceBlockId": "S11-B29"
+          },
+          {
+            "text": "విశుద్ధాత్మా విశోధనః",
+            "segmentIndex": 29,
+            "sourceBlockId": "S11-B30"
+          },
+          {
+            "text": "అనిరుద్ధోఽప్రతిరథః",
+            "segmentIndex": 30,
+            "sourceBlockId": "S11-B31"
+          },
+          {
+            "text": "ప్రద్యుమ్నోఽమితవిక్రమః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S11-B32"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 69,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "కాలనేమినిహా వీరః",
+            "segmentIndex": 32,
+            "sourceBlockId": "S11-B33"
+          },
+          {
+            "text": "శౌరిః శూరజనేశ్వరః",
+            "segmentIndex": 33,
+            "sourceBlockId": "S11-B34"
+          },
+          {
+            "text": "త్రిలోకాత్మా త్రిలోకేశః",
+            "segmentIndex": 34,
+            "sourceBlockId": "S11-B35"
+          },
+          {
+            "text": "కేశవః కేశిహా హరిః",
+            "segmentIndex": 35,
+            "sourceBlockId": "S11-B36"
+          }
+        ]
+      },
+      {
+        "id": "s11-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 70,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "కామదేవః కామపాలః",
+            "segmentIndex": 36,
+            "sourceBlockId": "S11-B37"
+          },
+          {
+            "text": "కామీ కాంతః కృతాగమః",
+            "segmentIndex": 37,
+            "sourceBlockId": "S11-B38"
+          },
+          {
+            "text": "అనిర్దేశ్యవపుర్విష్ణుః",
+            "segmentIndex": 38,
+            "sourceBlockId": "S11-B39"
+          },
+          {
+            "text": "వీరోఽనంతో ధనంజయః",
+            "segmentIndex": 39,
+            "sourceBlockId": "S11-B40"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-11",
+        "title": "Slokas 61–70",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-12",
+    "title": "Slokas 71–80",
+    "script": "Telugu",
+    "audioSHA256": "9b2f64aa7613900acabe75d4de129538fc0bd62f9f3d6154b3fe59f12f67a5f8",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "920d93e28676579530c580746abdf1906d17449567ac97e783a23393956a471e",
+    "items": [
+      {
+        "id": "s12-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 71,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "బ్రహ్మణ్యో బ్రహ్మకృద్ బ్రహ్మా",
+            "segmentIndex": 0,
+            "sourceBlockId": "S12-B01"
+          },
+          {
+            "text": "బ్రహ్మ బ్రహ్మవివర్ధనః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S12-B02"
+          },
+          {
+            "text": "బ్రహ్మవిద్ బ్రాహ్మణో బ్రహ్మీ",
+            "segmentIndex": 2,
+            "sourceBlockId": "S12-B03"
+          },
+          {
+            "text": "బ్రహ్మజ్ఞో బ్రాహ్మణప్రియః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S12-B04"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 72,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "మహాక్రమో మహాకర్మా",
+            "segmentIndex": 4,
+            "sourceBlockId": "S12-B05"
+          },
+          {
+            "text": "మహాతేజా మహోరగః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S12-B06"
+          },
+          {
+            "text": "మహాక్రతుర్మహాయజ్వా",
+            "segmentIndex": 6,
+            "sourceBlockId": "S12-B07"
+          },
+          {
+            "text": "మహాయజ్ఞో మహాహవిః",
+            "segmentIndex": 7,
+            "sourceBlockId": "S12-B08"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 73,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "స్తవ్యః స్తవప్రియః స్తోత్రం",
+            "segmentIndex": 8,
+            "sourceBlockId": "S12-B09"
+          },
+          {
+            "text": "స్తుతిః స్తోతా రణప్రియః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S12-B10"
+          },
+          {
+            "text": "పూర్ణః పూరయితా పుణ్యః",
+            "segmentIndex": 10,
+            "sourceBlockId": "S12-B11"
+          },
+          {
+            "text": "పుణ్యకీర్తిరనామయః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S12-B12"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 74,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "మనోజవస్తీర్థకరో",
+            "segmentIndex": 12,
+            "sourceBlockId": "S12-B13"
+          },
+          {
+            "text": "వసురేతా వసుప్రదః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S12-B14"
+          },
+          {
+            "text": "వసుప్రదో వాసుదేవో",
+            "segmentIndex": 14,
+            "sourceBlockId": "S12-B15"
+          },
+          {
+            "text": "వసుర్వసుమనా హవిః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S12-B16"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 75,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "సద్గతిః సత్కృతిః సత్తా",
+            "segmentIndex": 16,
+            "sourceBlockId": "S12-B17"
+          },
+          {
+            "text": "సద్భూతిః సత్పరాయణః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S12-B18"
+          },
+          {
+            "text": "శూరసేనో యదుశ్రేష్ఠః",
+            "segmentIndex": 18,
+            "sourceBlockId": "S12-B19"
+          },
+          {
+            "text": "సన్నివాసః సుయామునః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S12-B20"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 76,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "భూతావాసో వాసుదేవః",
+            "segmentIndex": 20,
+            "sourceBlockId": "S12-B21"
+          },
+          {
+            "text": "సర్వాసునిలయోఽనలః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S12-B22"
+          },
+          {
+            "text": "దర్పహా దర్పదో దృప్తో",
+            "segmentIndex": 22,
+            "sourceBlockId": "S12-B23"
+          },
+          {
+            "text": "దుర్ధరోఽథాపరాజితః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S12-B24"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 77,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "విశ్వమూర్తిర్మహామూర్తిః",
+            "segmentIndex": 24,
+            "sourceBlockId": "S12-B25"
+          },
+          {
+            "text": "దీప్తమూర్తిరమూర్తిమాన్",
+            "segmentIndex": 25,
+            "sourceBlockId": "S12-B26"
+          },
+          {
+            "text": "అనేకమూర్తిరవ్యక్తః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S12-B27"
+          },
+          {
+            "text": "శతమూర్తిః శతాననః",
+            "segmentIndex": 27,
+            "sourceBlockId": "S12-B28"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 78,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "ఏకో నైకః సవః కః కిం",
+            "segmentIndex": 28,
+            "sourceBlockId": "S12-B29"
+          },
+          {
+            "text": "యత్తత్పదమనుత్తమమ్",
+            "segmentIndex": 29,
+            "sourceBlockId": "S12-B30"
+          },
+          {
+            "text": "లోకబంధుర్లోకనాథో",
+            "segmentIndex": 30,
+            "sourceBlockId": "S12-B31"
+          },
+          {
+            "text": "మాధవో భక్తవత్సలః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S12-B32"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 79,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "సువర్ణవర్ణో హేమాంగో",
+            "segmentIndex": 32,
+            "sourceBlockId": "S12-B33"
+          },
+          {
+            "text": "వరాంగశ్చందనాంగదీ",
+            "segmentIndex": 33,
+            "sourceBlockId": "S12-B34"
+          },
+          {
+            "text": "వీరహా విషమః శూన్యో",
+            "segmentIndex": 34,
+            "sourceBlockId": "S12-B35"
+          },
+          {
+            "text": "ఘృతాశీరచలశ్చలః",
+            "segmentIndex": 35,
+            "sourceBlockId": "S12-B36"
+          }
+        ]
+      },
+      {
+        "id": "s12-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 80,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "అమానీ మానదో మాన్యో",
+            "segmentIndex": 36,
+            "sourceBlockId": "S12-B37"
+          },
+          {
+            "text": "లోకస్వామీ త్రిలోకధృక్",
+            "segmentIndex": 37,
+            "sourceBlockId": "S12-B38"
+          },
+          {
+            "text": "సుమేధా మేధజో ధన్యః",
+            "segmentIndex": 38,
+            "sourceBlockId": "S12-B39"
+          },
+          {
+            "text": "సత్యమేధా ధరాధరః",
+            "segmentIndex": 39,
+            "sourceBlockId": "S12-B40"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-12",
+        "title": "Slokas 71–80",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-13",
+    "title": "Slokas 81–90",
+    "script": "Telugu",
+    "audioSHA256": "9866518052e0bd361e89391bca52ff244108490dd654eeedf1638e00ac078949",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "2adbfcdbb6253459c08c84711591b3453e2cd52812d447ee3e10a78613d93564",
+    "items": [
+      {
+        "id": "s13-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 81,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "తేజోవృషో ద్యుతిధరః",
+            "segmentIndex": 0,
+            "sourceBlockId": "S13-B01"
+          },
+          {
+            "text": "సర్వశస్త్రభృతాం వరః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S13-B02"
+          },
+          {
+            "text": "ప్రగ్రహో నిగ్రహో వ్యగ్రో",
+            "segmentIndex": 2,
+            "sourceBlockId": "S13-B03"
+          },
+          {
+            "text": "నైకశృంగో గదాగ్రజః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S13-B04"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 82,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "చతుర్మూర్తిశ్చతుర్బాహుః",
+            "segmentIndex": 4,
+            "sourceBlockId": "S13-B05"
+          },
+          {
+            "text": "చతుర్వ్యూహశ్చతుర్గతిః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S13-B06"
+          },
+          {
+            "text": "చతురాత్మా చతుర్భావః",
+            "segmentIndex": 6,
+            "sourceBlockId": "S13-B07"
+          },
+          {
+            "text": "చతుర్వేదవిదేకపాత్",
+            "segmentIndex": 7,
+            "sourceBlockId": "S13-B08"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 83,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "సమావర్తోఽనివృత్తాత్మా",
+            "segmentIndex": 8,
+            "sourceBlockId": "S13-B09"
+          },
+          {
+            "text": "దుర్జయో దురతిక్రమః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S13-B10"
+          },
+          {
+            "text": "దుర్లభో దుర్గమో దుర్గో",
+            "segmentIndex": 10,
+            "sourceBlockId": "S13-B11"
+          },
+          {
+            "text": "దురావాసో దురారిహా",
+            "segmentIndex": 11,
+            "sourceBlockId": "S13-B12"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 84,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "శుభాంగో లోకసారంగః",
+            "segmentIndex": 12,
+            "sourceBlockId": "S13-B13"
+          },
+          {
+            "text": "సుతంతుస్తంతువర్ధనః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S13-B14"
+          },
+          {
+            "text": "ఇంద్రకర్మా మహాకర్మా",
+            "segmentIndex": 14,
+            "sourceBlockId": "S13-B15"
+          },
+          {
+            "text": "కృతకర్మా కృతాగమః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S13-B16"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 85,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "ఉద్భవః సుందరః సుందో",
+            "segmentIndex": 16,
+            "sourceBlockId": "S13-B17"
+          },
+          {
+            "text": "రత్ననాభః సులోచనః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S13-B18"
+          },
+          {
+            "text": "అర్కో వాజసనః శృంగీ",
+            "segmentIndex": 18,
+            "sourceBlockId": "S13-B19"
+          },
+          {
+            "text": "జయంతః సర్వవిజ్జయీ",
+            "segmentIndex": 19,
+            "sourceBlockId": "S13-B20"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 86,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "సువర్ణబిందురక్షోభ్యః",
+            "segmentIndex": 20,
+            "sourceBlockId": "S13-B21"
+          },
+          {
+            "text": "సర్వవాగీశ్వరేశ్వరః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S13-B22"
+          },
+          {
+            "text": "మహాహ్రదో మహాగర్తో",
+            "segmentIndex": 22,
+            "sourceBlockId": "S13-B23"
+          },
+          {
+            "text": "మహాభూతో మహానిధిః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S13-B24"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 87,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "కుముదః కుందరః కుందః",
+            "segmentIndex": 24,
+            "sourceBlockId": "S13-B25"
+          },
+          {
+            "text": "పర్జన్యః పావనోఽనిలః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S13-B26"
+          },
+          {
+            "text": "అమృతాశోఽమృతవపుః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S13-B27"
+          },
+          {
+            "text": "సర్వజ్ఞః సర్వతోముఖః",
+            "segmentIndex": 27,
+            "sourceBlockId": "S13-B28"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 88,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "సులభః సువ్రతః సిద్ధః",
+            "segmentIndex": 28,
+            "sourceBlockId": "S13-B29"
+          },
+          {
+            "text": "శత్రుజిత్ శత్రుతాపనః",
+            "segmentIndex": 29,
+            "sourceBlockId": "S13-B30"
+          },
+          {
+            "text": "న్యగ్రోధోదుంబరోఽశ్వత్థః",
+            "segmentIndex": 30,
+            "sourceBlockId": "S13-B31"
+          },
+          {
+            "text": "చాణూరాంధ్రనిషూదనః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S13-B32"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 89,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "సహస్రార్చిః సప్తజిహ్వః",
+            "segmentIndex": 32,
+            "sourceBlockId": "S13-B33"
+          },
+          {
+            "text": "సప్తైధాః సప్తవాహనః",
+            "segmentIndex": 33,
+            "sourceBlockId": "S13-B34"
+          },
+          {
+            "text": "అమూర్తిరనఘోఽచింత్యో",
+            "segmentIndex": 34,
+            "sourceBlockId": "S13-B35"
+          },
+          {
+            "text": "భయకృద్భయనాశనః",
+            "segmentIndex": 35,
+            "sourceBlockId": "S13-B36"
+          }
+        ]
+      },
+      {
+        "id": "s13-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 90,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "అణుర్బృహత్ కృశః స్థూలో",
+            "segmentIndex": 36,
+            "sourceBlockId": "S13-B37"
+          },
+          {
+            "text": "గుణభృన్నిర్గుణో మహాన్",
+            "segmentIndex": 37,
+            "sourceBlockId": "S13-B38"
+          },
+          {
+            "text": "అధృతః స్వధృతః స్వాస్యః",
+            "segmentIndex": 38,
+            "sourceBlockId": "S13-B39"
+          },
+          {
+            "text": "ప్రాగ్వంశో వంశవర్ధనః",
+            "segmentIndex": 39,
+            "sourceBlockId": "S13-B40"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-13",
+        "title": "Slokas 81–90",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-14",
+    "title": "Slokas 91–100",
+    "script": "Telugu",
+    "audioSHA256": "3df6a75e097af2b5759fbbab03ef64fe1959ed6dad416cdf0bfb4ba88187cd1d",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "5e3f61695c52cecd9efe9c702ecdd6dc5f7e2a79f5cb96128c5215fb715538ab",
+    "items": [
+      {
+        "id": "s14-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 91,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "భారభృత్ కథితో యోగీ",
+            "segmentIndex": 0,
+            "sourceBlockId": "S14-B01"
+          },
+          {
+            "text": "యోగీశః సర్వకామదః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S14-B02"
+          },
+          {
+            "text": "ఆశ్రమః శ్రమణః క్షామః",
+            "segmentIndex": 2,
+            "sourceBlockId": "S14-B03"
+          },
+          {
+            "text": "సుపర్ణో వాయువాహనః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S14-B04"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 92,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "ధనుర్ధరో ధనుర్వేదో",
+            "segmentIndex": 4,
+            "sourceBlockId": "S14-B05"
+          },
+          {
+            "text": "దండో దమయితా దమః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S14-B06"
+          },
+          {
+            "text": "అపరాజితః సర్వసహో",
+            "segmentIndex": 6,
+            "sourceBlockId": "S14-B07"
+          },
+          {
+            "text": "నియంతా నియమో యమః",
+            "segmentIndex": 7,
+            "sourceBlockId": "S14-B08"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 93,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "సత్త్వవాన్ సాత్త్వికః సత్యః",
+            "segmentIndex": 8,
+            "sourceBlockId": "S14-B09"
+          },
+          {
+            "text": "సత్యధర్మపరాయణః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S14-B10"
+          },
+          {
+            "text": "అభిప్రాయః ప్రియార్హోఽర్హః",
+            "segmentIndex": 10,
+            "sourceBlockId": "S14-B11"
+          },
+          {
+            "text": "ప్రియకృత్ ప్రీతివర్ధనః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S14-B12"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 94,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "విహాయసగతిర్జ్యోతిః",
+            "segmentIndex": 12,
+            "sourceBlockId": "S14-B13"
+          },
+          {
+            "text": "సురుచిర్హుతభుగ్విభుః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S14-B14"
+          },
+          {
+            "text": "రవిర్విరోచనః సూర్యః",
+            "segmentIndex": 14,
+            "sourceBlockId": "S14-B15"
+          },
+          {
+            "text": "సవితా రవిలోచనః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S14-B16"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 95,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "అనంతో హుతభుగ్భోక్తా",
+            "segmentIndex": 16,
+            "sourceBlockId": "S14-B17"
+          },
+          {
+            "text": "సుఖదో నైకజోఽగ్రజః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S14-B18"
+          },
+          {
+            "text": "అనిర్విణ్ణః సదామర్షీ",
+            "segmentIndex": 18,
+            "sourceBlockId": "S14-B19"
+          },
+          {
+            "text": "లోకాధిష్ఠానమద్భుతః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S14-B20"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 96,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "సనాత్సనాతనతమః",
+            "segmentIndex": 20,
+            "sourceBlockId": "S14-B21"
+          },
+          {
+            "text": "కపిలః కపిరవ్యయః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S14-B22"
+          },
+          {
+            "text": "స్వస్తిదః స్వస్తికృత్ స్వస్తి",
+            "segmentIndex": 22,
+            "sourceBlockId": "S14-B23"
+          },
+          {
+            "text": "స్వస్తిభుక్ స్వస్తిదక్షిణః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S14-B24"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 97,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "అరౌద్రః కుండలీ చక్రీ",
+            "segmentIndex": 24,
+            "sourceBlockId": "S14-B25"
+          },
+          {
+            "text": "విక్రమ్యూర్జితశాసనః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S14-B26"
+          },
+          {
+            "text": "శబ్దాతిగః శబ్దసహః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S14-B27"
+          },
+          {
+            "text": "శిశిరః శర్వరీకరః",
+            "segmentIndex": 27,
+            "sourceBlockId": "S14-B28"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 98,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "అక్రూరః పేశలో దక్షో",
+            "segmentIndex": 28,
+            "sourceBlockId": "S14-B29"
+          },
+          {
+            "text": "దక్షిణః క్షమిణాం వరః",
+            "segmentIndex": 29,
+            "sourceBlockId": "S14-B30"
+          },
+          {
+            "text": "విద్వత్తమో వీతభయః",
+            "segmentIndex": 30,
+            "sourceBlockId": "S14-B31"
+          },
+          {
+            "text": "పుణ్యశ్రవణకీర్తనః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S14-B32"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 99,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "ఉత్తారణో దుష్కృతిహా",
+            "segmentIndex": 32,
+            "sourceBlockId": "S14-B33",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "పుణ్యో దుఃస్వప్ననాశనః",
+            "segmentIndex": 33,
+            "sourceBlockId": "S14-B34",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "వీరహా రక్షణః సంతో",
+            "segmentIndex": 34,
+            "sourceBlockId": "S14-B35",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "జీవనః పర్యవస్థితః",
+            "segmentIndex": 35,
+            "sourceBlockId": "S14-B36",
+            "reviewNote": "Audio quality review pending"
+          }
+        ]
+      },
+      {
+        "id": "s14-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 100,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "అనంతరూపోఽనంతశ్రీః",
+            "segmentIndex": 36,
+            "sourceBlockId": "S14-B37",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "జితమన్యుర్భయాపహః",
+            "segmentIndex": 37,
+            "sourceBlockId": "S14-B38",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "చతురశ్రో గభీరాత్మా",
+            "segmentIndex": 38,
+            "sourceBlockId": "S14-B39",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "విదిశో వ్యాదిశో దిశః",
+            "segmentIndex": 39,
+            "sourceBlockId": "S14-B40",
+            "reviewNote": "Audio quality review pending"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-14",
+        "title": "Slokas 91–100",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-15",
+    "title": "Slokas 101–108",
+    "script": "Telugu",
+    "audioSHA256": "c962b0a5502ef9fd58d97e1845c37b1bd433659e8904ab1fe86c33b1f3af86c3",
+    "printedSlokaCount": 8,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "75e2c33a4dc9b850181d522436c5d64ae35a4ed98f1e5c5e8b1434f4d73cd2ce",
+    "items": [
+      {
+        "id": "s15-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 101,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "అనాదిర్భూర్భువో లక్ష్మీః",
+            "segmentIndex": 0,
+            "sourceBlockId": "S15-B01"
+          },
+          {
+            "text": "సువీరో రుచిరాంగదః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S15-B02"
+          },
+          {
+            "text": "జననో జనజన్మాదిః",
+            "segmentIndex": 2,
+            "sourceBlockId": "S15-B03"
+          },
+          {
+            "text": "భీమో భీమపరాక్రమః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S15-B04"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 102,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "ఆధారనిలయో ధాతా",
+            "segmentIndex": 4,
+            "sourceBlockId": "S15-B05"
+          },
+          {
+            "text": "పుష్పహాసః ప్రజాగరః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S15-B06"
+          },
+          {
+            "text": "ఊర్ధ్వగః సత్పథాచారః",
+            "segmentIndex": 6,
+            "sourceBlockId": "S15-B07"
+          },
+          {
+            "text": "ప్రాణదః ప్రణవః పణః",
+            "segmentIndex": 7,
+            "sourceBlockId": "S15-B08"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 103,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "ప్రమాణం ప్రాణనిలయః",
+            "segmentIndex": 8,
+            "sourceBlockId": "S15-B09"
+          },
+          {
+            "text": "ప్రాణభృత్ ప్రాణజీవనః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S15-B10"
+          },
+          {
+            "text": "తత్త్వం తత్త్వవిదేకాత్మా",
+            "segmentIndex": 10,
+            "sourceBlockId": "S15-B11"
+          },
+          {
+            "text": "జన్మమృత్యుజరాతిగః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S15-B12"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 104,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "భూర్భువః స్వస్తరుస్తారః",
+            "segmentIndex": 12,
+            "sourceBlockId": "S15-B13"
+          },
+          {
+            "text": "సవితా ప్రపితామహః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S15-B14"
+          },
+          {
+            "text": "యజ్ఞో యజ్ఞపతిర్యజ్వా",
+            "segmentIndex": 14,
+            "sourceBlockId": "S15-B15"
+          },
+          {
+            "text": "యజ్ఞాంగో యజ్ఞవాహనః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S15-B16"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 105,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "యజ్ఞభృద్యజ్ఞకృద్యజ్ఞీ",
+            "segmentIndex": 16,
+            "sourceBlockId": "S15-B17"
+          },
+          {
+            "text": "యజ్ఞభుగ్యజ్ఞసాధనః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S15-B18"
+          },
+          {
+            "text": "యజ్ఞాంతకృద్యజ్ఞగుహ్యమ్",
+            "segmentIndex": 18,
+            "sourceBlockId": "S15-B19",
+            "reviewNote": "Audio quality review pending"
+          },
+          {
+            "text": "అన్నమన్నాద ఏవ చ",
+            "segmentIndex": 19,
+            "sourceBlockId": "S15-B20",
+            "reviewNote": "Audio quality review pending"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 106,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "ఆత్మయోనిః స్వయంజాతో",
+            "segmentIndex": 20,
+            "sourceBlockId": "S15-B21"
+          },
+          {
+            "text": "వైఖానః సామగాయనః",
+            "segmentIndex": 21,
+            "sourceBlockId": "S15-B22"
+          },
+          {
+            "text": "దేవకీనందనః స్రష్టా",
+            "segmentIndex": 22,
+            "sourceBlockId": "S15-B23"
+          },
+          {
+            "text": "క్షితీశః పాపనాశనః",
+            "segmentIndex": 23,
+            "sourceBlockId": "S15-B24"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 107,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "శంఖభృన్నందకీ చక్రీ",
+            "segmentIndex": 24,
+            "sourceBlockId": "S15-B25"
+          },
+          {
+            "text": "శార్ఙ్గధన్వా గదాధరః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S15-B26"
+          },
+          {
+            "text": "రథాంగపాణిరక్షోభ్యః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S15-B27"
+          },
+          {
+            "text": "సర్వప్రహరణాయుధః",
+            "segmentIndex": 27,
+            "sourceBlockId": "S15-B28"
+          },
+          {
+            "text": "సర్వప్రహరణాయుధ ఓం నమ ఇతి",
+            "segmentIndex": 28,
+            "sourceBlockId": "S15-B29"
+          }
+        ]
+      },
+      {
+        "id": "s15-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 108,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "వనమాలీ గదీ శార్ఙ్గీ",
+            "segmentIndex": 29,
+            "sourceBlockId": "S15-B30"
+          },
+          {
+            "text": "శంఖీ చక్రీ చ నందకీ",
+            "segmentIndex": 30,
+            "sourceBlockId": "S15-B31"
+          },
+          {
+            "text": "శ్రీమన్నారాయణో విష్ణుర్",
+            "segmentIndex": 31,
+            "sourceBlockId": "S15-B32"
+          },
+          {
+            "text": "వాసుదేవోఽభిరక్షతు",
+            "segmentIndex": 32,
+            "sourceBlockId": "S15-B33"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-15",
+        "title": "Slokas 101–108",
+        "teluguTitle": "విష్ణు సహస్రనామం",
+        "printedVerseNumbers": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-16",
+    "title": "Uttara Pithika 1–9 (opening phrase missing)",
+    "script": "Telugu",
+    "audioSHA256": "29dc3ba0cb65f6afa47f37702ee727d9fb7faa4b738def21eaca6712b844e988",
+    "printedSlokaCount": 9,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "20a0b8cdfd532c57e86696bd2368457a60e5520944855bb45c119993bc704d7a",
+    "items": [
+      {
+        "id": "s16-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 1,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "కేశవస్య మహాత్మనః",
+            "segmentIndex": 0,
+            "sourceBlockId": "S16-B02"
+          },
+          {
+            "text": "నామ్నాం సహస్రం దివ్యానామ్",
+            "segmentIndex": 1,
+            "sourceBlockId": "S16-B03"
+          },
+          {
+            "text": "అశేషేణ ప్రకీర్తితమ్",
+            "segmentIndex": 2,
+            "sourceBlockId": "S16-B04"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 2,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "య ఇదం శృణుయాన్నిత్యం",
+            "segmentIndex": 3,
+            "sourceBlockId": "S16-B05"
+          },
+          {
+            "text": "యశ్చాపి పరికీర్తయేత్",
+            "segmentIndex": 4,
+            "sourceBlockId": "S16-B06"
+          },
+          {
+            "text": "నాశుభం ప్రాప్నుయాత్ కించిత్",
+            "segmentIndex": 5,
+            "sourceBlockId": "S16-B07"
+          },
+          {
+            "text": "సోఽముత్రేహ చ మానవః",
+            "segmentIndex": 6,
+            "sourceBlockId": "S16-B08"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 3,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "వేదాంతగో బ్రాహ్మణః స్యాత్",
+            "segmentIndex": 7,
+            "sourceBlockId": "S16-B09"
+          },
+          {
+            "text": "క్షత్రియో విజయీ భవేత్",
+            "segmentIndex": 8,
+            "sourceBlockId": "S16-B10"
+          },
+          {
+            "text": "వైశ్యో ధనసమృద్ధః స్యాత్",
+            "segmentIndex": 9,
+            "sourceBlockId": "S16-B11"
+          },
+          {
+            "text": "శూద్రః సుఖమవాప్నుయాత్",
+            "segmentIndex": 10,
+            "sourceBlockId": "S16-B12"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 4,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "ధర్మార్థీ ప్రాప్నుయాద్ధర్మమ్",
+            "segmentIndex": 11,
+            "sourceBlockId": "S16-B13"
+          },
+          {
+            "text": "అర్థార్థీ చార్థమాప్నుయాత్",
+            "segmentIndex": 12,
+            "sourceBlockId": "S16-B14"
+          },
+          {
+            "text": "కామానవాప్నుయాత్ కామీ",
+            "segmentIndex": 13,
+            "sourceBlockId": "S16-B15"
+          },
+          {
+            "text": "ప్రజార్థీ ప్రాప్నుయాత్ ప్రజామ్",
+            "segmentIndex": 14,
+            "sourceBlockId": "S16-B16"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 5,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "భక్తిమాన్ యః సదోత్థాయ",
+            "segmentIndex": 15,
+            "sourceBlockId": "S16-B17"
+          },
+          {
+            "text": "శుచిస్తద్గతమానసః",
+            "segmentIndex": 16,
+            "sourceBlockId": "S16-B18"
+          },
+          {
+            "text": "సహస్రం వాసుదేవస్య",
+            "segmentIndex": 17,
+            "sourceBlockId": "S16-B19"
+          },
+          {
+            "text": "నామ్నామేతత్ ప్రకీర్తయేత్",
+            "segmentIndex": 18,
+            "sourceBlockId": "S16-B20"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 6,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "యశః ప్రాప్నోతి విపులం",
+            "segmentIndex": 19,
+            "sourceBlockId": "S16-B21"
+          },
+          {
+            "text": "యాతి ప్రాధాన్యమేవ చ",
+            "segmentIndex": 20,
+            "sourceBlockId": "S16-B22"
+          },
+          {
+            "text": "అచలాం శ్రియమాప్నోతి",
+            "segmentIndex": 21,
+            "sourceBlockId": "S16-B23"
+          },
+          {
+            "text": "శ్రేయః ప్రాప్నోత్యనుత్తమమ్",
+            "segmentIndex": 22,
+            "sourceBlockId": "S16-B24"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 7,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "న భయం క్వచిదాప్నోతి",
+            "segmentIndex": 23,
+            "sourceBlockId": "S16-B25"
+          },
+          {
+            "text": "వీర్యం తేజశ్చ విందతి",
+            "segmentIndex": 24,
+            "sourceBlockId": "S16-B26"
+          },
+          {
+            "text": "భవత్యరోగో ద్యుతిమాన్",
+            "segmentIndex": 25,
+            "sourceBlockId": "S16-B27"
+          },
+          {
+            "text": "బలరూపగుణాన్వితః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S16-B28"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 8,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "రోగార్తో ముచ్యతే రోగాత్",
+            "segmentIndex": 27,
+            "sourceBlockId": "S16-B29"
+          },
+          {
+            "text": "బద్ధో ముచ్యేత బంధనాత్",
+            "segmentIndex": 28,
+            "sourceBlockId": "S16-B30"
+          },
+          {
+            "text": "భయాన్ముచ్యేత భీతస్తు",
+            "segmentIndex": 29,
+            "sourceBlockId": "S16-B31"
+          },
+          {
+            "text": "ముచ్యేతాపన్న ఆపదః",
+            "segmentIndex": 30,
+            "sourceBlockId": "S16-B32"
+          }
+        ]
+      },
+      {
+        "id": "s16-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 9,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "దుర్గాణ్యతితరత్యాశు",
+            "segmentIndex": 31,
+            "sourceBlockId": "S16-B33"
+          },
+          {
+            "text": "పురుషః పురుషోత్తమమ్",
+            "segmentIndex": 32,
+            "sourceBlockId": "S16-B34"
+          },
+          {
+            "text": "స్తువన్నామసహస్రేణ",
+            "segmentIndex": 33,
+            "sourceBlockId": "S16-B35"
+          },
+          {
+            "text": "నిత్యం భక్తిసమన్వితః",
+            "segmentIndex": 34,
+            "sourceBlockId": "S16-B36"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-16",
+        "title": "Uttara Pithika 1–9 (opening phrase missing)",
+        "teluguTitle": "ఉత్తర పీఠిక",
+        "printedVerseNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-17",
+    "title": "Uttara Pithika 10–19",
+    "script": "Telugu",
+    "audioSHA256": "36bfaa045b5076b9a322588f2b5a365e99f734d0f59ffc216b3f432dcbb85de3",
+    "printedSlokaCount": 10,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "e01390fdb4071d5316dd58cbf8776c9ce5f56c0878335b50375891afe17b3fc5",
+    "items": [
+      {
+        "id": "s17-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 10,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "వాసుదేవాశ్రయో మర్త్యో",
+            "segmentIndex": 0,
+            "sourceBlockId": "S17-B01"
+          },
+          {
+            "text": "వాసుదేవపరాయణః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S17-B02"
+          },
+          {
+            "text": "సర్వపాపవిశుద్ధాత్మా",
+            "segmentIndex": 2,
+            "sourceBlockId": "S17-B03"
+          },
+          {
+            "text": "యాతి బ్రహ్మ సనాతనమ్",
+            "segmentIndex": 3,
+            "sourceBlockId": "S17-B04"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 11,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "న వాసుదేవభక్తానామ్",
+            "segmentIndex": 4,
+            "sourceBlockId": "S17-B05"
+          },
+          {
+            "text": "అశుభం విద్యతే క్వచిత్",
+            "segmentIndex": 5,
+            "sourceBlockId": "S17-B06"
+          },
+          {
+            "text": "జన్మమృత్యుజరావ్యాధి",
+            "segmentIndex": 6,
+            "sourceBlockId": "S17-B07"
+          },
+          {
+            "text": "భయం నైవోపజాయతే",
+            "segmentIndex": 7,
+            "sourceBlockId": "S17-B08"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 12,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "ఇమం స్తవమధీయానః",
+            "segmentIndex": 8,
+            "sourceBlockId": "S17-B09"
+          },
+          {
+            "text": "శ్రద్ధాభక్తిసమన్వితః",
+            "segmentIndex": 9,
+            "sourceBlockId": "S17-B10"
+          },
+          {
+            "text": "యుజ్యేతాత్మసుఖక్షాంతి",
+            "segmentIndex": 10,
+            "sourceBlockId": "S17-B11"
+          },
+          {
+            "text": "శ్రీధృతిస్మృతికీర్తిభిః",
+            "segmentIndex": 11,
+            "sourceBlockId": "S17-B12"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 13,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "న క్రోధో న చ మాత్సర్యం",
+            "segmentIndex": 12,
+            "sourceBlockId": "S17-B13"
+          },
+          {
+            "text": "న లోభో నాశుభా మతిః",
+            "segmentIndex": 13,
+            "sourceBlockId": "S17-B14"
+          },
+          {
+            "text": "భవంతి కృతపుణ్యానాం",
+            "segmentIndex": 14,
+            "sourceBlockId": "S17-B15"
+          },
+          {
+            "text": "భక్తానాం పురుషోత్తమే",
+            "segmentIndex": 15,
+            "sourceBlockId": "S17-B16"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 14,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "ద్యౌః సచంద్రార్కనక్షత్రం",
+            "segmentIndex": 16,
+            "sourceBlockId": "S17-B17"
+          },
+          {
+            "text": "ఖం దిశో భూర్మహోదధిః",
+            "segmentIndex": 17,
+            "sourceBlockId": "S17-B18"
+          },
+          {
+            "text": "వాసుదేవస్య వీర్యేణ",
+            "segmentIndex": 18,
+            "sourceBlockId": "S17-B19"
+          },
+          {
+            "text": "విధృతాని మహాత్మనః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S17-B20"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 15,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "ససురాసురగంధర్వం",
+            "segmentIndex": 20,
+            "sourceBlockId": "S17-B21"
+          },
+          {
+            "text": "సయక్షోరగరాక్షసమ్",
+            "segmentIndex": 21,
+            "sourceBlockId": "S17-B22"
+          },
+          {
+            "text": "జగద్వశే వర్తతేదం",
+            "segmentIndex": 22,
+            "sourceBlockId": "S17-B23"
+          },
+          {
+            "text": "కృష్ణస్య సచరాచరమ్",
+            "segmentIndex": 23,
+            "sourceBlockId": "S17-B24"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-07",
+        "kind": "sloka",
+        "printedVerseNumber": 16,
+        "learningOrder": 7,
+        "phrases": [
+          {
+            "text": "ఇంద్రియాణి మనో బుద్ధిః",
+            "segmentIndex": 24,
+            "sourceBlockId": "S17-B25"
+          },
+          {
+            "text": "సత్త్వం తేజో బలం ధృతిః",
+            "segmentIndex": 25,
+            "sourceBlockId": "S17-B26"
+          },
+          {
+            "text": "వాసుదేవాత్మకాన్యాహుః",
+            "segmentIndex": 26,
+            "sourceBlockId": "S17-B27"
+          },
+          {
+            "text": "క్షేత్రం క్షేత్రజ్ఞ ఏవ చ",
+            "segmentIndex": 27,
+            "sourceBlockId": "S17-B28"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-08",
+        "kind": "sloka",
+        "printedVerseNumber": 17,
+        "learningOrder": 8,
+        "phrases": [
+          {
+            "text": "సర్వాగమానామాచారః",
+            "segmentIndex": 28,
+            "sourceBlockId": "S17-B29"
+          },
+          {
+            "text": "ప్రథమం పరికల్పతే",
+            "segmentIndex": 29,
+            "sourceBlockId": "S17-B30"
+          },
+          {
+            "text": "ఆచారప్రభవో ధర్మో",
+            "segmentIndex": 30,
+            "sourceBlockId": "S17-B31"
+          },
+          {
+            "text": "ధర్మస్య ప్రభురచ్యుతః",
+            "segmentIndex": 31,
+            "sourceBlockId": "S17-B32"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-09",
+        "kind": "sloka",
+        "printedVerseNumber": 18,
+        "learningOrder": 9,
+        "phrases": [
+          {
+            "text": "ఋషయః పితరో దేవా",
+            "segmentIndex": 32,
+            "sourceBlockId": "S17-B33"
+          },
+          {
+            "text": "మహాభూతాని ధాతవః",
+            "segmentIndex": 33,
+            "sourceBlockId": "S17-B34"
+          },
+          {
+            "text": "జంగమాజంగమం చేదం",
+            "segmentIndex": 34,
+            "sourceBlockId": "S17-B35"
+          },
+          {
+            "text": "జగన్నారాయణోద్భవమ్",
+            "segmentIndex": 35,
+            "sourceBlockId": "S17-B36"
+          }
+        ]
+      },
+      {
+        "id": "s17-item-10",
+        "kind": "sloka",
+        "printedVerseNumber": 19,
+        "learningOrder": 10,
+        "phrases": [
+          {
+            "text": "యోగో జ్ఞానం తథా సాంఖ్యం",
+            "segmentIndex": 36,
+            "sourceBlockId": "S17-B37"
+          },
+          {
+            "text": "విద్యాః శిల్పాది కర్మ చ",
+            "segmentIndex": 37,
+            "sourceBlockId": "S17-B38"
+          },
+          {
+            "text": "వేదాః శాస్త్రాణి విజ్ఞానమ్",
+            "segmentIndex": 38,
+            "sourceBlockId": "S17-B39"
+          },
+          {
+            "text": "ఏతత్సర్వం జనార్దనాత్",
+            "segmentIndex": 39,
+            "sourceBlockId": "S17-B40"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-17",
+        "title": "Uttara Pithika 10–19",
+        "teluguTitle": "ఉత్తర పీఠిక",
+        "printedVerseNumbers": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-18",
+    "title": "Uttara Pithika 20–25",
+    "script": "Telugu",
+    "audioSHA256": "68b6fc295ac063e038612342b54aa301efea2176ae50ce866b729706a828f5f6",
+    "printedSlokaCount": 6,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "6b3a4aed0ce9dc2b6cef9a1de5df11163490eb6ce8d83ee833e18545dc5d5168",
+    "items": [
+      {
+        "id": "s18-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 20,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "ఏకో విష్ణుర్మహద్భూతం",
+            "segmentIndex": 0,
+            "sourceBlockId": "S18-B01"
+          },
+          {
+            "text": "పృథగ్భూతాన్యనేకశః",
+            "segmentIndex": 1,
+            "sourceBlockId": "S18-B02"
+          },
+          {
+            "text": "త్రిలోకాన్వ్యాప్య భూతాత్మా",
+            "segmentIndex": 2,
+            "sourceBlockId": "S18-B03"
+          },
+          {
+            "text": "భుంక్తే విశ్వభుగవ్యయః",
+            "segmentIndex": 3,
+            "sourceBlockId": "S18-B04"
+          }
+        ]
+      },
+      {
+        "id": "s18-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 21,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "ఇమం స్తవం భగవతో",
+            "segmentIndex": 4,
+            "sourceBlockId": "S18-B05"
+          },
+          {
+            "text": "విష్ణోర్వ్యాసేన కీర్తితమ్",
+            "segmentIndex": 5,
+            "sourceBlockId": "S18-B06"
+          },
+          {
+            "text": "పఠేద్య ఇచ్ఛేత్ పురుషః",
+            "segmentIndex": 6,
+            "sourceBlockId": "S18-B07"
+          },
+          {
+            "text": "శ్రేయః ప్రాప్తుం సుఖాని చ",
+            "segmentIndex": 7,
+            "sourceBlockId": "S18-B08"
+          }
+        ]
+      },
+      {
+        "id": "s18-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 22,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "విశ్వేశ్వరమజం దేవం",
+            "segmentIndex": 8,
+            "sourceBlockId": "S18-B09"
+          },
+          {
+            "text": "జగతః ప్రభుమవ్యయమ్",
+            "segmentIndex": 9,
+            "sourceBlockId": "S18-B10"
+          },
+          {
+            "text": "భజంతి యే పుష్కరాక్షం",
+            "segmentIndex": 10,
+            "sourceBlockId": "S18-B11"
+          },
+          {
+            "text": "న తే యాంతి పరాభవమ్",
+            "segmentIndex": 11,
+            "sourceBlockId": "S18-B12"
+          },
+          {
+            "text": "న తే యాంతి పరాభవమ్ ఓం నమ ఇతి",
+            "segmentIndex": 12,
+            "sourceBlockId": "S18-B13"
+          }
+        ]
+      },
+      {
+        "id": "s18-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 23,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "అర్జున ఉవాచ",
+            "segmentIndex": 13,
+            "sourceBlockId": "S18-B14"
+          },
+          {
+            "text": "పద్మపత్రవిశాలాక్ష",
+            "segmentIndex": 14,
+            "sourceBlockId": "S18-B15"
+          },
+          {
+            "text": "పద్మనాభ సురోత్తమ",
+            "segmentIndex": 15,
+            "sourceBlockId": "S18-B16"
+          },
+          {
+            "text": "భక్తానామనురక్తానాం",
+            "segmentIndex": 16,
+            "sourceBlockId": "S18-B17"
+          },
+          {
+            "text": "త్రాతా భవ జనార్దన",
+            "segmentIndex": 17,
+            "sourceBlockId": "S18-B18"
+          }
+        ]
+      },
+      {
+        "id": "s18-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 24,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "శ్రీభగవాన్ ఉవాచ",
+            "segmentIndex": 18,
+            "sourceBlockId": "S18-B19"
+          },
+          {
+            "text": "యో మాం నామసహస్రేణ",
+            "segmentIndex": 19,
+            "sourceBlockId": "S18-B20"
+          },
+          {
+            "text": "స్తోతుమిచ్ఛతి పాండవ",
+            "segmentIndex": 20,
+            "sourceBlockId": "S18-B21"
+          },
+          {
+            "text": "సోఽహమేకేన శ్లోకేన",
+            "segmentIndex": 21,
+            "sourceBlockId": "S18-B22"
+          },
+          {
+            "text": "స్తుత ఏవ న సందేహః",
+            "segmentIndex": 22,
+            "sourceBlockId": "S18-B23"
+          },
+          {
+            "text": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+            "segmentIndex": 23,
+            "sourceBlockId": "S18-B24"
+          },
+          {
+            "text": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+            "segmentIndex": 24,
+            "sourceBlockId": "S18-B25",
+            "reviewNote": "Alignment pending"
+          }
+        ]
+      },
+      {
+        "id": "s18-item-06",
+        "kind": "sloka",
+        "printedVerseNumber": 25,
+        "learningOrder": 6,
+        "phrases": [
+          {
+            "text": "వ్యాస ఉవాచ",
+            "segmentIndex": 25,
+            "sourceBlockId": "S18-B26",
+            "reviewNote": "Alignment pending"
+          },
+          {
+            "text": "వాసనాద్వాసుదేవస్య",
+            "segmentIndex": 26,
+            "sourceBlockId": "S18-B27"
+          },
+          {
+            "text": "వాసితం భువనత్రయమ్",
+            "segmentIndex": 27,
+            "sourceBlockId": "S18-B28"
+          },
+          {
+            "text": "సర్వభూతనివాసోఽసి",
+            "segmentIndex": 28,
+            "sourceBlockId": "S18-B29"
+          },
+          {
+            "text": "వాసుదేవ నమోఽస్తు తే",
+            "segmentIndex": 29,
+            "sourceBlockId": "S18-B30"
+          },
+          {
+            "text": "శ్రీవాసుదేవ నమోఽస్తు తే ఓం నమ ఇతి",
+            "segmentIndex": 30,
+            "sourceBlockId": "S18-B31"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-18",
+        "title": "Uttara Pithika 20–25",
+        "teluguTitle": "ఉత్తర పీఠిక",
+        "printedVerseNumbers": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-19",
+    "title": "Uttara Pithika 26–30",
+    "script": "Telugu",
+    "audioSHA256": "c3d9e0a6bcb89addd93d93ba3430c5fe065adbde396971aebf4fca810500d172",
+    "printedSlokaCount": 5,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "d12719d302ecf76c080fae689bcac244689768791e544f270913f3c91008a68c",
+    "items": [
+      {
+        "id": "s19-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 26,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "పార్వత్యువాచ",
+            "segmentIndex": 0,
+            "sourceBlockId": "S19-B01"
+          },
+          {
+            "text": "కేనోపాయేన లఘునా",
+            "segmentIndex": 1,
+            "sourceBlockId": "S19-B02"
+          },
+          {
+            "text": "విష్ణోర్నామసహస్రకమ్",
+            "segmentIndex": 2,
+            "sourceBlockId": "S19-B03"
+          },
+          {
+            "text": "పఠ్యతే పండితైర్నిత్యం",
+            "segmentIndex": 3,
+            "sourceBlockId": "S19-B04"
+          },
+          {
+            "text": "శ్రోతుమిచ్ఛామ్యహం ప్రభో",
+            "segmentIndex": 4,
+            "sourceBlockId": "S19-B05"
+          }
+        ]
+      },
+      {
+        "id": "s19-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 27,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "ఈశ్వర ఉవాచ",
+            "segmentIndex": 5,
+            "sourceBlockId": "S19-B06"
+          },
+          {
+            "text": "శ్రీరామ రామ రామేతి",
+            "segmentIndex": 6,
+            "sourceBlockId": "S19-B07"
+          },
+          {
+            "text": "రమే రామే మనోరమే",
+            "segmentIndex": 7,
+            "sourceBlockId": "S19-B08"
+          },
+          {
+            "text": "సహస్రనామతుల్యం తత్",
+            "segmentIndex": 8,
+            "sourceBlockId": "S19-B09"
+          },
+          {
+            "text": "రామనామ వరాననే",
+            "segmentIndex": 9,
+            "sourceBlockId": "S19-B10"
+          },
+          {
+            "text": "రామ నామ వరానన ఓం నమ ఇతి",
+            "segmentIndex": 10,
+            "sourceBlockId": "S19-B11"
+          }
+        ]
+      },
+      {
+        "id": "s19-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 28,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "బ్రహ్మోవాచ",
+            "segmentIndex": 11,
+            "sourceBlockId": "S19-B12"
+          },
+          {
+            "text": "నమోఽస్త్వనంతాయ సహస్రమూర్తయే",
+            "segmentIndex": 12,
+            "sourceBlockId": "S19-B13"
+          },
+          {
+            "text": "సహస్రపాదాక్షిశిరోరుబాహవే",
+            "segmentIndex": 13,
+            "sourceBlockId": "S19-B14"
+          },
+          {
+            "text": "సహస్రనామ్నే పురుషాయ శాశ్వతే",
+            "segmentIndex": 14,
+            "sourceBlockId": "S19-B15"
+          },
+          {
+            "text": "సహస్రకోటీయుగధారిణే నమః",
+            "segmentIndex": 15,
+            "sourceBlockId": "S19-B16"
+          },
+          {
+            "text": "సహస్రకోటీయుగధారిణే నమ ఓం నమ ఇతి",
+            "segmentIndex": 16,
+            "sourceBlockId": "S19-B17"
+          }
+        ]
+      },
+      {
+        "id": "s19-item-04",
+        "kind": "sloka",
+        "printedVerseNumber": 29,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "సంజయ ఉవాచ",
+            "segmentIndex": 17,
+            "sourceBlockId": "S19-B18"
+          },
+          {
+            "text": "యత్ర యోగేశ్వరః కృష్ణో",
+            "segmentIndex": 18,
+            "sourceBlockId": "S19-B19"
+          },
+          {
+            "text": "యత్ర పార్థో ధనుర్ధరః",
+            "segmentIndex": 19,
+            "sourceBlockId": "S19-B20"
+          },
+          {
+            "text": "తత్ర శ్రీర్విజయో భూతిః",
+            "segmentIndex": 20,
+            "sourceBlockId": "S19-B21"
+          },
+          {
+            "text": "ధ్రువా నీతిర్మతిర్మమ",
+            "segmentIndex": 21,
+            "sourceBlockId": "S19-B22"
+          }
+        ]
+      },
+      {
+        "id": "s19-item-05",
+        "kind": "sloka",
+        "printedVerseNumber": 30,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "శ్రీ భగవాన్ ఉవాచ",
+            "segmentIndex": 22,
+            "sourceBlockId": "S19-B23"
+          },
+          {
+            "text": "అనన్యాశ్చింతయంతో మాం",
+            "segmentIndex": 23,
+            "sourceBlockId": "S19-B24"
+          },
+          {
+            "text": "యే జనాః పర్యుపాసతే",
+            "segmentIndex": 24,
+            "sourceBlockId": "S19-B25"
+          },
+          {
+            "text": "తేషాం నిత్యాభియుక్తానాం",
+            "segmentIndex": 25,
+            "sourceBlockId": "S19-B26"
+          },
+          {
+            "text": "యోగక్షేమం వహామ్యహమ్",
+            "segmentIndex": 26,
+            "sourceBlockId": "S19-B27"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-19",
+        "title": "Uttara Pithika 26–30",
+        "teluguTitle": "ఉత్తర పీఠిక",
+        "printedVerseNumbers": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "developmentStatus": "accepted-for-private-development",
+    "stotraId": "vishnu-sahasranamam",
+    "sectionId": "section-20",
+    "title": "Uttara Pithika 31–33 · Kshamapana",
+    "script": "Telugu",
+    "audioSHA256": "e22cc7ebc1a62d6b76bede296dd8c0cb85e755d11d6097bb372c450d77e6f002",
+    "printedSlokaCount": 3,
+    "omittedPrintedVerses": [],
+    "wordTimingStatus": "not-aligned",
+    "reviewSHA256": "034318c913c462b908dda6aa7d43404b6f8ce07745ea9341ad6db0b89c71755f",
+    "items": [
+      {
+        "id": "s20-item-01",
+        "kind": "sloka",
+        "printedVerseNumber": 31,
+        "learningOrder": 1,
+        "phrases": [
+          {
+            "text": "పరిత్రాణాయ సాధూనాం",
+            "segmentIndex": 0,
+            "sourceBlockId": "S20-B01"
+          },
+          {
+            "text": "వినాశాయ చ దుష్కృతామ్",
+            "segmentIndex": 1,
+            "sourceBlockId": "S20-B02"
+          },
+          {
+            "text": "ధర్మసంస్థాపనార్థాయ",
+            "segmentIndex": 2,
+            "sourceBlockId": "S20-B03"
+          },
+          {
+            "text": "సంభవామి యుగే యుగే",
+            "segmentIndex": 3,
+            "sourceBlockId": "S20-B04"
+          }
+        ]
+      },
+      {
+        "id": "s20-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 32,
+        "learningOrder": 2,
+        "phrases": [
+          {
+            "text": "ఆర్తా విషణ్ణాః శిథిలాశ్చ భీతాః",
+            "segmentIndex": 4,
+            "sourceBlockId": "S20-B05"
+          },
+          {
+            "text": "ఘోరేషు చ వ్యాధిషు వర్తమానాః",
+            "segmentIndex": 5,
+            "sourceBlockId": "S20-B06"
+          },
+          {
+            "text": "సంకీర్త్య నారాయణశబ్దమాత్రం",
+            "segmentIndex": 6,
+            "sourceBlockId": "S20-B07"
+          },
+          {
+            "text": "విముక్తదుఃఖాః సుఖినో భవంతి",
+            "segmentIndex": 7,
+            "sourceBlockId": "S20-B08"
+          }
+        ]
+      },
+      {
+        "id": "s20-item-03",
+        "kind": "sloka",
+        "printedVerseNumber": 33,
+        "learningOrder": 3,
+        "phrases": [
+          {
+            "text": "కాయేన వాచా మనసేంద్రియైర్వా",
+            "segmentIndex": 8,
+            "sourceBlockId": "S20-B09"
+          },
+          {
+            "text": "బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్",
+            "segmentIndex": 9,
+            "sourceBlockId": "S20-B10"
+          },
+          {
+            "text": "కరోమి యద్యత్ సకలం పరస్మై",
+            "segmentIndex": 10,
+            "sourceBlockId": "S20-B11"
+          },
+          {
+            "text": "నారాయణాయేతి సమర్పయామి",
+            "segmentIndex": 11,
+            "sourceBlockId": "S20-B12"
+          }
+        ]
+      },
+      {
+        "id": "s20-item-04",
+        "kind": "kshamapana",
+        "printedVerseNumber": null,
+        "learningOrder": 4,
+        "phrases": [
+          {
+            "text": "యదక్షర పదభ్రష్టం",
+            "segmentIndex": 12,
+            "sourceBlockId": "S20-B13"
+          },
+          {
+            "text": "మాత్రాహీనం తు యద్భవేత్",
+            "segmentIndex": 13,
+            "sourceBlockId": "S20-B14"
+          },
+          {
+            "text": "తత్సర్వం క్షమ్యతాం దేవ",
+            "segmentIndex": 14,
+            "sourceBlockId": "S20-B15"
+          },
+          {
+            "text": "నారాయణ నమోఽస్తు తే",
+            "segmentIndex": 15,
+            "sourceBlockId": "S20-B16"
+          }
+        ]
+      },
+      {
+        "id": "s20-item-05",
+        "kind": "kshamapana",
+        "printedVerseNumber": null,
+        "learningOrder": 5,
+        "phrases": [
+          {
+            "text": "విసర్గ బిందు మాత్రాణి",
+            "segmentIndex": 16,
+            "sourceBlockId": "S20-B17"
+          },
+          {
+            "text": "పదపాదాక్షరాణి చ",
+            "segmentIndex": 17,
+            "sourceBlockId": "S20-B18"
+          },
+          {
+            "text": "న్యూనాని చాతిరిక్తాని",
+            "segmentIndex": 18,
+            "sourceBlockId": "S20-B19"
+          },
+          {
+            "text": "క్షమస్వ పురుషోత్తమ",
+            "segmentIndex": 19,
+            "sourceBlockId": "S20-B20",
+            "reviewNote": "Student voice at end — cleanup pending"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "section-20",
+        "title": "Uttara Pithika 31–33 · Kshamapana",
+        "teluguTitle": "ఉత్తర పీఠిక",
+        "printedVerseNumbers": [
+          31,
+          32,
+          33
+        ]
+      }
+    ]
   }
 ]

@@ -1,0 +1,1756 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-12",
+  "sectionTitle": "Vishnu Sahasranamam — Section 12",
+  "textScript": "Telugu",
+  "status": "user-verified-alignment",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      20,
+      21,
+      22
+    ],
+    "photos": [
+      "IMG_6502 2.webp",
+      "IMG_6503 2.webp"
+    ],
+    "notes": [
+      "Proposed slokas 71–80, four teacher phrases per sloka. Slokas 81 and 82 are included only in the word bank.",
+      "Text follows the supplied Telugu book, with spacing and avagraha normalized for display.",
+      "Teacher intervals were identified with a voice-transition classifier calibrated against Section 11 approved acoustic boundaries, then inspected with waveforms and spectrograms. Phrase text and final syllables still need user listening confirmation.",
+      "User accepted all 40 phrases for slokas 71–80 in chat without requesting corrections."
+    ]
+  },
+  "audio": {
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5,
+      -4.5
+    ],
+    "assetName": "Section12_Teacher_Only.mp3",
+    "sha256": "9b2f64aa7613900acabe75d4de129538fc0bd62f9f3d6154b3fe59f12f67a5f8",
+    "byteCount": 3104643,
+    "containerDurationMs": 129332,
+    "decodedEditDurationMs": 129290,
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "sourceAssetName": "Section 12.mp3",
+    "sourceSha256": "1d3bf56c166aff15d2f24bf5c9b8e12ce9813d620dcbdfca11b6ac912f0f6731"
+  },
+  "blockCount": 40,
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 2,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "pendingBlocks": [],
+    "reviewPlayer": "sample-sliced Web Audio buffer playback; original source MP3 unmodified",
+    "audioBoundaryReviewStatus": "positive-user-review",
+    "revisedAudioBlocks": [],
+    "audioBoundaryNote": "User approved all 40 blocks in chat. Native app playback remains unverified."
+  },
+  "phrases": [
+    {
+      "blockId": "S12-B01",
+      "segmentId": "s12-a000",
+      "segmentIndex": 0,
+      "startMs": 0,
+      "endMs": 3430,
+      "originalStartMs": 740,
+      "originalEndMs": 4170,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 740,
+          "endMs": 4170
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "బ్రహ్మణ్యో బ్రహ్మకృద్ బ్రహ్మా",
+      "reviewText": "బ్రహ్మణ్యో బ్రహ్మకృద్ బ్రహ్మా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 0,
+      "referenceEndIndex": 2,
+      "referenceNextIndex": 3,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 0,
+      "suggestedEndIndex": 2,
+      "slokaNumber": 71,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B02",
+      "segmentId": "s12-a001",
+      "segmentIndex": 1,
+      "startMs": 3430,
+      "endMs": 6520,
+      "originalStartMs": 12080,
+      "originalEndMs": 15170,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 12080,
+          "endMs": 15170
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "బ్రహ్మ బ్రహ్మవివర్ధనః",
+      "reviewText": "బ్రహ్మ బ్రహ్మవివర్ధనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 3,
+      "referenceEndIndex": 4,
+      "referenceNextIndex": 5,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 3,
+      "suggestedEndIndex": 4,
+      "slokaNumber": 71,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B03",
+      "segmentId": "s12-a002",
+      "segmentIndex": 2,
+      "startMs": 6520,
+      "endMs": 10000,
+      "originalStartMs": 22320,
+      "originalEndMs": 25800,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 22320,
+          "endMs": 25800
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "బ్రహ్మవిద్ బ్రాహ్మణో బ్రహ్మీ",
+      "reviewText": "బ్రహ్మవిద్ బ్రాహ్మణో బ్రహ్మీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 5,
+      "referenceEndIndex": 7,
+      "referenceNextIndex": 8,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 5,
+      "suggestedEndIndex": 7,
+      "slokaNumber": 71,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B04",
+      "segmentId": "s12-a003",
+      "segmentIndex": 3,
+      "startMs": 10000,
+      "endMs": 13680,
+      "originalStartMs": 33560,
+      "originalEndMs": 37240,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 33560,
+          "endMs": 37240
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "బ్రహ్మజ్ఞో బ్రాహ్మణప్రియః",
+      "reviewText": "బ్రహ్మజ్ఞో బ్రాహ్మణప్రియః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 8,
+      "referenceEndIndex": 9,
+      "referenceNextIndex": 10,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 8,
+      "suggestedEndIndex": 9,
+      "slokaNumber": 71,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B05",
+      "segmentId": "s12-a004",
+      "segmentIndex": 4,
+      "startMs": 13680,
+      "endMs": 16670,
+      "originalStartMs": 45120,
+      "originalEndMs": 48110,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 45120,
+          "endMs": 48110
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "మహాక్రమో మహాకర్మా",
+      "reviewText": "మహాక్రమో మహాకర్మా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 10,
+      "referenceEndIndex": 11,
+      "referenceNextIndex": 12,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 10,
+      "suggestedEndIndex": 11,
+      "slokaNumber": 72,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B06",
+      "segmentId": "s12-a005",
+      "segmentIndex": 5,
+      "startMs": 16670,
+      "endMs": 19780,
+      "originalStartMs": 54890,
+      "originalEndMs": 58000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 54890,
+          "endMs": 58000
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "మహాతేజా మహోరగః",
+      "reviewText": "మహాతేజా మహోరగః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 12,
+      "referenceEndIndex": 13,
+      "referenceNextIndex": 14,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 12,
+      "suggestedEndIndex": 13,
+      "slokaNumber": 72,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B07",
+      "segmentId": "s12-a006",
+      "segmentIndex": 6,
+      "startMs": 19780,
+      "endMs": 22950,
+      "originalStartMs": 65330,
+      "originalEndMs": 68500,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 65330,
+          "endMs": 68500
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "మహాక్రతుర్మహాయజ్వా",
+      "reviewText": "మహాక్రతుర్మహాయజ్వా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 14,
+      "referenceEndIndex": 14,
+      "referenceNextIndex": 15,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 14,
+      "suggestedEndIndex": 14,
+      "slokaNumber": 72,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B08",
+      "segmentId": "s12-a007",
+      "segmentIndex": 7,
+      "startMs": 22950,
+      "endMs": 26010,
+      "originalStartMs": 75650,
+      "originalEndMs": 78710,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 75650,
+          "endMs": 78710
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "మహాయజ్ఞో మహాహవిః",
+      "reviewText": "మహాయజ్ఞో మహాహవిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 15,
+      "referenceEndIndex": 16,
+      "referenceNextIndex": 17,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 15,
+      "suggestedEndIndex": 16,
+      "slokaNumber": 72,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B09",
+      "segmentId": "s12-a008",
+      "segmentIndex": 8,
+      "startMs": 26010,
+      "endMs": 29720,
+      "originalStartMs": 85840,
+      "originalEndMs": 89550,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 85840,
+          "endMs": 89550
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "స్తవ్యః స్తవప్రియః స్తోత్రం",
+      "reviewText": "స్తవ్యః స్తవప్రియః స్తోత్రం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 17,
+      "referenceEndIndex": 19,
+      "referenceNextIndex": 20,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 17,
+      "suggestedEndIndex": 19,
+      "slokaNumber": 73,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B10",
+      "segmentId": "s12-a009",
+      "segmentIndex": 9,
+      "startMs": 29720,
+      "endMs": 32980,
+      "originalStartMs": 96940,
+      "originalEndMs": 100200,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 96940,
+          "endMs": 100200
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "స్తుతిః స్తోతా రణప్రియః",
+      "reviewText": "స్తుతిః స్తోతా రణప్రియః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 20,
+      "referenceEndIndex": 22,
+      "referenceNextIndex": 23,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 20,
+      "suggestedEndIndex": 22,
+      "slokaNumber": 73,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B11",
+      "segmentId": "s12-a010",
+      "segmentIndex": 10,
+      "startMs": 32980,
+      "endMs": 36110,
+      "originalStartMs": 107170,
+      "originalEndMs": 110300,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 107170,
+          "endMs": 110300
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "పూర్ణః పూరయితా పుణ్యః",
+      "reviewText": "పూర్ణః పూరయితా పుణ్యః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 23,
+      "referenceEndIndex": 25,
+      "referenceNextIndex": 26,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 23,
+      "suggestedEndIndex": 25,
+      "slokaNumber": 73,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B12",
+      "segmentId": "s12-a011",
+      "segmentIndex": 11,
+      "startMs": 36110,
+      "endMs": 39160,
+      "originalStartMs": 117900,
+      "originalEndMs": 120950,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 117900,
+          "endMs": 120950
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "పుణ్యకీర్తిరనామయః",
+      "reviewText": "పుణ్యకీర్తిరనామయః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 26,
+      "referenceEndIndex": 26,
+      "referenceNextIndex": 27,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 26,
+      "suggestedEndIndex": 26,
+      "slokaNumber": 73,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B13",
+      "segmentId": "s12-a012",
+      "segmentIndex": 12,
+      "startMs": 39160,
+      "endMs": 42280,
+      "originalStartMs": 127680,
+      "originalEndMs": 130800,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 127680,
+          "endMs": 130800
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "మనోజవస్తీర్థకరో",
+      "reviewText": "మనోజవస్తీర్థకరో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 27,
+      "referenceEndIndex": 27,
+      "referenceNextIndex": 28,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 27,
+      "suggestedEndIndex": 27,
+      "slokaNumber": 74,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B14",
+      "segmentId": "s12-a013",
+      "segmentIndex": 13,
+      "startMs": 42280,
+      "endMs": 45260,
+      "originalStartMs": 137380,
+      "originalEndMs": 140360,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 137380,
+          "endMs": 140360
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "వసురేతా వసుప్రదః",
+      "reviewText": "వసురేతా వసుప్రదః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 28,
+      "referenceEndIndex": 29,
+      "referenceNextIndex": 30,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 28,
+      "suggestedEndIndex": 29,
+      "slokaNumber": 74,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B15",
+      "segmentId": "s12-a014",
+      "segmentIndex": 14,
+      "startMs": 45260,
+      "endMs": 48450,
+      "originalStartMs": 146570,
+      "originalEndMs": 149760,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 146570,
+          "endMs": 149760
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "వసుప్రదో వాసుదేవో",
+      "reviewText": "వసుప్రదో వాసుదేవో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 30,
+      "referenceEndIndex": 31,
+      "referenceNextIndex": 32,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 30,
+      "suggestedEndIndex": 31,
+      "slokaNumber": 74,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B16",
+      "segmentId": "s12-a015",
+      "segmentIndex": 15,
+      "startMs": 48450,
+      "endMs": 51120,
+      "originalStartMs": 156330,
+      "originalEndMs": 159000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 156330,
+          "endMs": 159000
+        }
+      ],
+      "sourcePage": 20,
+      "proposedText": "వసుర్వసుమనా హవిః",
+      "reviewText": "వసుర్వసుమనా హవిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 32,
+      "referenceEndIndex": 33,
+      "referenceNextIndex": 34,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 32,
+      "suggestedEndIndex": 33,
+      "slokaNumber": 74,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B17",
+      "segmentId": "s12-a016",
+      "segmentIndex": 16,
+      "startMs": 51120,
+      "endMs": 54490,
+      "originalStartMs": 164950,
+      "originalEndMs": 168320,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 164950,
+          "endMs": 168320
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సద్గతిః సత్కృతిః సత్తా",
+      "reviewText": "సద్గతిః సత్కృతిః సత్తా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 34,
+      "referenceEndIndex": 36,
+      "referenceNextIndex": 37,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 34,
+      "suggestedEndIndex": 36,
+      "slokaNumber": 75,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B18",
+      "segmentId": "s12-a017",
+      "segmentIndex": 17,
+      "startMs": 54490,
+      "endMs": 57830,
+      "originalStartMs": 174850,
+      "originalEndMs": 178190,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 174850,
+          "endMs": 178190
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సద్భూతిః సత్పరాయణః",
+      "reviewText": "సద్భూతిః సత్పరాయణః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 37,
+      "referenceEndIndex": 38,
+      "referenceNextIndex": 39,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 37,
+      "suggestedEndIndex": 38,
+      "slokaNumber": 75,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B19",
+      "segmentId": "s12-a018",
+      "segmentIndex": 18,
+      "startMs": 57830,
+      "endMs": 61220,
+      "originalStartMs": 186680,
+      "originalEndMs": 190070,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 186680,
+          "endMs": 190070
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "శూరసేనో యదుశ్రేష్ఠః",
+      "reviewText": "శూరసేనో యదుశ్రేష్ఠః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 39,
+      "referenceEndIndex": 40,
+      "referenceNextIndex": 41,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 39,
+      "suggestedEndIndex": 40,
+      "slokaNumber": 75,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B20",
+      "segmentId": "s12-a019",
+      "segmentIndex": 19,
+      "startMs": 61220,
+      "endMs": 64170,
+      "originalStartMs": 197830,
+      "originalEndMs": 200780,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 197830,
+          "endMs": 200780
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సన్నివాసః సుయామునః",
+      "reviewText": "సన్నివాసః సుయామునః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 41,
+      "referenceEndIndex": 42,
+      "referenceNextIndex": 43,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 41,
+      "suggestedEndIndex": 42,
+      "slokaNumber": 75,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B21",
+      "segmentId": "s12-a020",
+      "segmentIndex": 20,
+      "startMs": 64170,
+      "endMs": 67410,
+      "originalStartMs": 207570,
+      "originalEndMs": 210810,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 207570,
+          "endMs": 210810
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "భూతావాసో వాసుదేవః",
+      "reviewText": "భూతావాసో వాసుదేవః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 43,
+      "referenceEndIndex": 44,
+      "referenceNextIndex": 45,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 43,
+      "suggestedEndIndex": 44,
+      "slokaNumber": 76,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B22",
+      "segmentId": "s12-a021",
+      "segmentIndex": 21,
+      "startMs": 67410,
+      "endMs": 70300,
+      "originalStartMs": 218400,
+      "originalEndMs": 221290,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 218400,
+          "endMs": 221290
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సర్వాసునిలయోఽనలః",
+      "reviewText": "సర్వాసునిలయోఽనలః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 45,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 45,
+      "suggestedEndIndex": 45,
+      "slokaNumber": 76,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B23",
+      "segmentId": "s12-a022",
+      "segmentIndex": 22,
+      "startMs": 70300,
+      "endMs": 73630,
+      "originalStartMs": 227630,
+      "originalEndMs": 230960,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 227630,
+          "endMs": 230960
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "దర్పహా దర్పదో దృప్తో",
+      "reviewText": "దర్పహా దర్పదో దృప్తో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 48,
+      "referenceNextIndex": 49,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 48,
+      "slokaNumber": 76,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B24",
+      "segmentId": "s12-a023",
+      "segmentIndex": 23,
+      "startMs": 73630,
+      "endMs": 76590,
+      "originalStartMs": 238040,
+      "originalEndMs": 241000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 238040,
+          "endMs": 241000
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "దుర్ధరోఽథాపరాజితః",
+      "reviewText": "దుర్ధరోఽథాపరాజితః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 49,
+      "referenceEndIndex": 49,
+      "referenceNextIndex": 50,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 49,
+      "suggestedEndIndex": 49,
+      "slokaNumber": 76,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B25",
+      "segmentId": "s12-a024",
+      "segmentIndex": 24,
+      "startMs": 76590,
+      "endMs": 80060,
+      "originalStartMs": 248270,
+      "originalEndMs": 251740,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 248270,
+          "endMs": 251740
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "విశ్వమూర్తిర్మహామూర్తిః",
+      "reviewText": "విశ్వమూర్తిర్మహామూర్తిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 50,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 50,
+      "suggestedEndIndex": 50,
+      "slokaNumber": 77,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B26",
+      "segmentId": "s12-a025",
+      "segmentIndex": 25,
+      "startMs": 80060,
+      "endMs": 83450,
+      "originalStartMs": 259330,
+      "originalEndMs": 262720,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 259330,
+          "endMs": 262720
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "దీప్తమూర్తిరమూర్తిమాన్",
+      "reviewText": "దీప్తమూర్తిరమూర్తిమాన్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 51,
+      "referenceNextIndex": 52,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 51,
+      "slokaNumber": 77,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B27",
+      "segmentId": "s12-a026",
+      "segmentIndex": 26,
+      "startMs": 83450,
+      "endMs": 86280,
+      "originalStartMs": 270430,
+      "originalEndMs": 273260,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 270430,
+          "endMs": 273260
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "అనేకమూర్తిరవ్యక్తః",
+      "reviewText": "అనేకమూర్తిరవ్యక్తః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 52,
+      "referenceEndIndex": 52,
+      "referenceNextIndex": 53,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 52,
+      "suggestedEndIndex": 52,
+      "slokaNumber": 77,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B28",
+      "segmentId": "s12-a027",
+      "segmentIndex": 27,
+      "startMs": 86280,
+      "endMs": 89280,
+      "originalStartMs": 279900,
+      "originalEndMs": 282900,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 279900,
+          "endMs": 282900
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "శతమూర్తిః శతాననః",
+      "reviewText": "శతమూర్తిః శతాననః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 53,
+      "referenceEndIndex": 54,
+      "referenceNextIndex": 55,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 53,
+      "suggestedEndIndex": 54,
+      "slokaNumber": 77,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B29",
+      "segmentId": "s12-a028",
+      "segmentIndex": 28,
+      "startMs": 89280,
+      "endMs": 92840,
+      "originalStartMs": 289690,
+      "originalEndMs": 293250,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 289690,
+          "endMs": 293250
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "ఏకో నైకః సవః కః కిం",
+      "reviewText": "ఏకో నైకః సవః కః కిం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 55,
+      "referenceEndIndex": 59,
+      "referenceNextIndex": 60,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 55,
+      "suggestedEndIndex": 59,
+      "slokaNumber": 78,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B30",
+      "segmentId": "s12-a029",
+      "segmentIndex": 29,
+      "startMs": 92840,
+      "endMs": 95790,
+      "originalStartMs": 300400,
+      "originalEndMs": 303350,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 300400,
+          "endMs": 303350
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "యత్తత్పదమనుత్తమమ్",
+      "reviewText": "యత్తత్పదమనుత్తమమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 60,
+      "referenceEndIndex": 60,
+      "referenceNextIndex": 61,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 60,
+      "suggestedEndIndex": 60,
+      "slokaNumber": 78,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B31",
+      "segmentId": "s12-a030",
+      "segmentIndex": 30,
+      "startMs": 95790,
+      "endMs": 99090,
+      "originalStartMs": 309620,
+      "originalEndMs": 312920,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 309620,
+          "endMs": 312920
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "లోకబంధుర్లోకనాథో",
+      "reviewText": "లోకబంధుర్లోకనాథో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 61,
+      "referenceEndIndex": 61,
+      "referenceNextIndex": 62,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 61,
+      "suggestedEndIndex": 61,
+      "slokaNumber": 78,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B32",
+      "segmentId": "s12-a031",
+      "segmentIndex": 31,
+      "startMs": 99090,
+      "endMs": 102160,
+      "originalStartMs": 320080,
+      "originalEndMs": 323150,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 320080,
+          "endMs": 323150
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "మాధవో భక్తవత్సలః",
+      "reviewText": "మాధవో భక్తవత్సలః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 62,
+      "referenceEndIndex": 63,
+      "referenceNextIndex": 64,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 62,
+      "suggestedEndIndex": 63,
+      "slokaNumber": 78,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B33",
+      "segmentId": "s12-a032",
+      "segmentIndex": 32,
+      "startMs": 102160,
+      "endMs": 105710,
+      "originalStartMs": 330150,
+      "originalEndMs": 333700,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 330150,
+          "endMs": 333700
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సువర్ణవర్ణో హేమాంగో",
+      "reviewText": "సువర్ణవర్ణో హేమాంగో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 64,
+      "referenceEndIndex": 65,
+      "referenceNextIndex": 66,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 64,
+      "suggestedEndIndex": 65,
+      "slokaNumber": 79,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B34",
+      "segmentId": "s12-a033",
+      "segmentIndex": 33,
+      "startMs": 105710,
+      "endMs": 109370,
+      "originalStartMs": 341220,
+      "originalEndMs": 344880,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 341220,
+          "endMs": 344880
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "వరాంగశ్చందనాంగదీ",
+      "reviewText": "వరాంగశ్చందనాంగదీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 66,
+      "referenceEndIndex": 66,
+      "referenceNextIndex": 67,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 66,
+      "suggestedEndIndex": 66,
+      "slokaNumber": 79,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B35",
+      "segmentId": "s12-a034",
+      "segmentIndex": 34,
+      "startMs": 109370,
+      "endMs": 112740,
+      "originalStartMs": 352400,
+      "originalEndMs": 355770,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 352400,
+          "endMs": 355770
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "వీరహా విషమః శూన్యో",
+      "reviewText": "వీరహా విషమః శూన్యో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 67,
+      "referenceEndIndex": 69,
+      "referenceNextIndex": 70,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 67,
+      "suggestedEndIndex": 69,
+      "slokaNumber": 79,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B36",
+      "segmentId": "s12-a035",
+      "segmentIndex": 35,
+      "startMs": 112740,
+      "endMs": 115750,
+      "originalStartMs": 362990,
+      "originalEndMs": 366000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 362990,
+          "endMs": 366000
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "ఘృతాశీరచలశ్చలః",
+      "reviewText": "ఘృతాశీరచలశ్చలః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 70,
+      "referenceEndIndex": 70,
+      "referenceNextIndex": 71,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 70,
+      "suggestedEndIndex": 70,
+      "slokaNumber": 79,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B37",
+      "segmentId": "s12-a036",
+      "segmentIndex": 36,
+      "startMs": 115750,
+      "endMs": 119230,
+      "originalStartMs": 372930,
+      "originalEndMs": 376410,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 372930,
+          "endMs": 376410
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "అమానీ మానదో మాన్యో",
+      "reviewText": "అమానీ మానదో మాన్యో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 71,
+      "referenceEndIndex": 73,
+      "referenceNextIndex": 74,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 71,
+      "suggestedEndIndex": 73,
+      "slokaNumber": 80,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B38",
+      "segmentId": "s12-a037",
+      "segmentIndex": 37,
+      "startMs": 119230,
+      "endMs": 122740,
+      "originalStartMs": 383890,
+      "originalEndMs": 387400,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 383890,
+          "endMs": 387400
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "లోకస్వామీ త్రిలోకధృక్",
+      "reviewText": "లోకస్వామీ త్రిలోకధృక్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 74,
+      "referenceEndIndex": 75,
+      "referenceNextIndex": 76,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 74,
+      "suggestedEndIndex": 75,
+      "slokaNumber": 80,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B39",
+      "segmentId": "s12-a038",
+      "segmentIndex": 38,
+      "startMs": 122740,
+      "endMs": 126020,
+      "originalStartMs": 395130,
+      "originalEndMs": 398410,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 395130,
+          "endMs": 398410
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సుమేధా మేధజో ధన్యః",
+      "reviewText": "సుమేధా మేధజో ధన్యః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 76,
+      "referenceEndIndex": 78,
+      "referenceNextIndex": 79,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 76,
+      "suggestedEndIndex": 78,
+      "slokaNumber": 80,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    },
+    {
+      "blockId": "S12-B40",
+      "segmentId": "s12-a039",
+      "segmentIndex": 39,
+      "startMs": 126020,
+      "endMs": 129290,
+      "originalStartMs": 405770,
+      "originalEndMs": 409040,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 405770,
+          "endMs": 409040
+        }
+      ],
+      "sourcePage": 21,
+      "proposedText": "సత్యమేధా ధరాధరః",
+      "reviewText": "సత్యమేధా ధరాధరః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 79,
+      "referenceEndIndex": 80,
+      "referenceNextIndex": 81,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 79,
+      "suggestedEndIndex": 80,
+      "slokaNumber": 80,
+      "confirmationSource": "User confirmed in chat “All good with section 12”."
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "బ్రహ్మణ్యో",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మకృద్",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మా",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మ",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మవివర్ధనః",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మవిద్",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రాహ్మణో",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మీ",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రహ్మజ్ఞో",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "బ్రాహ్మణప్రియః",
+      "group": "Sloka 71"
+    },
+    {
+      "word": "మహాక్రమో",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహాకర్మా",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహాతేజా",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహోరగః",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహాక్రతుర్మహాయజ్వా",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహాయజ్ఞో",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "మహాహవిః",
+      "group": "Sloka 72"
+    },
+    {
+      "word": "స్తవ్యః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "స్తవప్రియః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "స్తోత్రం",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "స్తుతిః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "స్తోతా",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "రణప్రియః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "పూర్ణః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "పూరయితా",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "పుణ్యః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "పుణ్యకీర్తిరనామయః",
+      "group": "Sloka 73"
+    },
+    {
+      "word": "మనోజవస్తీర్థకరో",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "వసురేతా",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "వసుప్రదః",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "వసుప్రదో",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "వాసుదేవో",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "వసుర్వసుమనా",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "హవిః",
+      "group": "Sloka 74"
+    },
+    {
+      "word": "సద్గతిః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సత్కృతిః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సత్తా",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సద్భూతిః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సత్పరాయణః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "శూరసేనో",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "యదుశ్రేష్ఠః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సన్నివాసః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "సుయామునః",
+      "group": "Sloka 75"
+    },
+    {
+      "word": "భూతావాసో",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "వాసుదేవః",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "సర్వాసునిలయోఽనలః",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "దర్పహా",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "దర్పదో",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "దృప్తో",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "దుర్ధరోఽథాపరాజితః",
+      "group": "Sloka 76"
+    },
+    {
+      "word": "విశ్వమూర్తిర్మహామూర్తిః",
+      "group": "Sloka 77"
+    },
+    {
+      "word": "దీప్తమూర్తిరమూర్తిమాన్",
+      "group": "Sloka 77"
+    },
+    {
+      "word": "అనేకమూర్తిరవ్యక్తః",
+      "group": "Sloka 77"
+    },
+    {
+      "word": "శతమూర్తిః",
+      "group": "Sloka 77"
+    },
+    {
+      "word": "శతాననః",
+      "group": "Sloka 77"
+    },
+    {
+      "word": "ఏకో",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "నైకః",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "సవః",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "కః",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "కిం",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "యత్తత్పదమనుత్తమమ్",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "లోకబంధుర్లోకనాథో",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "మాధవో",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "భక్తవత్సలః",
+      "group": "Sloka 78"
+    },
+    {
+      "word": "సువర్ణవర్ణో",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "హేమాంగో",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "వరాంగశ్చందనాంగదీ",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "వీరహా",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "విషమః",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "శూన్యో",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "ఘృతాశీరచలశ్చలః",
+      "group": "Sloka 79"
+    },
+    {
+      "word": "అమానీ",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "మానదో",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "మాన్యో",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "లోకస్వామీ",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "త్రిలోకధృక్",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "సుమేధా",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "మేధజో",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "ధన్యః",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "సత్యమేధా",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "ధరాధరః",
+      "group": "Sloka 80"
+    },
+    {
+      "word": "తేజోవృషో",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "ద్యుతిధరః",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "సర్వశస్త్రభృతాం",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "వరః",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "ప్రగ్రహో",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "నిగ్రహో",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "వ్యగ్రో",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "నైకశృంగో",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "గదాగ్రజః",
+      "group": "Sloka 81"
+    },
+    {
+      "word": "చతుర్మూర్తిశ్చతుర్బాహుః",
+      "group": "Sloka 82"
+    },
+    {
+      "word": "చతుర్వ్యూహశ్చతుర్గతిః",
+      "group": "Sloka 82"
+    },
+    {
+      "word": "చతురాత్మా",
+      "group": "Sloka 82"
+    },
+    {
+      "word": "చతుర్భావః",
+      "group": "Sloka 82"
+    },
+    {
+      "word": "చతుర్వేదవిదేకపాత్",
+      "group": "Sloka 82"
+    }
+  ]
+}

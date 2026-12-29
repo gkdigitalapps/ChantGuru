@@ -1,0 +1,1416 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-15",
+  "sectionTitle": "Vishnu Sahasranamam — Section 15",
+  "textScript": "Telugu",
+  "status": "user-verified-alignment",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      24,
+      25
+    ],
+    "photos": [
+      "IMG_6504 2.webp"
+    ],
+    "notes": [
+      "Proposed slokas 101–108, four teacher phrases per sloka, plus the closing invocation after sloka 107.",
+      "Text follows the supplied Telugu book, with spacing and avagraha normalized for display. The final verse has a book instruction to recite it twice; the source contains one complete teaching sequence, and no duplicate teacher audio was fabricated.",
+      "Teacher-first intervals selected from 33 three-repetition groups, using acoustic repetition-pattern and spectrogram inspection. Guard margins preserve phrase endings and onsets. Source recording characteristics change near block 19; gentle gain matching only. All phrase text and audio boundaries require listening confirmation.",
+      "User accepted all 33 phrase alignments for slokas 101–108, including the closing invocation. Voice quality issues in blocks 19 and 20 remain deferred, not alignment corrections."
+    ]
+  },
+  "audio": {
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      1.5,
+      -2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -2.5,
+      -1.5,
+      -1.5,
+      -2.5,
+      0.0,
+      -1.0,
+      -2.0,
+      -1.5,
+      -2.0,
+      -2.0,
+      -0.5,
+      1.0,
+      -0.5,
+      -2.0,
+      -5.0,
+      -4.5,
+      -4.0,
+      -3.0,
+      -2.0,
+      -2.0,
+      -4.5,
+      -4.5,
+      -3.0,
+      -6.0,
+      -4.0,
+      -4.5,
+      -4.0,
+      -6.0
+    ],
+    "assetName": "Section15_Teacher_Only.mp3",
+    "sha256": "c962b0a5502ef9fd58d97e1845c37b1bd433659e8904ab1fe86c33b1f3af86c3",
+    "byteCount": 2327866,
+    "containerDurationMs": 96967,
+    "decodedEditDurationMs": 96930,
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "sourceAssetName": "Section 15.mp3",
+    "sourceSha256": "c712f4a3ec08b2b7a287deae01209adea8701a7204aa4b095da077c9d85d7990"
+  },
+  "blockCount": 33,
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 2,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "pendingBlocks": [],
+    "reviewPlayer": "sample-sliced Web Audio buffer playback; original source MP3 unmodified",
+    "audioBoundaryReviewStatus": "positive-user-review",
+    "revisedAudioBlocks": [],
+    "audioBoundaryNote": "All 33 phrase alignments accepted in chat. Native app playback remains unverified.",
+    "audioQualityReviewStatus": "deferred-remediation",
+    "audioQualityAffectedBlocks": [
+      19,
+      20
+    ],
+    "audioQualityAffectedSlokas": [
+      105
+    ],
+    "audioQualityNote": "User noted voice quality issues in blocks 19 and 20. Preserve accepted text and phrase source intervals. Later assess recording quality and test non-destructive restoration if feasible; require a separate listening review. Current audio retained without changes."
+  },
+  "phrases": [
+    {
+      "blockId": "S15-B01",
+      "segmentId": "s15-a000",
+      "segmentIndex": 0,
+      "startMs": 0,
+      "endMs": 3070,
+      "originalStartMs": 280,
+      "originalEndMs": 3350,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 280,
+          "endMs": 3350
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "అనాదిర్భూర్భువో లక్ష్మీః",
+      "reviewText": "అనాదిర్భూర్భువో లక్ష్మీః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 0,
+      "referenceEndIndex": 1,
+      "referenceNextIndex": 2,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 0,
+      "suggestedEndIndex": 1,
+      "slokaNumber": 101,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B02",
+      "segmentId": "s15-a001",
+      "segmentIndex": 1,
+      "startMs": 3070,
+      "endMs": 5470,
+      "originalStartMs": 10960,
+      "originalEndMs": 13360,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 10960,
+          "endMs": 13360
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "సువీరో రుచిరాంగదః",
+      "reviewText": "సువీరో రుచిరాంగదః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 2,
+      "referenceEndIndex": 3,
+      "referenceNextIndex": 4,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 2,
+      "suggestedEndIndex": 3,
+      "slokaNumber": 101,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B03",
+      "segmentId": "s15-a002",
+      "segmentIndex": 2,
+      "startMs": 5470,
+      "endMs": 7760,
+      "originalStartMs": 19830,
+      "originalEndMs": 22120,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 19830,
+          "endMs": 22120
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "జననో జనజన్మాదిః",
+      "reviewText": "జననో జనజన్మాదిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 4,
+      "referenceEndIndex": 5,
+      "referenceNextIndex": 6,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 4,
+      "suggestedEndIndex": 5,
+      "slokaNumber": 101,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B04",
+      "segmentId": "s15-a003",
+      "segmentIndex": 3,
+      "startMs": 7760,
+      "endMs": 10450,
+      "originalStartMs": 28140,
+      "originalEndMs": 30830,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 28140,
+          "endMs": 30830
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "భీమో భీమపరాక్రమః",
+      "reviewText": "భీమో భీమపరాక్రమః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 6,
+      "referenceEndIndex": 7,
+      "referenceNextIndex": 8,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 6,
+      "suggestedEndIndex": 7,
+      "slokaNumber": 101,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B05",
+      "segmentId": "s15-a004",
+      "segmentIndex": 4,
+      "startMs": 10450,
+      "endMs": 13150,
+      "originalStartMs": 37630,
+      "originalEndMs": 40330,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 37630,
+          "endMs": 40330
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "ఆధారనిలయో ధాతా",
+      "reviewText": "ఆధారనిలయో ధాతా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 8,
+      "referenceEndIndex": 9,
+      "referenceNextIndex": 10,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 8,
+      "suggestedEndIndex": 9,
+      "slokaNumber": 102,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B06",
+      "segmentId": "s15-a005",
+      "segmentIndex": 5,
+      "startMs": 13150,
+      "endMs": 15800,
+      "originalStartMs": 47160,
+      "originalEndMs": 49810,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 47160,
+          "endMs": 49810
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "పుష్పహాసః ప్రజాగరః",
+      "reviewText": "పుష్పహాసః ప్రజాగరః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 10,
+      "referenceEndIndex": 11,
+      "referenceNextIndex": 12,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 10,
+      "suggestedEndIndex": 11,
+      "slokaNumber": 102,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B07",
+      "segmentId": "s15-a006",
+      "segmentIndex": 6,
+      "startMs": 15800,
+      "endMs": 18710,
+      "originalStartMs": 56380,
+      "originalEndMs": 59290,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 56380,
+          "endMs": 59290
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "ఊర్ధ్వగః సత్పథాచారః",
+      "reviewText": "ఊర్ధ్వగః సత్పథాచారః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 12,
+      "referenceEndIndex": 13,
+      "referenceNextIndex": 14,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 12,
+      "suggestedEndIndex": 13,
+      "slokaNumber": 102,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B08",
+      "segmentId": "s15-a007",
+      "segmentIndex": 7,
+      "startMs": 18710,
+      "endMs": 21150,
+      "originalStartMs": 66400,
+      "originalEndMs": 68840,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 66400,
+          "endMs": 68840
+        }
+      ],
+      "sourcePage": 24,
+      "proposedText": "ప్రాణదః ప్రణవః పణః",
+      "reviewText": "ప్రాణదః ప్రణవః పణః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 14,
+      "referenceEndIndex": 16,
+      "referenceNextIndex": 17,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 14,
+      "suggestedEndIndex": 16,
+      "slokaNumber": 102,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B09",
+      "segmentId": "s15-a008",
+      "segmentIndex": 8,
+      "startMs": 21150,
+      "endMs": 23490,
+      "originalStartMs": 75630,
+      "originalEndMs": 77970,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 75630,
+          "endMs": 77970
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "ప్రమాణం ప్రాణనిలయః",
+      "reviewText": "ప్రమాణం ప్రాణనిలయః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 17,
+      "referenceEndIndex": 18,
+      "referenceNextIndex": 19,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 17,
+      "suggestedEndIndex": 18,
+      "slokaNumber": 103,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B10",
+      "segmentId": "s15-a009",
+      "segmentIndex": 9,
+      "startMs": 23490,
+      "endMs": 26250,
+      "originalStartMs": 84460,
+      "originalEndMs": 87220,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 84460,
+          "endMs": 87220
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "ప్రాణభృత్ ప్రాణజీవనః",
+      "reviewText": "ప్రాణభృత్ ప్రాణజీవనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 19,
+      "referenceEndIndex": 20,
+      "referenceNextIndex": 21,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 19,
+      "suggestedEndIndex": 20,
+      "slokaNumber": 103,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B11",
+      "segmentId": "s15-a010",
+      "segmentIndex": 10,
+      "startMs": 26250,
+      "endMs": 29390,
+      "originalStartMs": 94290,
+      "originalEndMs": 97430,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 94290,
+          "endMs": 97430
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "తత్త్వం తత్త్వవిదేకాత్మా",
+      "reviewText": "తత్త్వం తత్త్వవిదేకాత్మా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 21,
+      "referenceEndIndex": 22,
+      "referenceNextIndex": 23,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 21,
+      "suggestedEndIndex": 22,
+      "slokaNumber": 103,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B12",
+      "segmentId": "s15-a011",
+      "segmentIndex": 11,
+      "startMs": 29390,
+      "endMs": 31830,
+      "originalStartMs": 104970,
+      "originalEndMs": 107410,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 104970,
+          "endMs": 107410
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "జన్మమృత్యుజరాతిగః",
+      "reviewText": "జన్మమృత్యుజరాతిగః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 23,
+      "referenceEndIndex": 23,
+      "referenceNextIndex": 24,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 23,
+      "suggestedEndIndex": 23,
+      "slokaNumber": 103,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B13",
+      "segmentId": "s15-a012",
+      "segmentIndex": 12,
+      "startMs": 31830,
+      "endMs": 34730,
+      "originalStartMs": 113820,
+      "originalEndMs": 116720,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 113820,
+          "endMs": 116720
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "భూర్భువః స్వస్తరుస్తారః",
+      "reviewText": "భూర్భువః స్వస్తరుస్తారః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 24,
+      "referenceEndIndex": 25,
+      "referenceNextIndex": 26,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 24,
+      "suggestedEndIndex": 25,
+      "slokaNumber": 104,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B14",
+      "segmentId": "s15-a013",
+      "segmentIndex": 13,
+      "startMs": 34730,
+      "endMs": 37240,
+      "originalStartMs": 124390,
+      "originalEndMs": 126900,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 124390,
+          "endMs": 126900
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "సవితా ప్రపితామహః",
+      "reviewText": "సవితా ప్రపితామహః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 26,
+      "referenceEndIndex": 27,
+      "referenceNextIndex": 28,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 26,
+      "suggestedEndIndex": 27,
+      "slokaNumber": 104,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B15",
+      "segmentId": "s15-a014",
+      "segmentIndex": 14,
+      "startMs": 37240,
+      "endMs": 40250,
+      "originalStartMs": 133520,
+      "originalEndMs": 136530,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 133520,
+          "endMs": 136530
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "యజ్ఞో యజ్ఞపతిర్యజ్వా",
+      "reviewText": "యజ్ఞో యజ్ఞపతిర్యజ్వా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 28,
+      "referenceEndIndex": 29,
+      "referenceNextIndex": 30,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 28,
+      "suggestedEndIndex": 29,
+      "slokaNumber": 104,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B16",
+      "segmentId": "s15-a015",
+      "segmentIndex": 15,
+      "startMs": 40250,
+      "endMs": 43550,
+      "originalStartMs": 143720,
+      "originalEndMs": 147020,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 143720,
+          "endMs": 147020
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "యజ్ఞాంగో యజ్ఞవాహనః",
+      "reviewText": "యజ్ఞాంగో యజ్ఞవాహనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 30,
+      "referenceEndIndex": 31,
+      "referenceNextIndex": 32,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 30,
+      "suggestedEndIndex": 31,
+      "slokaNumber": 104,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B17",
+      "segmentId": "s15-a016",
+      "segmentIndex": 16,
+      "startMs": 43550,
+      "endMs": 46600,
+      "originalStartMs": 154700,
+      "originalEndMs": 157750,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 154700,
+          "endMs": 157750
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "యజ్ఞభృద్యజ్ఞకృద్యజ్ఞీ",
+      "reviewText": "యజ్ఞభృద్యజ్ఞకృద్యజ్ఞీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 32,
+      "referenceEndIndex": 32,
+      "referenceNextIndex": 33,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 32,
+      "suggestedEndIndex": 32,
+      "slokaNumber": 105,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B18",
+      "segmentId": "s15-a017",
+      "segmentIndex": 17,
+      "startMs": 46600,
+      "endMs": 49410,
+      "originalStartMs": 164920,
+      "originalEndMs": 167730,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 164920,
+          "endMs": 167730
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "యజ్ఞభుగ్యజ్ఞసాధనః",
+      "reviewText": "యజ్ఞభుగ్యజ్ఞసాధనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 33,
+      "referenceEndIndex": 33,
+      "referenceNextIndex": 34,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 33,
+      "suggestedEndIndex": 33,
+      "slokaNumber": 105,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B19",
+      "segmentId": "s15-a018",
+      "segmentIndex": 18,
+      "startMs": 49410,
+      "endMs": 52700,
+      "originalStartMs": 176790,
+      "originalEndMs": 180080,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 176790,
+          "endMs": 180080
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "యజ్ఞాంతకృద్యజ్ఞగుహ్యమ్",
+      "reviewText": "యజ్ఞాంతకృద్యజ్ఞగుహ్యమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 34,
+      "referenceEndIndex": 34,
+      "referenceNextIndex": 35,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 34,
+      "suggestedEndIndex": 34,
+      "slokaNumber": 105,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B20",
+      "segmentId": "s15-a019",
+      "segmentIndex": 19,
+      "startMs": 52700,
+      "endMs": 55620,
+      "originalStartMs": 187120,
+      "originalEndMs": 190040,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 187120,
+          "endMs": 190040
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "అన్నమన్నాద ఏవ చ",
+      "reviewText": "అన్నమన్నాద ఏవ చ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 35,
+      "referenceEndIndex": 37,
+      "referenceNextIndex": 38,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 35,
+      "suggestedEndIndex": 37,
+      "slokaNumber": 105,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B21",
+      "segmentId": "s15-a020",
+      "segmentIndex": 20,
+      "startMs": 55620,
+      "endMs": 58940,
+      "originalStartMs": 196870,
+      "originalEndMs": 200190,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 196870,
+          "endMs": 200190
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "ఆత్మయోనిః స్వయంజాతో",
+      "reviewText": "ఆత్మయోనిః స్వయంజాతో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 38,
+      "referenceEndIndex": 39,
+      "referenceNextIndex": 40,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 38,
+      "suggestedEndIndex": 39,
+      "slokaNumber": 106,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B22",
+      "segmentId": "s15-a021",
+      "segmentIndex": 21,
+      "startMs": 58940,
+      "endMs": 61910,
+      "originalStartMs": 207820,
+      "originalEndMs": 210790,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 207820,
+          "endMs": 210790
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "వైఖానః సామగాయనః",
+      "reviewText": "వైఖానః సామగాయనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 40,
+      "referenceEndIndex": 41,
+      "referenceNextIndex": 42,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 40,
+      "suggestedEndIndex": 41,
+      "slokaNumber": 106,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B23",
+      "segmentId": "s15-a022",
+      "segmentIndex": 22,
+      "startMs": 61910,
+      "endMs": 64930,
+      "originalStartMs": 218020,
+      "originalEndMs": 221040,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 218020,
+          "endMs": 221040
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "దేవకీనందనః స్రష్టా",
+      "reviewText": "దేవకీనందనః స్రష్టా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 42,
+      "referenceEndIndex": 43,
+      "referenceNextIndex": 44,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 42,
+      "suggestedEndIndex": 43,
+      "slokaNumber": 106,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B24",
+      "segmentId": "s15-a023",
+      "segmentIndex": 23,
+      "startMs": 64930,
+      "endMs": 67760,
+      "originalStartMs": 228190,
+      "originalEndMs": 231020,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 228190,
+          "endMs": 231020
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "క్షితీశః పాపనాశనః",
+      "reviewText": "క్షితీశః పాపనాశనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 44,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 44,
+      "suggestedEndIndex": 45,
+      "slokaNumber": 106,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B25",
+      "segmentId": "s15-a024",
+      "segmentIndex": 24,
+      "startMs": 67760,
+      "endMs": 70880,
+      "originalStartMs": 237930,
+      "originalEndMs": 241050,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 237930,
+          "endMs": 241050
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "శంఖభృన్నందకీ చక్రీ",
+      "reviewText": "శంఖభృన్నందకీ చక్రీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 47,
+      "referenceNextIndex": 48,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 47,
+      "slokaNumber": 107,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B26",
+      "segmentId": "s15-a025",
+      "segmentIndex": 25,
+      "startMs": 70880,
+      "endMs": 73830,
+      "originalStartMs": 248930,
+      "originalEndMs": 251880,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 248930,
+          "endMs": 251880
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "శార్ఙ్గధన్వా గదాధరః",
+      "reviewText": "శార్ఙ్గధన్వా గదాధరః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 48,
+      "referenceEndIndex": 49,
+      "referenceNextIndex": 50,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 48,
+      "suggestedEndIndex": 49,
+      "slokaNumber": 107,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B27",
+      "segmentId": "s15-a026",
+      "segmentIndex": 26,
+      "startMs": 73830,
+      "endMs": 76860,
+      "originalStartMs": 258960,
+      "originalEndMs": 261990,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 258960,
+          "endMs": 261990
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "రథాంగపాణిరక్షోభ్యః",
+      "reviewText": "రథాంగపాణిరక్షోభ్యః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 50,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 50,
+      "suggestedEndIndex": 50,
+      "slokaNumber": 107,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B28",
+      "segmentId": "s15-a027",
+      "segmentIndex": 27,
+      "startMs": 76860,
+      "endMs": 79390,
+      "originalStartMs": 269430,
+      "originalEndMs": 271960,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 269430,
+          "endMs": 271960
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "సర్వప్రహరణాయుధః",
+      "reviewText": "సర్వప్రహరణాయుధః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 51,
+      "referenceNextIndex": 52,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 51,
+      "slokaNumber": 107,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B29",
+      "segmentId": "s15-a028",
+      "segmentIndex": 28,
+      "startMs": 79390,
+      "endMs": 83690,
+      "originalStartMs": 278480,
+      "originalEndMs": 282780,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 278480,
+          "endMs": 282780
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "సర్వప్రహరణాయుధ ఓం నమ ఇతి",
+      "reviewText": "సర్వప్రహరణాయుధ ఓం నమ ఇతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 52,
+      "referenceEndIndex": 55,
+      "referenceNextIndex": 56,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 52,
+      "suggestedEndIndex": 55,
+      "slokaNumber": 107,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B30",
+      "segmentId": "s15-a029",
+      "segmentIndex": 29,
+      "startMs": 83690,
+      "endMs": 86940,
+      "originalStartMs": 292720,
+      "originalEndMs": 295970,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 292720,
+          "endMs": 295970
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "వనమాలీ గదీ శార్ఙ్గీ",
+      "reviewText": "వనమాలీ గదీ శార్ఙ్గీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 56,
+      "referenceEndIndex": 58,
+      "referenceNextIndex": 59,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 56,
+      "suggestedEndIndex": 58,
+      "slokaNumber": 108,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B31",
+      "segmentId": "s15-a030",
+      "segmentIndex": 30,
+      "startMs": 86940,
+      "endMs": 90280,
+      "originalStartMs": 303620,
+      "originalEndMs": 306960,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 303620,
+          "endMs": 306960
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "శంఖీ చక్రీ చ నందకీ",
+      "reviewText": "శంఖీ చక్రీ చ నందకీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 59,
+      "referenceEndIndex": 62,
+      "referenceNextIndex": 63,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 59,
+      "suggestedEndIndex": 62,
+      "slokaNumber": 108,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B32",
+      "segmentId": "s15-a031",
+      "segmentIndex": 31,
+      "startMs": 90280,
+      "endMs": 93780,
+      "originalStartMs": 314700,
+      "originalEndMs": 318200,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 314700,
+          "endMs": 318200
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "శ్రీమన్నారాయణో విష్ణుర్",
+      "reviewText": "శ్రీమన్నారాయణో విష్ణుర్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 63,
+      "referenceEndIndex": 64,
+      "referenceNextIndex": 65,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 63,
+      "suggestedEndIndex": 64,
+      "slokaNumber": 108,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    },
+    {
+      "blockId": "S15-B33",
+      "segmentId": "s15-a032",
+      "segmentIndex": 32,
+      "startMs": 93780,
+      "endMs": 96930,
+      "originalStartMs": 326430,
+      "originalEndMs": 329580,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 326430,
+          "endMs": 329580
+        }
+      ],
+      "sourcePage": 25,
+      "proposedText": "వాసుదేవోఽభిరక్షతు",
+      "reviewText": "వాసుదేవోఽభిరక్షతు",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 65,
+      "referenceEndIndex": 65,
+      "referenceNextIndex": 66,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 65,
+      "suggestedEndIndex": 65,
+      "slokaNumber": 108,
+      "confirmationSource": "User confirmed in chat “All good , 19, 20 have voice quality issues”."
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "అనాదిర్భూర్భువో",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "లక్ష్మీః",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "సువీరో",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "రుచిరాంగదః",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "జననో",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "జనజన్మాదిః",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "భీమో",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "భీమపరాక్రమః",
+      "group": "Sloka 101"
+    },
+    {
+      "word": "ఆధారనిలయో",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ధాతా",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "పుష్పహాసః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ప్రజాగరః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ఊర్ధ్వగః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "సత్పథాచారః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ప్రాణదః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ప్రణవః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "పణః",
+      "group": "Sloka 102"
+    },
+    {
+      "word": "ప్రమాణం",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "ప్రాణనిలయః",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "ప్రాణభృత్",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "ప్రాణజీవనః",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "తత్త్వం",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "తత్త్వవిదేకాత్మా",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "జన్మమృత్యుజరాతిగః",
+      "group": "Sloka 103"
+    },
+    {
+      "word": "భూర్భువః",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "స్వస్తరుస్తారః",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "సవితా",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "ప్రపితామహః",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "యజ్ఞో",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "యజ్ఞపతిర్యజ్వా",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "యజ్ఞాంగో",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "యజ్ఞవాహనః",
+      "group": "Sloka 104"
+    },
+    {
+      "word": "యజ్ఞభృద్యజ్ఞకృద్యజ్ఞీ",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "యజ్ఞభుగ్యజ్ఞసాధనః",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "యజ్ఞాంతకృద్యజ్ఞగుహ్యమ్",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "అన్నమన్నాద",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "ఏవ",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "చ",
+      "group": "Sloka 105"
+    },
+    {
+      "word": "ఆత్మయోనిః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "స్వయంజాతో",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "వైఖానః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "సామగాయనః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "దేవకీనందనః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "స్రష్టా",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "క్షితీశః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "పాపనాశనః",
+      "group": "Sloka 106"
+    },
+    {
+      "word": "శంఖభృన్నందకీ",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "చక్రీ",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "శార్ఙ్గధన్వా",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "గదాధరః",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "రథాంగపాణిరక్షోభ్యః",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "సర్వప్రహరణాయుధః",
+      "group": "Sloka 107"
+    },
+    {
+      "word": "సర్వప్రహరణాయుధ",
+      "group": "Closing invocation after Sloka 107"
+    },
+    {
+      "word": "ఓం",
+      "group": "Closing invocation after Sloka 107"
+    },
+    {
+      "word": "నమ",
+      "group": "Closing invocation after Sloka 107"
+    },
+    {
+      "word": "ఇతి",
+      "group": "Closing invocation after Sloka 107"
+    },
+    {
+      "word": "వనమాలీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "గదీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "శార్ఙ్గీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "శంఖీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "చక్రీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "చ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "నందకీ",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "శ్రీమన్నారాయణో",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "విష్ణుర్",
+      "group": "Sloka 108"
+    },
+    {
+      "word": "వాసుదేవోఽభిరక్షతు",
+      "group": "Sloka 108"
+    }
+  ]
+}

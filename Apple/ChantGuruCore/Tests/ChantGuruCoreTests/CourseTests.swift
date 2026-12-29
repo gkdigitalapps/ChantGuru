@@ -21,19 +21,40 @@ final class CourseTests: XCTestCase {
 
     func testAllSectionsAndBookmarks() throws {
         let course = try load()
-        XCTAssertEqual(course.map { $0.audio.segmentCount }, [89,17,49,13,36,36,36,40,40])
-        XCTAssertEqual(course.map { $0.text.lessons.count }, [21,6,10,4,9,9,9,10,10])
+        XCTAssertEqual(course.map { $0.audio.segmentCount }, [89, 17, 49, 13, 36, 36, 36, 40, 40, 40, 40, 40, 40, 40, 33, 35, 40, 31, 27, 20])
+        XCTAssertEqual(course.map { $0.text.lessons.count }, [21, 6, 10, 4, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 8, 9, 10, 6, 5, 5])
         XCTAssertEqual(course.first?.bookmark, "chantguru.section01.last-sloka")
-        XCTAssertEqual(Set(course.map(\.bookmark)).count, 9)
-        XCTAssertEqual(Set(course.map(\.audioFile)).count, 9)
-        XCTAssertEqual(course.last?.audioFile, "teacher-section09.mp3")
+        XCTAssertEqual(Set(course.map(\.bookmark)).count, 20)
+        XCTAssertEqual(Set(course.map(\.audioFile)).count, 20)
+        XCTAssertEqual(course.last?.audioFile, "teacher-section20.mp3")
         XCTAssertNil(course[0].text.lesson(6))
         XCTAssertEqual(course[3].text.label(0), "Om")
         XCTAssertEqual(course[3].text.lesson(0)?.phrases.first?.text, "ఓం")
         XCTAssertEqual(course[3].text.lesson(1)?.firstIndex, 1)
         XCTAssertTrue(course[1].text.slokas.isEmpty && course[2].text.slokas.isEmpty)
-        XCTAssertEqual(course.dropFirst(3).flatMap { $0.text.slokas.compactMap(\.printedVerseNumber) }, Array(1...50))
+        XCTAssertEqual(course[3..<15].flatMap { $0.text.slokas.compactMap(\.printedVerseNumber) }, Array(1...108))
+        XCTAssertEqual(course[15..<20].flatMap { $0.text.slokas.compactMap(\.printedVerseNumber) }, Array(1...33))
+        XCTAssertEqual(course[15].text.lesson(1)?.phrases.count, 3)
+        XCTAssertEqual(course[19].text.label(34), "Kshamapana 1")
+        XCTAssertEqual(course[19].text.lesson(35)?.phrases.last?.text, "క్షమస్వ పురుషోత్తమ")
         XCTAssertEqual(course[8].text.item(containing: 8)?.phrases.first?.text, "రామో విరామో విరతో")
+    }
+
+    func testPrintedLineGroupsPreserveAudioOrder() throws {
+        let course = try load()
+        for entry in course {
+            for item in entry.text.items {
+                XCTAssertEqual(item.displayLines.flatMap { $0 }.map(\.segmentIndex), item.phrases.map(\.segmentIndex))
+                if item.usesBookLines && item.phrases.count == 4 {
+                    XCTAssertEqual(item.displayLines.map(\.count), [2, 2])
+                }
+            }
+        }
+        XCTAssertEqual(course[14].text.lesson(107)?.displayLines.map(\.count), [2, 2, 1])
+        XCTAssertEqual(course[15].text.lesson(1)?.displayLines.map(\.count), [1, 2])
+        XCTAssertEqual(course[17].text.lesson(24)?.displayLines.map(\.count), [1, 2, 2, 1, 1])
+        XCTAssertEqual(course[18].text.lesson(27)?.displayLines.map(\.count), [1, 2, 2, 1])
+        XCTAssertEqual(course[19].text.lesson(35)?.displayLines.map(\.count), [2, 2])
     }
 
     func testEverySelectionAndPhrase() throws {
@@ -69,7 +90,7 @@ final class CourseTests: XCTestCase {
     #if canImport(AVFoundation)
     func testPrivatePracticeAudio() throws {
         guard let directory = ProcessInfo.processInfo.environment["CG_PRIVATE_AUDIO"] else {
-            throw XCTSkip("Run the private installer to exercise the nine local recordings.")
+            throw XCTSkip("Run the private installer to exercise the twenty local recordings.")
         }
         var count = 0
         for entry in try load() {
@@ -84,8 +105,8 @@ final class CourseTests: XCTestCase {
                 count += 1
             }
         }
-        XCTAssertEqual(count, 356)
-        print("CG05 private audio validated 356 phrases")
+        XCTAssertEqual(count, 742)
+        print("CG06 private audio validated 742 phrases")
     }
     #endif
 }

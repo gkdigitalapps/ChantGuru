@@ -1,0 +1,1732 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-17",
+  "sectionTitle": "Vishnu Sahasranamam — Section 17 · Uttara Pithika",
+  "textScript": "Telugu",
+  "status": "user-verified-alignment",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      27,
+      28
+    ],
+    "photos": [
+      "IMG_6505 2.webp",
+      "IMG_6506 2.webp"
+    ],
+    "notes": [
+      "Proposed slokas 10–19, four phrases each. Spacing normalized for display.",
+      "40 triple repetition groups identified via spectrogram, pause analysis, acoustic similarity and comparison with the accepted Section 17 teacher-only voice. Teacher first, two responses following.",
+      "No listening approval yet. Text and acoustic boundaries are provisional.",
+      "User accepted the section overall after listening. Minor student-response spill at some phrase boundaries is deferred to the full-content cleanup pass; affected block numbers were not specified."
+    ]
+  },
+  "audio": {
+    "assetName": "Section17_Teacher_Only.mp3",
+    "sha256": "36bfaa045b5076b9a322588f2b5a365e99f734d0f59ffc216b3f432dcbb85de3",
+    "byteCount": 1438316,
+    "containerDurationMs": 119832,
+    "decodedEditDurationMs": 119770,
+    "sourceAssetName": "Section 17.mp3",
+    "sourceSha256": "162ed8305b6c9df0084ac64dcf9da2b61df87eb85463e25e7000de028f067aa7",
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3
+    ],
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "reviewPlayerEncoding": "PCM WAV; sample-exact cuts from same master as MP3"
+  },
+  "blockCount": 40,
+  "expectedBlockCount": 40,
+  "missingAudioBlocks": [],
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 1,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "pendingBlocks": [],
+    "audioBoundaryReviewStatus": "accepted-with-deferred-minor-refinements",
+    "reviewPlayer": "sample-sliced Web Audio PCM buffer playback",
+    "audioQualityReviewStatus": "minor-student-voice-spill-deferred",
+    "audioQualityNote": "Brief student-response onset audible in some unspecified blocks. Review all sections together and refine boundaries during final cleanup; no cuts have been changed in this accepted revision.",
+    "nativePlaybackVerified": false,
+    "confirmationSource": "User: Looks fine with minor refinements needed in some block as student part starts for couple of millisecs . We will do clean up as a whole listening to all contnent acrss the sections"
+  },
+  "phrases": [
+    {
+      "blockId": "S17-B01",
+      "segmentId": "s17-a000",
+      "segmentIndex": 0,
+      "slokaNumber": 10,
+      "sourcePage": 27,
+      "startMs": 0,
+      "endMs": 2980,
+      "originalStartMs": 870,
+      "originalEndMs": 3850,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 870,
+          "endMs": 3850
+        }
+      ],
+      "proposedText": "వాసుదేవాశ్రయో మర్త్యో",
+      "reviewText": "వాసుదేవాశ్రయో మర్త్యో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 0,
+      "referenceEndIndex": 1,
+      "referenceNextIndex": 2,
+      "suggestedStartIndex": 0,
+      "suggestedEndIndex": 1,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B02",
+      "segmentId": "s17-a001",
+      "segmentIndex": 1,
+      "slokaNumber": 10,
+      "sourcePage": 27,
+      "startMs": 2980,
+      "endMs": 5420,
+      "originalStartMs": 10220,
+      "originalEndMs": 12660,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 10220,
+          "endMs": 12660
+        }
+      ],
+      "proposedText": "వాసుదేవపరాయణః",
+      "reviewText": "వాసుదేవపరాయణః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 2,
+      "referenceEndIndex": 2,
+      "referenceNextIndex": 3,
+      "suggestedStartIndex": 2,
+      "suggestedEndIndex": 2,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B03",
+      "segmentId": "s17-a002",
+      "segmentIndex": 2,
+      "slokaNumber": 10,
+      "sourcePage": 27,
+      "startMs": 5420,
+      "endMs": 8340,
+      "originalStartMs": 18220,
+      "originalEndMs": 21140,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 18220,
+          "endMs": 21140
+        }
+      ],
+      "proposedText": "సర్వపాపవిశుద్ధాత్మా",
+      "reviewText": "సర్వపాపవిశుద్ధాత్మా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 3,
+      "referenceEndIndex": 3,
+      "referenceNextIndex": 4,
+      "suggestedStartIndex": 3,
+      "suggestedEndIndex": 3,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B04",
+      "segmentId": "s17-a003",
+      "segmentIndex": 3,
+      "slokaNumber": 10,
+      "sourcePage": 27,
+      "startMs": 8340,
+      "endMs": 11210,
+      "originalStartMs": 27100,
+      "originalEndMs": 29970,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 27100,
+          "endMs": 29970
+        }
+      ],
+      "proposedText": "యాతి బ్రహ్మ సనాతనమ్",
+      "reviewText": "యాతి బ్రహ్మ సనాతనమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "Short transition; check final syllable.",
+      "wordTimings": null,
+      "referenceStartIndex": 4,
+      "referenceEndIndex": 6,
+      "referenceNextIndex": 7,
+      "suggestedStartIndex": 4,
+      "suggestedEndIndex": 6,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B05",
+      "segmentId": "s17-a004",
+      "segmentIndex": 4,
+      "slokaNumber": 11,
+      "sourcePage": 27,
+      "startMs": 11210,
+      "endMs": 14060,
+      "originalStartMs": 37080,
+      "originalEndMs": 39930,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 37080,
+          "endMs": 39930
+        }
+      ],
+      "proposedText": "న వాసుదేవభక్తానామ్",
+      "reviewText": "న వాసుదేవభక్తానామ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 7,
+      "referenceEndIndex": 8,
+      "referenceNextIndex": 9,
+      "suggestedStartIndex": 7,
+      "suggestedEndIndex": 8,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B06",
+      "segmentId": "s17-a005",
+      "segmentIndex": 5,
+      "slokaNumber": 11,
+      "sourcePage": 27,
+      "startMs": 14060,
+      "endMs": 16510,
+      "originalStartMs": 45690,
+      "originalEndMs": 48140,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 45690,
+          "endMs": 48140
+        }
+      ],
+      "proposedText": "అశుభం విద్యతే క్వచిత్",
+      "reviewText": "అశుభం విద్యతే క్వచిత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 9,
+      "referenceEndIndex": 11,
+      "referenceNextIndex": 12,
+      "suggestedStartIndex": 9,
+      "suggestedEndIndex": 11,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B07",
+      "segmentId": "s17-a006",
+      "segmentIndex": 6,
+      "slokaNumber": 11,
+      "sourcePage": 27,
+      "startMs": 16510,
+      "endMs": 19180,
+      "originalStartMs": 53670,
+      "originalEndMs": 56340,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 53670,
+          "endMs": 56340
+        }
+      ],
+      "proposedText": "జన్మమృత్యుజరావ్యాధి",
+      "reviewText": "జన్మమృత్యుజరావ్యాధి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 12,
+      "referenceEndIndex": 12,
+      "referenceNextIndex": 13,
+      "suggestedStartIndex": 12,
+      "suggestedEndIndex": 12,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B08",
+      "segmentId": "s17-a007",
+      "segmentIndex": 7,
+      "slokaNumber": 11,
+      "sourcePage": 27,
+      "startMs": 19180,
+      "endMs": 22000,
+      "originalStartMs": 62040,
+      "originalEndMs": 64860,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 62040,
+          "endMs": 64860
+        }
+      ],
+      "proposedText": "భయం నైవోపజాయతే",
+      "reviewText": "భయం నైవోపజాయతే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 13,
+      "referenceEndIndex": 14,
+      "referenceNextIndex": 15,
+      "suggestedStartIndex": 13,
+      "suggestedEndIndex": 14,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B09",
+      "segmentId": "s17-a008",
+      "segmentIndex": 8,
+      "slokaNumber": 12,
+      "sourcePage": 27,
+      "startMs": 22000,
+      "endMs": 24470,
+      "originalStartMs": 70950,
+      "originalEndMs": 73420,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 70950,
+          "endMs": 73420
+        }
+      ],
+      "proposedText": "ఇమం స్తవమధీయానః",
+      "reviewText": "ఇమం స్తవమధీయానః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 15,
+      "referenceEndIndex": 16,
+      "referenceNextIndex": 17,
+      "suggestedStartIndex": 15,
+      "suggestedEndIndex": 16,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B10",
+      "segmentId": "s17-a009",
+      "segmentIndex": 9,
+      "slokaNumber": 12,
+      "sourcePage": 27,
+      "startMs": 24470,
+      "endMs": 27120,
+      "originalStartMs": 79000,
+      "originalEndMs": 81650,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 79000,
+          "endMs": 81650
+        }
+      ],
+      "proposedText": "శ్రద్ధాభక్తిసమన్వితః",
+      "reviewText": "శ్రద్ధాభక్తిసమన్వితః",
+      "reviewStatus": "matches",
+      "reviewNote": "Short transition; check both edges.",
+      "wordTimings": null,
+      "referenceStartIndex": 17,
+      "referenceEndIndex": 17,
+      "referenceNextIndex": 18,
+      "suggestedStartIndex": 17,
+      "suggestedEndIndex": 17,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B11",
+      "segmentId": "s17-a010",
+      "segmentIndex": 10,
+      "slokaNumber": 12,
+      "sourcePage": 27,
+      "startMs": 27120,
+      "endMs": 30510,
+      "originalStartMs": 87200,
+      "originalEndMs": 90590,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 87200,
+          "endMs": 90590
+        }
+      ],
+      "proposedText": "యుజ్యేతాత్మసుఖక్షాంతి",
+      "reviewText": "యుజ్యేతాత్మసుఖక్షాంతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 18,
+      "referenceEndIndex": 18,
+      "referenceNextIndex": 19,
+      "suggestedStartIndex": 18,
+      "suggestedEndIndex": 18,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B12",
+      "segmentId": "s17-a011",
+      "segmentIndex": 11,
+      "slokaNumber": 12,
+      "sourcePage": 27,
+      "startMs": 30510,
+      "endMs": 33380,
+      "originalStartMs": 96950,
+      "originalEndMs": 99820,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 96950,
+          "endMs": 99820
+        }
+      ],
+      "proposedText": "శ్రీధృతిస్మృతికీర్తిభిః",
+      "reviewText": "శ్రీధృతిస్మృతికీర్తిభిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 19,
+      "referenceEndIndex": 19,
+      "referenceNextIndex": 20,
+      "suggestedStartIndex": 19,
+      "suggestedEndIndex": 19,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B13",
+      "segmentId": "s17-a012",
+      "segmentIndex": 12,
+      "slokaNumber": 13,
+      "sourcePage": 27,
+      "startMs": 33380,
+      "endMs": 36500,
+      "originalStartMs": 106420,
+      "originalEndMs": 109540,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 106420,
+          "endMs": 109540
+        }
+      ],
+      "proposedText": "న క్రోధో న చ మాత్సర్యం",
+      "reviewText": "న క్రోధో న చ మాత్సర్యం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 20,
+      "referenceEndIndex": 24,
+      "referenceNextIndex": 25,
+      "suggestedStartIndex": 20,
+      "suggestedEndIndex": 24,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B14",
+      "segmentId": "s17-a013",
+      "segmentIndex": 13,
+      "slokaNumber": 13,
+      "sourcePage": 27,
+      "startMs": 36500,
+      "endMs": 39280,
+      "originalStartMs": 116230,
+      "originalEndMs": 119010,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 116230,
+          "endMs": 119010
+        }
+      ],
+      "proposedText": "న లోభో నాశుభా మతిః",
+      "reviewText": "న లోభో నాశుభా మతిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 25,
+      "referenceEndIndex": 28,
+      "referenceNextIndex": 29,
+      "suggestedStartIndex": 25,
+      "suggestedEndIndex": 28,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B15",
+      "segmentId": "s17-a014",
+      "segmentIndex": 14,
+      "slokaNumber": 13,
+      "sourcePage": 27,
+      "startMs": 39280,
+      "endMs": 41970,
+      "originalStartMs": 125500,
+      "originalEndMs": 128190,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 125500,
+          "endMs": 128190
+        }
+      ],
+      "proposedText": "భవంతి కృతపుణ్యానాం",
+      "reviewText": "భవంతి కృతపుణ్యానాం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 29,
+      "referenceEndIndex": 30,
+      "referenceNextIndex": 31,
+      "suggestedStartIndex": 29,
+      "suggestedEndIndex": 30,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B16",
+      "segmentId": "s17-a015",
+      "segmentIndex": 15,
+      "slokaNumber": 13,
+      "sourcePage": 27,
+      "startMs": 41970,
+      "endMs": 45380,
+      "originalStartMs": 133570,
+      "originalEndMs": 136980,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 133570,
+          "endMs": 136980
+        }
+      ],
+      "proposedText": "భక్తానాం పురుషోత్తమే",
+      "reviewText": "భక్తానాం పురుషోత్తమే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 31,
+      "referenceEndIndex": 32,
+      "referenceNextIndex": 33,
+      "suggestedStartIndex": 31,
+      "suggestedEndIndex": 32,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B17",
+      "segmentId": "s17-a016",
+      "segmentIndex": 16,
+      "slokaNumber": 14,
+      "sourcePage": 28,
+      "startMs": 45380,
+      "endMs": 48830,
+      "originalStartMs": 142750,
+      "originalEndMs": 146200,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 142750,
+          "endMs": 146200
+        }
+      ],
+      "proposedText": "ద్యౌః సచంద్రార్కనక్షత్రం",
+      "reviewText": "ద్యౌః సచంద్రార్కనక్షత్రం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 33,
+      "referenceEndIndex": 34,
+      "referenceNextIndex": 35,
+      "suggestedStartIndex": 33,
+      "suggestedEndIndex": 34,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B18",
+      "segmentId": "s17-a017",
+      "segmentIndex": 17,
+      "slokaNumber": 14,
+      "sourcePage": 28,
+      "startMs": 48830,
+      "endMs": 51770,
+      "originalStartMs": 153130,
+      "originalEndMs": 156070,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 153130,
+          "endMs": 156070
+        }
+      ],
+      "proposedText": "ఖం దిశో భూర్మహోదధిః",
+      "reviewText": "ఖం దిశో భూర్మహోదధిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 35,
+      "referenceEndIndex": 37,
+      "referenceNextIndex": 38,
+      "suggestedStartIndex": 35,
+      "suggestedEndIndex": 37,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B19",
+      "segmentId": "s17-a018",
+      "segmentIndex": 18,
+      "slokaNumber": 14,
+      "sourcePage": 28,
+      "startMs": 51770,
+      "endMs": 54750,
+      "originalStartMs": 163050,
+      "originalEndMs": 166030,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 163050,
+          "endMs": 166030
+        }
+      ],
+      "proposedText": "వాసుదేవస్య వీర్యేణ",
+      "reviewText": "వాసుదేవస్య వీర్యేణ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 38,
+      "referenceEndIndex": 39,
+      "referenceNextIndex": 40,
+      "suggestedStartIndex": 38,
+      "suggestedEndIndex": 39,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B20",
+      "segmentId": "s17-a019",
+      "segmentIndex": 19,
+      "slokaNumber": 14,
+      "sourcePage": 28,
+      "startMs": 54750,
+      "endMs": 57220,
+      "originalStartMs": 172240,
+      "originalEndMs": 174710,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 172240,
+          "endMs": 174710
+        }
+      ],
+      "proposedText": "విధృతాని మహాత్మనః",
+      "reviewText": "విధృతాని మహాత్మనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 40,
+      "referenceEndIndex": 41,
+      "referenceNextIndex": 42,
+      "suggestedStartIndex": 40,
+      "suggestedEndIndex": 41,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B21",
+      "segmentId": "s17-a020",
+      "segmentIndex": 20,
+      "slokaNumber": 15,
+      "sourcePage": 28,
+      "startMs": 57220,
+      "endMs": 60180,
+      "originalStartMs": 179900,
+      "originalEndMs": 182860,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 179900,
+          "endMs": 182860
+        }
+      ],
+      "proposedText": "ససురాసురగంధర్వం",
+      "reviewText": "ససురాసురగంధర్వం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 42,
+      "referenceEndIndex": 42,
+      "referenceNextIndex": 43,
+      "suggestedStartIndex": 42,
+      "suggestedEndIndex": 42,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B22",
+      "segmentId": "s17-a021",
+      "segmentIndex": 21,
+      "slokaNumber": 15,
+      "sourcePage": 28,
+      "startMs": 60180,
+      "endMs": 63450,
+      "originalStartMs": 188350,
+      "originalEndMs": 191620,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 188350,
+          "endMs": 191620
+        }
+      ],
+      "proposedText": "సయక్షోరగరాక్షసమ్",
+      "reviewText": "సయక్షోరగరాక్షసమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "Short transition; check ending.",
+      "wordTimings": null,
+      "referenceStartIndex": 43,
+      "referenceEndIndex": 43,
+      "referenceNextIndex": 44,
+      "suggestedStartIndex": 43,
+      "suggestedEndIndex": 43,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B23",
+      "segmentId": "s17-a022",
+      "segmentIndex": 22,
+      "slokaNumber": 15,
+      "sourcePage": 28,
+      "startMs": 63450,
+      "endMs": 66370,
+      "originalStartMs": 196670,
+      "originalEndMs": 199590,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 196670,
+          "endMs": 199590
+        }
+      ],
+      "proposedText": "జగద్వశే వర్తతేదం",
+      "reviewText": "జగద్వశే వర్తతేదం",
+      "reviewStatus": "matches",
+      "reviewNote": "Check start after closely spaced repetitions.",
+      "wordTimings": null,
+      "referenceStartIndex": 44,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "suggestedStartIndex": 44,
+      "suggestedEndIndex": 45,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B24",
+      "segmentId": "s17-a023",
+      "segmentIndex": 23,
+      "slokaNumber": 15,
+      "sourcePage": 28,
+      "startMs": 66370,
+      "endMs": 69460,
+      "originalStartMs": 205300,
+      "originalEndMs": 208390,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 205300,
+          "endMs": 208390
+        }
+      ],
+      "proposedText": "కృష్ణస్య సచరాచరమ్",
+      "reviewText": "కృష్ణస్య సచరాచరమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "Check final syllable.",
+      "wordTimings": null,
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 47,
+      "referenceNextIndex": 48,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 47,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B25",
+      "segmentId": "s17-a024",
+      "segmentIndex": 24,
+      "slokaNumber": 16,
+      "sourcePage": 28,
+      "startMs": 69460,
+      "endMs": 72400,
+      "originalStartMs": 213550,
+      "originalEndMs": 216490,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 213550,
+          "endMs": 216490
+        }
+      ],
+      "proposedText": "ఇంద్రియాణి మనో బుద్ధిః",
+      "reviewText": "ఇంద్రియాణి మనో బుద్ధిః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 48,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "suggestedStartIndex": 48,
+      "suggestedEndIndex": 50,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B26",
+      "segmentId": "s17-a025",
+      "segmentIndex": 25,
+      "slokaNumber": 16,
+      "sourcePage": 28,
+      "startMs": 72400,
+      "endMs": 75430,
+      "originalStartMs": 222570,
+      "originalEndMs": 225600,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 222570,
+          "endMs": 225600
+        }
+      ],
+      "proposedText": "సత్త్వం తేజో బలం ధృతిః",
+      "reviewText": "సత్త్వం తేజో బలం ధృతిః",
+      "reviewStatus": "matches",
+      "reviewNote": "Teacher/student spectral distinction weaker; verify voice.",
+      "wordTimings": null,
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 54,
+      "referenceNextIndex": 55,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 54,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B27",
+      "segmentId": "s17-a026",
+      "segmentIndex": 26,
+      "slokaNumber": 16,
+      "sourcePage": 28,
+      "startMs": 75430,
+      "endMs": 78930,
+      "originalStartMs": 232180,
+      "originalEndMs": 235680,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 232180,
+          "endMs": 235680
+        }
+      ],
+      "proposedText": "వాసుదేవాత్మకాన్యాహుః",
+      "reviewText": "వాసుదేవాత్మకాన్యాహుః",
+      "reviewStatus": "matches",
+      "reviewNote": "Check short transition.",
+      "wordTimings": null,
+      "referenceStartIndex": 55,
+      "referenceEndIndex": 55,
+      "referenceNextIndex": 56,
+      "suggestedStartIndex": 55,
+      "suggestedEndIndex": 55,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B28",
+      "segmentId": "s17-a027",
+      "segmentIndex": 27,
+      "slokaNumber": 16,
+      "sourcePage": 28,
+      "startMs": 78930,
+      "endMs": 82380,
+      "originalStartMs": 242900,
+      "originalEndMs": 246350,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 242900,
+          "endMs": 246350
+        }
+      ],
+      "proposedText": "క్షేత్రం క్షేత్రజ్ఞ ఏవ చ",
+      "reviewText": "క్షేత్రం క్షేత్రజ్ఞ ఏవ చ",
+      "reviewStatus": "matches",
+      "reviewNote": "Check short transition.",
+      "wordTimings": null,
+      "referenceStartIndex": 56,
+      "referenceEndIndex": 59,
+      "referenceNextIndex": 60,
+      "suggestedStartIndex": 56,
+      "suggestedEndIndex": 59,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B29",
+      "segmentId": "s17-a028",
+      "segmentIndex": 28,
+      "slokaNumber": 17,
+      "sourcePage": 28,
+      "startMs": 82380,
+      "endMs": 85500,
+      "originalStartMs": 253610,
+      "originalEndMs": 256730,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 253610,
+          "endMs": 256730
+        }
+      ],
+      "proposedText": "సర్వాగమానామాచారః",
+      "reviewText": "సర్వాగమానామాచారః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 60,
+      "referenceEndIndex": 60,
+      "referenceNextIndex": 61,
+      "suggestedStartIndex": 60,
+      "suggestedEndIndex": 60,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B30",
+      "segmentId": "s17-a029",
+      "segmentIndex": 29,
+      "slokaNumber": 17,
+      "sourcePage": 28,
+      "startMs": 85500,
+      "endMs": 88020,
+      "originalStartMs": 263250,
+      "originalEndMs": 265770,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 263250,
+          "endMs": 265770
+        }
+      ],
+      "proposedText": "ప్రథమం పరికల్పతే",
+      "reviewText": "ప్రథమం పరికల్పతే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 61,
+      "referenceEndIndex": 62,
+      "referenceNextIndex": 63,
+      "suggestedStartIndex": 61,
+      "suggestedEndIndex": 62,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B31",
+      "segmentId": "s17-a030",
+      "segmentIndex": 30,
+      "slokaNumber": 17,
+      "sourcePage": 28,
+      "startMs": 88020,
+      "endMs": 91180,
+      "originalStartMs": 271120,
+      "originalEndMs": 274280,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 271120,
+          "endMs": 274280
+        }
+      ],
+      "proposedText": "ఆచారప్రభవో ధర్మో",
+      "reviewText": "ఆచారప్రభవో ధర్మో",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 63,
+      "referenceEndIndex": 64,
+      "referenceNextIndex": 65,
+      "suggestedStartIndex": 63,
+      "suggestedEndIndex": 64,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B32",
+      "segmentId": "s17-a031",
+      "segmentIndex": 31,
+      "slokaNumber": 17,
+      "sourcePage": 28,
+      "startMs": 91180,
+      "endMs": 94140,
+      "originalStartMs": 280700,
+      "originalEndMs": 283660,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 280700,
+          "endMs": 283660
+        }
+      ],
+      "proposedText": "ధర్మస్య ప్రభురచ్యుతః",
+      "reviewText": "ధర్మస్య ప్రభురచ్యుతః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 65,
+      "referenceEndIndex": 66,
+      "referenceNextIndex": 67,
+      "suggestedStartIndex": 65,
+      "suggestedEndIndex": 66,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B33",
+      "segmentId": "s17-a032",
+      "segmentIndex": 32,
+      "slokaNumber": 18,
+      "sourcePage": 28,
+      "startMs": 94140,
+      "endMs": 96790,
+      "originalStartMs": 289690,
+      "originalEndMs": 292340,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 289690,
+          "endMs": 292340
+        }
+      ],
+      "proposedText": "ఋషయః పితరో దేవా",
+      "reviewText": "ఋషయః పితరో దేవా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 67,
+      "referenceEndIndex": 69,
+      "referenceNextIndex": 70,
+      "suggestedStartIndex": 67,
+      "suggestedEndIndex": 69,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B34",
+      "segmentId": "s17-a033",
+      "segmentIndex": 33,
+      "slokaNumber": 18,
+      "sourcePage": 28,
+      "startMs": 96790,
+      "endMs": 99680,
+      "originalStartMs": 297970,
+      "originalEndMs": 300860,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 297970,
+          "endMs": 300860
+        }
+      ],
+      "proposedText": "మహాభూతాని ధాతవః",
+      "reviewText": "మహాభూతాని ధాతవః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 70,
+      "referenceEndIndex": 71,
+      "referenceNextIndex": 72,
+      "suggestedStartIndex": 70,
+      "suggestedEndIndex": 71,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B35",
+      "segmentId": "s17-a034",
+      "segmentIndex": 34,
+      "slokaNumber": 18,
+      "sourcePage": 28,
+      "startMs": 99680,
+      "endMs": 102710,
+      "originalStartMs": 307320,
+      "originalEndMs": 310350,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 307320,
+          "endMs": 310350
+        }
+      ],
+      "proposedText": "జంగమాజంగమం చేదం",
+      "reviewText": "జంగమాజంగమం చేదం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 72,
+      "referenceEndIndex": 73,
+      "referenceNextIndex": 74,
+      "suggestedStartIndex": 72,
+      "suggestedEndIndex": 73,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B36",
+      "segmentId": "s17-a035",
+      "segmentIndex": 35,
+      "slokaNumber": 18,
+      "sourcePage": 28,
+      "startMs": 102710,
+      "endMs": 105830,
+      "originalStartMs": 316630,
+      "originalEndMs": 319750,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 316630,
+          "endMs": 319750
+        }
+      ],
+      "proposedText": "జగన్నారాయణోద్భవమ్",
+      "reviewText": "జగన్నారాయణోద్భవమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 74,
+      "referenceEndIndex": 74,
+      "referenceNextIndex": 75,
+      "suggestedStartIndex": 74,
+      "suggestedEndIndex": 74,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B37",
+      "segmentId": "s17-a036",
+      "segmentIndex": 36,
+      "slokaNumber": 19,
+      "sourcePage": 28,
+      "startMs": 105830,
+      "endMs": 109670,
+      "originalStartMs": 326110,
+      "originalEndMs": 329950,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 326110,
+          "endMs": 329950
+        }
+      ],
+      "proposedText": "యోగో జ్ఞానం తథా సాంఖ్యం",
+      "reviewText": "యోగో జ్ఞానం తథా సాంఖ్యం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 75,
+      "referenceEndIndex": 78,
+      "referenceNextIndex": 79,
+      "suggestedStartIndex": 75,
+      "suggestedEndIndex": 78,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B38",
+      "segmentId": "s17-a037",
+      "segmentIndex": 37,
+      "slokaNumber": 19,
+      "sourcePage": 28,
+      "startMs": 109670,
+      "endMs": 112980,
+      "originalStartMs": 337930,
+      "originalEndMs": 341240,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 337930,
+          "endMs": 341240
+        }
+      ],
+      "proposedText": "విద్యాః శిల్పాది కర్మ చ",
+      "reviewText": "విద్యాః శిల్పాది కర్మ చ",
+      "reviewStatus": "matches",
+      "reviewNote": "Repetitions have less consistent timing; verify ending.",
+      "wordTimings": null,
+      "referenceStartIndex": 79,
+      "referenceEndIndex": 82,
+      "referenceNextIndex": 83,
+      "suggestedStartIndex": 79,
+      "suggestedEndIndex": 82,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B39",
+      "segmentId": "s17-a038",
+      "segmentIndex": 38,
+      "slokaNumber": 19,
+      "sourcePage": 28,
+      "startMs": 112980,
+      "endMs": 116550,
+      "originalStartMs": 348130,
+      "originalEndMs": 351700,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 348130,
+          "endMs": 351700
+        }
+      ],
+      "proposedText": "వేదాః శాస్త్రాణి విజ్ఞానమ్",
+      "reviewText": "వేదాః శాస్త్రాణి విజ్ఞానమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 83,
+      "referenceEndIndex": 85,
+      "referenceNextIndex": 86,
+      "suggestedStartIndex": 83,
+      "suggestedEndIndex": 85,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    },
+    {
+      "blockId": "S17-B40",
+      "segmentId": "s17-a039",
+      "segmentIndex": 39,
+      "slokaNumber": 19,
+      "sourcePage": 28,
+      "startMs": 116550,
+      "endMs": 119770,
+      "originalStartMs": 358950,
+      "originalEndMs": 362170,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 358950,
+          "endMs": 362170
+        }
+      ],
+      "proposedText": "ఏతత్సర్వం జనార్దనాత్",
+      "reviewText": "ఏతత్సర్వం జనార్దనాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 86,
+      "referenceEndIndex": 87,
+      "referenceNextIndex": 88,
+      "suggestedStartIndex": 86,
+      "suggestedEndIndex": 87,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted Section 17 overall; minor unspecified student-onset spill deferred for global audio cleanup."
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "వాసుదేవాశ్రయో",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "మర్త్యో",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "వాసుదేవపరాయణః",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "సర్వపాపవిశుద్ధాత్మా",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "యాతి",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "బ్రహ్మ",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "సనాతనమ్",
+      "group": "Uttara Pithika · Sloka 10"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "వాసుదేవభక్తానామ్",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "అశుభం",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "విద్యతే",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "క్వచిత్",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "జన్మమృత్యుజరావ్యాధి",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "భయం",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "నైవోపజాయతే",
+      "group": "Uttara Pithika · Sloka 11"
+    },
+    {
+      "word": "ఇమం",
+      "group": "Uttara Pithika · Sloka 12"
+    },
+    {
+      "word": "స్తవమధీయానః",
+      "group": "Uttara Pithika · Sloka 12"
+    },
+    {
+      "word": "శ్రద్ధాభక్తిసమన్వితః",
+      "group": "Uttara Pithika · Sloka 12"
+    },
+    {
+      "word": "యుజ్యేతాత్మసుఖక్షాంతి",
+      "group": "Uttara Pithika · Sloka 12"
+    },
+    {
+      "word": "శ్రీధృతిస్మృతికీర్తిభిః",
+      "group": "Uttara Pithika · Sloka 12"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "క్రోధో",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "మాత్సర్యం",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "లోభో",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "నాశుభా",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "మతిః",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "భవంతి",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "కృతపుణ్యానాం",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "భక్తానాం",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "పురుషోత్తమే",
+      "group": "Uttara Pithika · Sloka 13"
+    },
+    {
+      "word": "ద్యౌః",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "సచంద్రార్కనక్షత్రం",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "ఖం",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "దిశో",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "భూర్మహోదధిః",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "వాసుదేవస్య",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "వీర్యేణ",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "విధృతాని",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "మహాత్మనః",
+      "group": "Uttara Pithika · Sloka 14"
+    },
+    {
+      "word": "ససురాసురగంధర్వం",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "సయక్షోరగరాక్షసమ్",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "జగద్వశే",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "వర్తతేదం",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "కృష్ణస్య",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "సచరాచరమ్",
+      "group": "Uttara Pithika · Sloka 15"
+    },
+    {
+      "word": "ఇంద్రియాణి",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "మనో",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "బుద్ధిః",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "సత్త్వం",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "తేజో",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "బలం",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "ధృతిః",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "వాసుదేవాత్మకాన్యాహుః",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "క్షేత్రం",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "క్షేత్రజ్ఞ",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "ఏవ",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 16"
+    },
+    {
+      "word": "సర్వాగమానామాచారః",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ప్రథమం",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "పరికల్పతే",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ఆచారప్రభవో",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ధర్మో",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ధర్మస్య",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ప్రభురచ్యుతః",
+      "group": "Uttara Pithika · Sloka 17"
+    },
+    {
+      "word": "ఋషయః",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "పితరో",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "దేవా",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "మహాభూతాని",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "ధాతవః",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "జంగమాజంగమం",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "చేదం",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "జగన్నారాయణోద్భవమ్",
+      "group": "Uttara Pithika · Sloka 18"
+    },
+    {
+      "word": "యోగో",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "జ్ఞానం",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "తథా",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "సాంఖ్యం",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "విద్యాః",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "శిల్పాది",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "కర్మ",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "వేదాః",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "శాస్త్రాణి",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "విజ్ఞానమ్",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "ఏతత్సర్వం",
+      "group": "Uttara Pithika · Sloka 19"
+    },
+    {
+      "word": "జనార్దనాత్",
+      "group": "Uttara Pithika · Sloka 19"
+    }
+  ]
+}

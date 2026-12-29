@@ -6,6 +6,8 @@ public struct LearningSection: Decodable, Sendable {
     public struct Phrase: Decodable, Identifiable, Hashable, Sendable {
         public let text: String?
         public let segmentIndex: Int
+        public let sourceBlockId: String?
+        public let reviewNote: String?
         public var id: Int { segmentIndex }
     }
     public struct Item: Decodable, Identifiable, Hashable, Sendable {
@@ -15,6 +17,25 @@ public struct LearningSection: Decodable, Sendable {
         public let learningOrder: Int?
         public let phrases: [Phrase]
         public var isSloka: Bool { kind == "sloka" }
+        /// Book-order visual lines, independent of the original sound intervals.
+        /// Speaker headings and repeated ending refrains retain separate rows.
+        public var usesBookLines: Bool { isSloka || kind == "kshamapana" }
+        public var displayLines: [[Phrase]] {
+            guard usesBookLines else { return phrases.map { [$0] } }
+            if phrases.count == 3, phrases.first?.sourceBlockId == "S16-B02" {
+                // The first pada of Uttara Pithika 1 has no teacher audio.
+                return [Array(phrases.prefix(1)), Array(phrases.dropFirst(1))]
+            }
+            let hasHeading = phrases.count > 4 &&
+                (phrases.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("వాచ") ?? false)
+            let start = hasHeading ? 1 : 0
+            guard phrases.count >= start + 4 else { return phrases.map { [$0] } }
+            var lines: [[Phrase]] = hasHeading ? [Array(phrases.prefix(1))] : []
+            lines.append(Array(phrases[start..<(start + 2)]))
+            lines.append(Array(phrases[(start + 2)..<(start + 4)]))
+            lines.append(contentsOf: phrases.dropFirst(start + 4).map { [$0] })
+            return lines
+        }
         public var firstIndex: Int { phrases.first?.segmentIndex ?? 0 }
         public var lastIndex: Int { phrases.last?.segmentIndex ?? 0 }
     }
@@ -55,6 +76,7 @@ public struct LearningSection: Decodable, Sendable {
     public var lessonNumbers: [Int] { lessons.compactMap { key(for: $0) } }
     public func key(for item: Item) -> Int? {
         if item.kind == "passage" { return item.learningOrder }
+        if item.kind == "kshamapana" { return item.learningOrder.map { 30 + $0 } }
         if sectionId == "section-04", item.kind == "invocation" { return 0 }
         return item.printedVerseNumber
     }
@@ -63,6 +85,7 @@ public struct LearningSection: Decodable, Sendable {
     }
     public func label(_ number: Int) -> String {
         if number == 0 { return "Om" }
+        if sectionId == "section-20", number == 34 || number == 35 { return "Kshamapana \(number - 33)" }
         return isPassage ? "Part \(number)" : "Sloka \(number)"
     }
     public var slokas: [Item] { items.filter(\.isSloka) }
@@ -130,10 +153,15 @@ public struct LearningSection: Decodable, Sendable {
     private func validateAdditional(_ catalogue: CandidateSection) throws {
         let ranges: [String: ClosedRange<Int>] = [
             "section-04": 1...3, "section-05": 4...12, "section-06": 13...21,
-            "section-07": 22...30, "section-08": 31...40, "section-09": 41...50
+            "section-07": 22...30, "section-08": 31...40, "section-09": 41...50,
+            "section-10": 51...60, "section-11": 61...70, "section-12": 71...80,
+            "section-13": 81...90, "section-14": 91...100, "section-15": 101...108,
+            "section-16": 1...9, "section-17": 10...19, "section-18": 20...25,
+            "section-19": 26...30, "section-20": 31...33
         ]
         let expected = ranges[sectionId].map { Array($0) } ?? []
         let numbers = slokas.compactMap(\.printedVerseNumber)
+        if sectionId == "section-20", items.count != 5 { throw CandidateError.invalid("Missing closing verses") }
         let flat = items.flatMap(\.phrases)
         guard isPassage || !expected.isEmpty, !title.isEmpty,
               omittedPrintedVerses.isEmpty, printedSlokaCount == expected.count,
@@ -154,8 +182,13 @@ public struct LearningSection: Decodable, Sendable {
                       item.phrases.count == 1, item.phrases.first?.text == "ఓం" else {
                     throw CandidateError.invalid("Invalid opening Om")
                 }
+            } else if sectionId == "section-20", item.kind == "kshamapana" {
+                guard item.printedVerseNumber == nil, item.phrases.count == 4, index == 3 || index == 4 else {
+                    throw CandidateError.invalid("Invalid closing Kshamapana verse")
+                }
             } else {
-                guard item.isSloka, item.printedVerseNumber != nil, item.phrases.count == 4 else {
+                let allowedFlexible = ["section-15", "section-16", "section-18", "section-19"].contains(sectionId)
+                guard item.isSloka, item.printedVerseNumber != nil, (allowedFlexible ? !item.phrases.isEmpty : item.phrases.count == 4) else {
                     throw CandidateError.invalid("Expected a four-phrase sloka")
                 }
             }

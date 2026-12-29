@@ -58,8 +58,9 @@ final class LearningSession: ObservableObject {
     @Published private(set) var learnMode: LearnMode = .whole
     @Published private(set) var speed: Float = 1.0
     @Published private(set) var selectedWord: WordSelection?
+    @Published private(set) var companionWordsVisible = true
+    private var companionHighlightTask: Task<Void, Never>?
     @Published private(set) var repeatCount = 1
-    @Published private(set) var practiceGap = true
     // nil = beginning of recording, including the opening invocation.
     // Start choice is session-only, independent of saved Learn progress.
     @Published private(set) var chantStartNumber: Int?
@@ -73,7 +74,6 @@ final class LearningSession: ObservableObject {
     private let speedKey = "chantguru.learn.speed"
     private let repeatKey = "chantguru.learn.repeat"
     private let learnModeKey = "chantguru.learn.mode"
-    private let practiceGapKey = "chantguru.learn.practice-gap"
     private let fileManager = FileManager.default
 
     init() {
@@ -96,7 +96,6 @@ final class LearningSession: ObservableObject {
             let savedRepeat = defaults.integer(forKey: repeatKey)
             if [1, 3, 5, 10].contains(savedRepeat) { repeatCount = savedRepeat }
             if let savedMode = defaults.string(forKey: learnModeKey).flatMap(LearnMode.init(rawValue:)) { learnMode = savedMode }
-            if defaults.object(forKey: practiceGapKey) != nil { practiceGap = defaults.bool(forKey: practiceGapKey) }
             let saved = defaults.string(forKey: sectionKey)
             load(course.first(where: { $0.id == saved }) ?? first)
         } catch { report(error) }
@@ -113,6 +112,11 @@ final class LearningSession: ObservableObject {
     func savedNumber(_ entry: CourseSection) -> Int {
         if let n = defaults.object(forKey: entry.bookmark) as? Int, entry.text.lesson(n) != nil { return n }
         return entry.text.lessonNumbers.first ?? 1
+    }
+    func openStotra() {
+        let saved = defaults.string(forKey: sectionKey)
+        guard let entry = course.first(where: { $0.id == saved }) ?? course.first else { return }
+        chooseSection(entry)
     }
     func chooseSection(_ entry: CourseSection, page destination: Page = .learn) {
         beforeAutoAdvance = nil
@@ -147,7 +151,7 @@ final class LearningSession: ObservableObject {
     var canGoForward: Bool { learningPosition < slokas.count || courseIndex + 1 < course.count }
 
     var usesLearnerPause: Bool {
-        selectedWord != nil ? practiceGap : learnMode == .guided
+        selectedWord != nil || learnMode == .guided
     }
 
     /// Changes are allowed only when playback is paused or stopped.
@@ -255,20 +259,29 @@ final class LearningSession: ObservableObject {
         chooseSection(entry)
         selectSloka(number)
     }
-    func selectWord(_ word: String, index: Int, phraseIndex: Int) {
-        guard selectedSloka?.phrases.contains(where: { $0.segmentIndex == phraseIndex }) == true else { return }
-        let selection = WordSelection(segmentIndex: phraseIndex, wordIndex: index, text: word)
-        resetPlayback()
-        selectedWord = selectedWord == selection ? nil : selection
-        seek(to: currentClip?.startMs ?? 0)
+    func selectPracticePhrase(phraseIndex: Int, wordIndex: Int) {
+        guard let phrase = selectedSloka?.phrases.first(where: { $0.segmentIndex == phraseIndex }) else { return }
+        // Preserve the pressed word as visual focus; the audio clip is still the complete pada.
+        playPhrase(phrase, tappedWordIndex: wordIndex)
     }
-    func playPhrase(_ phrase: LearningSection.Phrase) {
+    func playPhrase(_ phrase: LearningSection.Phrase, tappedWordIndex: Int? = nil) {
         guard page == .learn, let text = phrase.text,
               selectedSloka?.phrases.contains(phrase) == true else { return }
         resetPlayback()
-        selectedWord = WordSelection(segmentIndex: phrase.segmentIndex, wordIndex: -1, text: text)
+        let selection = WordSelection(segmentIndex: phrase.segmentIndex, wordIndex: tappedWordIndex ?? -1, text: text)
+        selectedWord = selection
+        companionWordsVisible = tappedWordIndex == nil
         if hasAudio { toggleLearnPlayback() }
         else { seek(to: currentClip?.startMs ?? 0) }
+        if tappedWordIndex != nil {
+            // A short UI-only acknowledgement of the tap, not a claimed word timestamp.
+            companionHighlightTask = Task { @MainActor [weak self] in
+                do { try await Task.sleep(nanoseconds: 140_000_000) }
+                catch { return }
+                guard let self, self.selectedWord == selection, !Task.isCancelled else { return }
+                self.companionWordsVisible = true
+            }
+        }
     }
     func clearPractice() {
         resetPlayback()
@@ -297,12 +310,6 @@ final class LearningSession: ObservableObject {
         defaults.set(count, forKey: repeatKey)
         seek(to: currentClip?.startMs ?? 0)
     }
-    func setPracticeGap(_ enabled: Bool) {
-        resetPlayback()
-        practiceGap = enabled
-        defaults.set(enabled, forKey: practiceGapKey)
-        seek(to: currentClip?.startMs ?? 0)
-    }
     /// Select a start position and begin uninterrupted playback to the end.
     /// The currently loaded teacher recording and Learn bookmark are untouched.
     func startChant(from number: Int?) {
@@ -327,7 +334,7 @@ final class LearningSession: ObservableObject {
         if plan != nil { resume(); return }
         guard let catalogue, let section, let selectedSloka else { return }
         if let clip = practiceClip {
-            begin(Plan(clips: Array(repeating: clip, count: repeatCount), learnerGap: practiceGap, looping: false))
+            begin(Plan(clips: Array(repeating: clip, count: repeatCount), learnerGap: true, looping: false))
         } else if learnMode == .guided {
             let clips = selectedSloka.phrases.compactMap {
                 section.clip(first: $0.segmentIndex, last: $0.segmentIndex, catalogue: catalogue)
@@ -413,6 +420,9 @@ final class LearningSession: ObservableObject {
         } else { startAudio() }
     }
     private func resetPlayback() {
+        companionHighlightTask?.cancel()
+        companionHighlightTask = nil
+        companionWordsVisible = true
         player?.pause()
         isPlaying = false
         isLearnerTurn = false

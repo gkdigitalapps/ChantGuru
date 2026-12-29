@@ -1,0 +1,1444 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-18",
+  "sectionTitle": "Vishnu Sahasranamam — Section 18 · Uttara Pithika",
+  "textScript": "Telugu",
+  "status": "user-accepted-with-deferred-review",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      28,
+      29
+    ],
+    "photos": [
+      "IMG_6506 2.webp"
+    ],
+    "notes": [
+      "Proposed slokas 20–25, plus printed speaker headings and refrains. Spacing normalized for display.",
+      "Acoustic comparison to accepted Sections 16–17 supports teacher first, two responses after, for ordinary triples. Nonstandard transition at 222–228 s requires listening.",
+      "Block 25 is an additional unverified candidate, included to avoid losing possible teacher words; label and speaker may be wrong. Block 26 is the proposed Vyasa heading.",
+      "No listening approval yet. Text and acoustic boundaries remain provisional.",
+      "User accepted Section 18 for now after listening; blocks 25–26 remain flagged for final cleanup because candidate-specific confirmation was not supplied."
+    ]
+  },
+  "audio": {
+    "assetName": "Section18_Teacher_Only.mp3",
+    "sha256": "68b6fc295ac063e038612342b54aa301efea2176ae50ce866b729706a828f5f6",
+    "byteCount": 1128428,
+    "containerDurationMs": 94008,
+    "decodedEditDurationMs": 93940,
+    "sourceAssetName": "Section 18.mp3",
+    "sourceSha256": "7d5b15f83f1b7becd32be1be50dd8024c57f7d7076ffde81b41d98150fd42740",
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3
+    ],
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "reviewPlayerEncoding": "PCM WAV; sample-exact cuts from same master as MP3"
+  },
+  "blockCount": 31,
+  "expectedBlockCount": 30,
+  "unverifiedExtraCandidates": [
+    25
+  ],
+  "missingAudioBlocks": [],
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 1,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "pendingBlocks": [
+      25,
+      26
+    ],
+    "audioBoundaryReviewStatus": "accepted-for-now-with-deferred-review",
+    "reviewPlayer": "sample-sliced Web Audio PCM buffer playback",
+    "deferredBlocks": [
+      25,
+      26
+    ],
+    "audioQualityReviewStatus": "extra-candidate-and-heading-deferred",
+    "confirmationSource": "User: looks fine for now , lets move to 18"
+  },
+  "phrases": [
+    {
+      "blockId": "S18-B01",
+      "segmentId": "s18-a000",
+      "segmentIndex": 0,
+      "slokaNumber": 20,
+      "sourcePage": 28,
+      "startMs": 0,
+      "endMs": 3120,
+      "originalStartMs": 250,
+      "originalEndMs": 3370,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 250,
+          "endMs": 3370
+        }
+      ],
+      "proposedText": "ఏకో విష్ణుర్మహద్భూతం",
+      "reviewText": "ఏకో విష్ణుర్మహద్భూతం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 0,
+      "referenceEndIndex": 1,
+      "referenceNextIndex": 2,
+      "suggestedStartIndex": 0,
+      "suggestedEndIndex": 1,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B02",
+      "segmentId": "s18-a001",
+      "segmentIndex": 1,
+      "slokaNumber": 20,
+      "sourcePage": 28,
+      "startMs": 3120,
+      "endMs": 6080,
+      "originalStartMs": 10130,
+      "originalEndMs": 13090,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 10130,
+          "endMs": 13090
+        }
+      ],
+      "proposedText": "పృథగ్భూతాన్యనేకశః",
+      "reviewText": "పృథగ్భూతాన్యనేకశః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 2,
+      "referenceEndIndex": 2,
+      "referenceNextIndex": 3,
+      "suggestedStartIndex": 2,
+      "suggestedEndIndex": 2,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B03",
+      "segmentId": "s18-a002",
+      "segmentIndex": 2,
+      "slokaNumber": 20,
+      "sourcePage": 28,
+      "startMs": 6080,
+      "endMs": 9820,
+      "originalStartMs": 19700,
+      "originalEndMs": 23440,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 19700,
+          "endMs": 23440
+        }
+      ],
+      "proposedText": "త్రిలోకాన్వ్యాప్య భూతాత్మా",
+      "reviewText": "త్రిలోకాన్వ్యాప్య భూతాత్మా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 3,
+      "referenceEndIndex": 4,
+      "referenceNextIndex": 5,
+      "suggestedStartIndex": 3,
+      "suggestedEndIndex": 4,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B04",
+      "segmentId": "s18-a003",
+      "segmentIndex": 3,
+      "slokaNumber": 20,
+      "sourcePage": 28,
+      "startMs": 9820,
+      "endMs": 12630,
+      "originalStartMs": 31230,
+      "originalEndMs": 34040,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 31230,
+          "endMs": 34040
+        }
+      ],
+      "proposedText": "భుంక్తే విశ్వభుగవ్యయః",
+      "reviewText": "భుంక్తే విశ్వభుగవ్యయః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 5,
+      "referenceEndIndex": 6,
+      "referenceNextIndex": 7,
+      "suggestedStartIndex": 5,
+      "suggestedEndIndex": 6,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B05",
+      "segmentId": "s18-a004",
+      "segmentIndex": 4,
+      "slokaNumber": 21,
+      "sourcePage": 29,
+      "startMs": 12630,
+      "endMs": 15040,
+      "originalStartMs": 40020,
+      "originalEndMs": 42430,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 40020,
+          "endMs": 42430
+        }
+      ],
+      "proposedText": "ఇమం స్తవం భగవతో",
+      "reviewText": "ఇమం స్తవం భగవతో",
+      "reviewStatus": "matches",
+      "reviewNote": "Short transition; verify ending.",
+      "wordTimings": null,
+      "referenceStartIndex": 7,
+      "referenceEndIndex": 9,
+      "referenceNextIndex": 10,
+      "suggestedStartIndex": 7,
+      "suggestedEndIndex": 9,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B06",
+      "segmentId": "s18-a005",
+      "segmentIndex": 5,
+      "slokaNumber": 21,
+      "sourcePage": 29,
+      "startMs": 15040,
+      "endMs": 18620,
+      "originalStartMs": 47420,
+      "originalEndMs": 51000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 47420,
+          "endMs": 51000
+        }
+      ],
+      "proposedText": "విష్ణోర్వ్యాసేన కీర్తితమ్",
+      "reviewText": "విష్ణోర్వ్యాసేన కీర్తితమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "Check final syllable; short teacher/student transition.",
+      "wordTimings": null,
+      "referenceStartIndex": 10,
+      "referenceEndIndex": 11,
+      "referenceNextIndex": 12,
+      "suggestedStartIndex": 10,
+      "suggestedEndIndex": 11,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B07",
+      "segmentId": "s18-a006",
+      "segmentIndex": 6,
+      "slokaNumber": 21,
+      "sourcePage": 29,
+      "startMs": 18620,
+      "endMs": 21640,
+      "originalStartMs": 57620,
+      "originalEndMs": 60640,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 57620,
+          "endMs": 60640
+        }
+      ],
+      "proposedText": "పఠేద్య ఇచ్ఛేత్ పురుషః",
+      "reviewText": "పఠేద్య ఇచ్ఛేత్ పురుషః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 12,
+      "referenceEndIndex": 14,
+      "referenceNextIndex": 15,
+      "suggestedStartIndex": 12,
+      "suggestedEndIndex": 14,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B08",
+      "segmentId": "s18-a007",
+      "segmentIndex": 7,
+      "slokaNumber": 21,
+      "sourcePage": 29,
+      "startMs": 21640,
+      "endMs": 25020,
+      "originalStartMs": 66620,
+      "originalEndMs": 70000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 66620,
+          "endMs": 70000
+        }
+      ],
+      "proposedText": "శ్రేయః ప్రాప్తుం సుఖాని చ",
+      "reviewText": "శ్రేయః ప్రాప్తుం సుఖాని చ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 15,
+      "referenceEndIndex": 18,
+      "referenceNextIndex": 19,
+      "suggestedStartIndex": 15,
+      "suggestedEndIndex": 18,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B09",
+      "segmentId": "s18-a008",
+      "segmentIndex": 8,
+      "slokaNumber": 22,
+      "sourcePage": 29,
+      "startMs": 25020,
+      "endMs": 27910,
+      "originalStartMs": 76960,
+      "originalEndMs": 79850,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 76960,
+          "endMs": 79850
+        }
+      ],
+      "proposedText": "విశ్వేశ్వరమజం దేవం",
+      "reviewText": "విశ్వేశ్వరమజం దేవం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 19,
+      "referenceEndIndex": 20,
+      "referenceNextIndex": 21,
+      "suggestedStartIndex": 19,
+      "suggestedEndIndex": 20,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B10",
+      "segmentId": "s18-a009",
+      "segmentIndex": 9,
+      "slokaNumber": 22,
+      "sourcePage": 29,
+      "startMs": 27910,
+      "endMs": 30540,
+      "originalStartMs": 85760,
+      "originalEndMs": 88390,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 85760,
+          "endMs": 88390
+        }
+      ],
+      "proposedText": "జగతః ప్రభుమవ్యయమ్",
+      "reviewText": "జగతః ప్రభుమవ్యయమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 21,
+      "referenceEndIndex": 22,
+      "referenceNextIndex": 23,
+      "suggestedStartIndex": 21,
+      "suggestedEndIndex": 22,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B11",
+      "segmentId": "s18-a010",
+      "segmentIndex": 10,
+      "slokaNumber": 22,
+      "sourcePage": 29,
+      "startMs": 30540,
+      "endMs": 33580,
+      "originalStartMs": 93520,
+      "originalEndMs": 96560,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 93520,
+          "endMs": 96560
+        }
+      ],
+      "proposedText": "భజంతి యే పుష్కరాక్షం",
+      "reviewText": "భజంతి యే పుష్కరాక్షం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 23,
+      "referenceEndIndex": 25,
+      "referenceNextIndex": 26,
+      "suggestedStartIndex": 23,
+      "suggestedEndIndex": 25,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B12",
+      "segmentId": "s18-a011",
+      "segmentIndex": 11,
+      "slokaNumber": 22,
+      "sourcePage": 29,
+      "startMs": 33580,
+      "endMs": 36630,
+      "originalStartMs": 102460,
+      "originalEndMs": 105510,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 102460,
+          "endMs": 105510
+        }
+      ],
+      "proposedText": "న తే యాంతి పరాభవమ్",
+      "reviewText": "న తే యాంతి పరాభవమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 26,
+      "referenceEndIndex": 29,
+      "referenceNextIndex": 30,
+      "suggestedStartIndex": 26,
+      "suggestedEndIndex": 29,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B13",
+      "segmentId": "s18-a012",
+      "segmentIndex": 12,
+      "slokaNumber": 22,
+      "sourcePage": 29,
+      "startMs": 36630,
+      "endMs": 40870,
+      "originalStartMs": 111490,
+      "originalEndMs": 115730,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 111490,
+          "endMs": 115730
+        }
+      ],
+      "proposedText": "న తే యాంతి పరాభవమ్ ఓం నమ ఇతి",
+      "reviewText": "న తే యాంతి పరాభవమ్ ఓం నమ ఇతి",
+      "reviewStatus": "matches",
+      "reviewNote": "Long refrain; check complete ending.",
+      "wordTimings": null,
+      "referenceStartIndex": 30,
+      "referenceEndIndex": 36,
+      "referenceNextIndex": 37,
+      "suggestedStartIndex": 30,
+      "suggestedEndIndex": 36,
+      "repeatExcerpt": true,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B14",
+      "segmentId": "s18-a013",
+      "segmentIndex": 13,
+      "slokaNumber": 23,
+      "sourcePage": 29,
+      "startMs": 40870,
+      "endMs": 43050,
+      "originalStartMs": 124310,
+      "originalEndMs": 126490,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 124310,
+          "endMs": 126490
+        }
+      ],
+      "proposedText": "అర్జున ఉవాచ",
+      "reviewText": "అర్జున ఉవాచ",
+      "reviewStatus": "matches",
+      "reviewNote": "Speaker heading; check phrase alignment.",
+      "wordTimings": null,
+      "referenceStartIndex": 37,
+      "referenceEndIndex": 38,
+      "referenceNextIndex": 39,
+      "suggestedStartIndex": 37,
+      "suggestedEndIndex": 38,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B15",
+      "segmentId": "s18-a014",
+      "segmentIndex": 14,
+      "slokaNumber": 23,
+      "sourcePage": 29,
+      "startMs": 43050,
+      "endMs": 45840,
+      "originalStartMs": 130890,
+      "originalEndMs": 133680,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 130890,
+          "endMs": 133680
+        }
+      ],
+      "proposedText": "పద్మపత్రవిశాలాక్ష",
+      "reviewText": "పద్మపత్రవిశాలాక్ష",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 39,
+      "referenceEndIndex": 39,
+      "referenceNextIndex": 40,
+      "suggestedStartIndex": 39,
+      "suggestedEndIndex": 39,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B16",
+      "segmentId": "s18-a015",
+      "segmentIndex": 15,
+      "slokaNumber": 23,
+      "sourcePage": 29,
+      "startMs": 45840,
+      "endMs": 48420,
+      "originalStartMs": 139400,
+      "originalEndMs": 141980,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 139400,
+          "endMs": 141980
+        }
+      ],
+      "proposedText": "పద్మనాభ సురోత్తమ",
+      "reviewText": "పద్మనాభ సురోత్తమ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 40,
+      "referenceEndIndex": 41,
+      "referenceNextIndex": 42,
+      "suggestedStartIndex": 40,
+      "suggestedEndIndex": 41,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B17",
+      "segmentId": "s18-a016",
+      "segmentIndex": 16,
+      "slokaNumber": 23,
+      "sourcePage": 29,
+      "startMs": 48420,
+      "endMs": 51550,
+      "originalStartMs": 149320,
+      "originalEndMs": 152450,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 149320,
+          "endMs": 152450
+        }
+      ],
+      "proposedText": "భక్తానామనురక్తానాం",
+      "reviewText": "భక్తానామనురక్తానాం",
+      "reviewStatus": "matches",
+      "reviewNote": "Pause before teacher onset excluded.",
+      "wordTimings": null,
+      "referenceStartIndex": 42,
+      "referenceEndIndex": 42,
+      "referenceNextIndex": 43,
+      "suggestedStartIndex": 42,
+      "suggestedEndIndex": 42,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B18",
+      "segmentId": "s18-a017",
+      "segmentIndex": 17,
+      "slokaNumber": 23,
+      "sourcePage": 29,
+      "startMs": 51550,
+      "endMs": 54440,
+      "originalStartMs": 158710,
+      "originalEndMs": 161600,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 158710,
+          "endMs": 161600
+        }
+      ],
+      "proposedText": "త్రాతా భవ జనార్దన",
+      "reviewText": "త్రాతా భవ జనార్దన",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 43,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "suggestedStartIndex": 43,
+      "suggestedEndIndex": 45,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B19",
+      "segmentId": "s18-a018",
+      "segmentIndex": 18,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 54440,
+      "endMs": 57020,
+      "originalStartMs": 167280,
+      "originalEndMs": 169860,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 167280,
+          "endMs": 169860
+        }
+      ],
+      "proposedText": "శ్రీభగవాన్ ఉవాచ",
+      "reviewText": "శ్రీభగవాన్ ఉవాచ",
+      "reviewStatus": "matches",
+      "reviewNote": "Speaker heading; check phrase alignment.",
+      "wordTimings": null,
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 47,
+      "referenceNextIndex": 48,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 47,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B20",
+      "segmentId": "s18-a019",
+      "segmentIndex": 19,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 57020,
+      "endMs": 59980,
+      "originalStartMs": 175240,
+      "originalEndMs": 178200,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 175240,
+          "endMs": 178200
+        }
+      ],
+      "proposedText": "యో మాం నామసహస్రేణ",
+      "reviewText": "యో మాం నామసహస్రేణ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 48,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "suggestedStartIndex": 48,
+      "suggestedEndIndex": 50,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B21",
+      "segmentId": "s18-a020",
+      "segmentIndex": 20,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 59980,
+      "endMs": 62690,
+      "originalStartMs": 184430,
+      "originalEndMs": 187140,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 184430,
+          "endMs": 187140
+        }
+      ],
+      "proposedText": "స్తోతుమిచ్ఛతి పాండవ",
+      "reviewText": "స్తోతుమిచ్ఛతి పాండవ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 52,
+      "referenceNextIndex": 53,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 52,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B22",
+      "segmentId": "s18-a021",
+      "segmentIndex": 21,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 62690,
+      "endMs": 65710,
+      "originalStartMs": 192760,
+      "originalEndMs": 195780,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 192760,
+          "endMs": 195780
+        }
+      ],
+      "proposedText": "సోఽహమేకేన శ్లోకేన",
+      "reviewText": "సోఽహమేకేన శ్లోకేన",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 53,
+      "referenceEndIndex": 54,
+      "referenceNextIndex": 55,
+      "suggestedStartIndex": 53,
+      "suggestedEndIndex": 54,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B23",
+      "segmentId": "s18-a022",
+      "segmentIndex": 22,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 65710,
+      "endMs": 68180,
+      "originalStartMs": 202470,
+      "originalEndMs": 204940,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 202470,
+          "endMs": 204940
+        }
+      ],
+      "proposedText": "స్తుత ఏవ న సందేహః",
+      "reviewText": "స్తుత ఏవ న సందేహః",
+      "reviewStatus": "matches",
+      "reviewNote": "Corrected short triple repetition from 202–210 s.",
+      "wordTimings": null,
+      "referenceStartIndex": 55,
+      "referenceEndIndex": 58,
+      "referenceNextIndex": 59,
+      "suggestedStartIndex": 55,
+      "suggestedEndIndex": 58,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B24",
+      "segmentId": "s18-a023",
+      "segmentIndex": 23,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 68180,
+      "endMs": 72170,
+      "originalStartMs": 210140,
+      "originalEndMs": 214130,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 210140,
+          "endMs": 214130
+        }
+      ],
+      "proposedText": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+      "reviewText": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+      "reviewStatus": "matches",
+      "reviewNote": "Long refrain, followed by two acoustic response candidates.",
+      "wordTimings": null,
+      "referenceStartIndex": 59,
+      "referenceEndIndex": 65,
+      "referenceNextIndex": 66,
+      "suggestedStartIndex": 59,
+      "suggestedEndIndex": 65,
+      "repeatExcerpt": true,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B25",
+      "segmentId": "s18-a024",
+      "segmentIndex": 24,
+      "slokaNumber": 24,
+      "sourcePage": 29,
+      "startMs": 72170,
+      "endMs": 76270,
+      "originalStartMs": 222050,
+      "originalEndMs": 226150,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 222050,
+          "endMs": 226150
+        }
+      ],
+      "proposedText": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+      "reviewText": "స్తుత ఏవ న సందేహః ఓం నమ ఇతి",
+      "reviewStatus": "deferred-review",
+      "reviewNote": "EXTRA CANDIDATE: uncertain words and speaker. Suggested text is the preceding refrain only as a possible repeat; please confirm, correct, or mark for removal.",
+      "wordTimings": null,
+      "referenceStartIndex": 59,
+      "referenceEndIndex": 65,
+      "referenceNextIndex": null,
+      "suggestedStartIndex": 59,
+      "suggestedEndIndex": 65,
+      "repeatExcerpt": true,
+      "anchor": false,
+      "extraCandidate": true,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall for now; candidate-specific verification not supplied."
+    },
+    {
+      "blockId": "S18-B26",
+      "segmentId": "s18-a025",
+      "segmentIndex": 25,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 76270,
+      "endMs": 78430,
+      "originalStartMs": 226300,
+      "originalEndMs": 228460,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 226300,
+          "endMs": 228460
+        }
+      ],
+      "proposedText": "వ్యాస ఉవాచ",
+      "reviewText": "వ్యాస ఉవాచ",
+      "reviewStatus": "deferred-review",
+      "reviewNote": "Speaker heading candidate — verify voice and words; unusual transition.",
+      "wordTimings": null,
+      "referenceStartIndex": 66,
+      "referenceEndIndex": 67,
+      "referenceNextIndex": 68,
+      "suggestedStartIndex": 66,
+      "suggestedEndIndex": 67,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall for now; candidate-specific verification not supplied."
+    },
+    {
+      "blockId": "S18-B27",
+      "segmentId": "s18-a026",
+      "segmentIndex": 26,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 78430,
+      "endMs": 81340,
+      "originalStartMs": 228490,
+      "originalEndMs": 231400,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 228490,
+          "endMs": 231400
+        }
+      ],
+      "proposedText": "వాసనాద్వాసుదేవస్య",
+      "reviewText": "వాసనాద్వాసుదేవస్య",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 68,
+      "referenceEndIndex": 68,
+      "referenceNextIndex": 69,
+      "suggestedStartIndex": 68,
+      "suggestedEndIndex": 68,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B28",
+      "segmentId": "s18-a027",
+      "segmentIndex": 27,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 81340,
+      "endMs": 84060,
+      "originalStartMs": 237530,
+      "originalEndMs": 240250,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 237530,
+          "endMs": 240250
+        }
+      ],
+      "proposedText": "వాసితం భువనత్రయమ్",
+      "reviewText": "వాసితం భువనత్రయమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 69,
+      "referenceEndIndex": 70,
+      "referenceNextIndex": 71,
+      "suggestedStartIndex": 69,
+      "suggestedEndIndex": 70,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B29",
+      "segmentId": "s18-a028",
+      "segmentIndex": 28,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 84060,
+      "endMs": 86710,
+      "originalStartMs": 245990,
+      "originalEndMs": 248640,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 245990,
+          "endMs": 248640
+        }
+      ],
+      "proposedText": "సర్వభూతనివాసోఽసి",
+      "reviewText": "సర్వభూతనివాసోఽసి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 71,
+      "referenceEndIndex": 71,
+      "referenceNextIndex": 72,
+      "suggestedStartIndex": 71,
+      "suggestedEndIndex": 71,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B30",
+      "segmentId": "s18-a029",
+      "segmentIndex": 29,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 86710,
+      "endMs": 89400,
+      "originalStartMs": 254340,
+      "originalEndMs": 257030,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 254340,
+          "endMs": 257030
+        }
+      ],
+      "proposedText": "వాసుదేవ నమోఽస్తు తే",
+      "reviewText": "వాసుదేవ నమోఽస్తు తే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 72,
+      "referenceEndIndex": 74,
+      "referenceNextIndex": 75,
+      "suggestedStartIndex": 72,
+      "suggestedEndIndex": 74,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    },
+    {
+      "blockId": "S18-B31",
+      "segmentId": "s18-a030",
+      "segmentIndex": 30,
+      "slokaNumber": 25,
+      "sourcePage": 29,
+      "startMs": 89400,
+      "endMs": 93940,
+      "originalStartMs": 262910,
+      "originalEndMs": 267450,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 262910,
+          "endMs": 267450
+        }
+      ],
+      "proposedText": "శ్రీవాసుదేవ నమోఽస్తు తే ఓం నమ ఇతి",
+      "reviewText": "శ్రీవాసుదేవ నమోఽస్తు తే ఓం నమ ఇతి",
+      "reviewStatus": "matches",
+      "reviewNote": "Closing refrain; check complete ending.",
+      "wordTimings": null,
+      "referenceStartIndex": 75,
+      "referenceEndIndex": 80,
+      "referenceNextIndex": 81,
+      "suggestedStartIndex": 75,
+      "suggestedEndIndex": 80,
+      "repeatExcerpt": true,
+      "anchor": false,
+      "extraCandidate": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User accepted section overall after listening."
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "ఏకో",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "విష్ణుర్మహద్భూతం",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "పృథగ్భూతాన్యనేకశః",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "త్రిలోకాన్వ్యాప్య",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "భూతాత్మా",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "భుంక్తే",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "విశ్వభుగవ్యయః",
+      "group": "Uttara Pithika · Sloka 20"
+    },
+    {
+      "word": "ఇమం",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "స్తవం",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "భగవతో",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "విష్ణోర్వ్యాసేన",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "కీర్తితమ్",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "పఠేద్య",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "ఇచ్ఛేత్",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "పురుషః",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "శ్రేయః",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "ప్రాప్తుం",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "సుఖాని",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 21"
+    },
+    {
+      "word": "విశ్వేశ్వరమజం",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "దేవం",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "జగతః",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "ప్రభుమవ్యయమ్",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "భజంతి",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "యే",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "పుష్కరాక్షం",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "తే",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "యాంతి",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "పరాభవమ్",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "తే",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "యాంతి",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "పరాభవమ్",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "ఓం",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "నమ",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "ఇతి",
+      "group": "Uttara Pithika · Sloka 22"
+    },
+    {
+      "word": "అర్జున",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "ఉవాచ",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "పద్మపత్రవిశాలాక్ష",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "పద్మనాభ",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "సురోత్తమ",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "భక్తానామనురక్తానాం",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "త్రాతా",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "భవ",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "జనార్దన",
+      "group": "Uttara Pithika · Sloka 23"
+    },
+    {
+      "word": "శ్రీభగవాన్",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "ఉవాచ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "యో",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "మాం",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "నామసహస్రేణ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "స్తోతుమిచ్ఛతి",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "పాండవ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "సోఽహమేకేన",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "శ్లోకేన",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "స్తుత",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "ఏవ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "సందేహః",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "స్తుత",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "ఏవ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "సందేహః",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "ఓం",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "నమ",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "ఇతి",
+      "group": "Uttara Pithika · Sloka 24"
+    },
+    {
+      "word": "వ్యాస",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "ఉవాచ",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "వాసనాద్వాసుదేవస్య",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "వాసితం",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "భువనత్రయమ్",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "సర్వభూతనివాసోఽసి",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "వాసుదేవ",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "నమోఽస్తు",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "తే",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "శ్రీవాసుదేవ",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "నమోఽస్తు",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "తే",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "ఓం",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "నమ",
+      "group": "Uttara Pithika · Sloka 25"
+    },
+    {
+      "word": "ఇతి",
+      "group": "Uttara Pithika · Sloka 25"
+    }
+  ]
+}

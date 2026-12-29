@@ -1,0 +1,1594 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-16",
+  "sectionTitle": "Vishnu Sahasranamam — Section 16 · Uttara Pithika",
+  "textScript": "Telugu",
+  "status": "user-verified-alignment",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      26,
+      27
+    ],
+    "photos": [
+      "IMG_6505 2.webp"
+    ],
+    "notes": [
+      "Proposed Uttara Pithika slokas 1–9, four phrases each. Spacing and avagraha normalized for display.",
+      "Repetition phase corrected using user-confirmed excerpts C and F (phrases 2 and 3). The recurring teacher candidates are extracted from the corresponding phase. First phrase is missing clean teacher audio and is excluded from playback. All other boundaries and alignment are provisional.",
+      "User accepted the revised review player for all 35 playable phrases (Blocks 02–36). Block 01 remains a documented missing-teacher-audio exception, not a verified audio alignment."
+    ]
+  },
+  "audio": {
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      -3.0,
+      -3.0,
+      -2.46,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -3.0,
+      -2.99,
+      -3.0,
+      -2.58
+    ],
+    "assetName": "Section16_Teacher_Only.mp3",
+    "sha256": "29dc3ba0cb65f6afa47f37702ee727d9fb7faa4b738def21eaca6712b844e988",
+    "byteCount": 2468928,
+    "containerDurationMs": 102844,
+    "decodedEditDurationMs": 102800,
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "sourceAssetName": "Section 16.mp3",
+    "sourceSha256": "2a4afae9fd493d50113c07b6c91758fc8ba763af125c8ea752a07502bb69f48b"
+  },
+  "blockCount": 35,
+  "expectedBlockCount": 36,
+  "missingAudioBlocks": [
+    {
+      "blockId": "S16-B01",
+      "segmentId": "s16-a000",
+      "slokaNumber": 1,
+      "sourcePage": 26,
+      "proposedText": "ఇతీదం కీర్తనీయస్య",
+      "status": "teacher-audio-missing",
+      "notes": "Opening 0–6 s appears to contain student responses; no clean teacher rendition identified.",
+      "reviewStatus": "deferred-missing-audio"
+    }
+  ],
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 3,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "pendingBlocks": [],
+    "reviewPlayer": "sample-sliced Web Audio buffer playback; original source MP3 unmodified",
+    "audioBoundaryReviewStatus": "positive-user-review",
+    "revisedAudioBlocks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "audioBoundaryNote": "All 35 playable phrase alignments accepted in chat. Block 01 has no teacher audio; native app playback remains unverified.",
+    "missingAudioBlocks": [
+      1
+    ],
+    "audioQualityReviewStatus": "missing-teacher-audio-deferred",
+    "audioQualityNote": "Block 01 must be restored from a suitable authorized teacher rendition before complete Section 16 coverage. No synthetic or student audio was substituted."
+  },
+  "phrases": [
+    {
+      "blockId": "S16-B02",
+      "segmentId": "s16-a001",
+      "segmentIndex": 1,
+      "startMs": 0,
+      "endMs": 2360,
+      "originalStartMs": 5980,
+      "originalEndMs": 8340,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 5980,
+          "endMs": 8340
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "కేశవస్య మహాత్మనః",
+      "reviewText": "కేశవస్య మహాత్మనః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 2,
+      "referenceEndIndex": 3,
+      "referenceNextIndex": 4,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 2,
+      "suggestedEndIndex": 3,
+      "slokaNumber": 1,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B03",
+      "segmentId": "s16-a002",
+      "segmentIndex": 2,
+      "startMs": 2360,
+      "endMs": 5650,
+      "originalStartMs": 13790,
+      "originalEndMs": 17080,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 13790,
+          "endMs": 17080
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "నామ్నాం సహస్రం దివ్యానామ్",
+      "reviewText": "నామ్నాం సహస్రం దివ్యానామ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 4,
+      "referenceEndIndex": 6,
+      "referenceNextIndex": 7,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 4,
+      "suggestedEndIndex": 6,
+      "slokaNumber": 1,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B04",
+      "segmentId": "s16-a003",
+      "segmentIndex": 3,
+      "startMs": 5650,
+      "endMs": 8340,
+      "originalStartMs": 24120,
+      "originalEndMs": 26810,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 24120,
+          "endMs": 26810
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "అశేషేణ ప్రకీర్తితమ్",
+      "reviewText": "అశేషేణ ప్రకీర్తితమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 7,
+      "referenceEndIndex": 8,
+      "referenceNextIndex": 9,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 7,
+      "suggestedEndIndex": 8,
+      "slokaNumber": 1,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B05",
+      "segmentId": "s16-a004",
+      "segmentIndex": 4,
+      "startMs": 8340,
+      "endMs": 11040,
+      "originalStartMs": 32710,
+      "originalEndMs": 35410,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 32710,
+          "endMs": 35410
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "య ఇదం శృణుయాన్నిత్యం",
+      "reviewText": "య ఇదం శృణుయాన్నిత్యం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 9,
+      "referenceEndIndex": 11,
+      "referenceNextIndex": 12,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 9,
+      "suggestedEndIndex": 11,
+      "slokaNumber": 2,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B06",
+      "segmentId": "s16-a005",
+      "segmentIndex": 5,
+      "startMs": 11040,
+      "endMs": 14070,
+      "originalStartMs": 41370,
+      "originalEndMs": 44400,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 41370,
+          "endMs": 44400
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "యశ్చాపి పరికీర్తయేత్",
+      "reviewText": "యశ్చాపి పరికీర్తయేత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 12,
+      "referenceEndIndex": 13,
+      "referenceNextIndex": 14,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 12,
+      "suggestedEndIndex": 13,
+      "slokaNumber": 2,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B07",
+      "segmentId": "s16-a006",
+      "segmentIndex": 6,
+      "startMs": 14070,
+      "endMs": 17290,
+      "originalStartMs": 50660,
+      "originalEndMs": 53880,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 50660,
+          "endMs": 53880
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "నాశుభం ప్రాప్నుయాత్ కించిత్",
+      "reviewText": "నాశుభం ప్రాప్నుయాత్ కించిత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 14,
+      "referenceEndIndex": 16,
+      "referenceNextIndex": 17,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 14,
+      "suggestedEndIndex": 16,
+      "slokaNumber": 2,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B08",
+      "segmentId": "s16-a007",
+      "segmentIndex": 7,
+      "startMs": 17290,
+      "endMs": 20210,
+      "originalStartMs": 60570,
+      "originalEndMs": 63490,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 60570,
+          "endMs": 63490
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "సోఽముత్రేహ చ మానవః",
+      "reviewText": "సోఽముత్రేహ చ మానవః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 17,
+      "referenceEndIndex": 19,
+      "referenceNextIndex": 20,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 17,
+      "suggestedEndIndex": 19,
+      "slokaNumber": 2,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B09",
+      "segmentId": "s16-a008",
+      "segmentIndex": 8,
+      "startMs": 20210,
+      "endMs": 23470,
+      "originalStartMs": 69990,
+      "originalEndMs": 73250,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 69990,
+          "endMs": 73250
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "వేదాంతగో బ్రాహ్మణః స్యాత్",
+      "reviewText": "వేదాంతగో బ్రాహ్మణః స్యాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 20,
+      "referenceEndIndex": 22,
+      "referenceNextIndex": 23,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 20,
+      "suggestedEndIndex": 22,
+      "slokaNumber": 3,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B10",
+      "segmentId": "s16-a009",
+      "segmentIndex": 9,
+      "startMs": 23470,
+      "endMs": 26210,
+      "originalStartMs": 80440,
+      "originalEndMs": 83180,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 80440,
+          "endMs": 83180
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "క్షత్రియో విజయీ భవేత్",
+      "reviewText": "క్షత్రియో విజయీ భవేత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 23,
+      "referenceEndIndex": 25,
+      "referenceNextIndex": 26,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 23,
+      "suggestedEndIndex": 25,
+      "slokaNumber": 3,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B11",
+      "segmentId": "s16-a010",
+      "segmentIndex": 10,
+      "startMs": 26210,
+      "endMs": 29160,
+      "originalStartMs": 90350,
+      "originalEndMs": 93300,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 90350,
+          "endMs": 93300
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "వైశ్యో ధనసమృద్ధః స్యాత్",
+      "reviewText": "వైశ్యో ధనసమృద్ధః స్యాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 26,
+      "referenceEndIndex": 28,
+      "referenceNextIndex": 29,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 26,
+      "suggestedEndIndex": 28,
+      "slokaNumber": 3,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B12",
+      "segmentId": "s16-a011",
+      "segmentIndex": 11,
+      "startMs": 29160,
+      "endMs": 32040,
+      "originalStartMs": 100000,
+      "originalEndMs": 102880,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 100000,
+          "endMs": 102880
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "శూద్రః సుఖమవాప్నుయాత్",
+      "reviewText": "శూద్రః సుఖమవాప్నుయాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 29,
+      "referenceEndIndex": 30,
+      "referenceNextIndex": 31,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 29,
+      "suggestedEndIndex": 30,
+      "slokaNumber": 3,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B13",
+      "segmentId": "s16-a012",
+      "segmentIndex": 12,
+      "startMs": 32040,
+      "endMs": 35350,
+      "originalStartMs": 109140,
+      "originalEndMs": 112450,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 109140,
+          "endMs": 112450
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "ధర్మార్థీ ప్రాప్నుయాద్ధర్మమ్",
+      "reviewText": "ధర్మార్థీ ప్రాప్నుయాద్ధర్మమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 31,
+      "referenceEndIndex": 32,
+      "referenceNextIndex": 33,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 31,
+      "suggestedEndIndex": 32,
+      "slokaNumber": 4,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B14",
+      "segmentId": "s16-a013",
+      "segmentIndex": 13,
+      "startMs": 35350,
+      "endMs": 38600,
+      "originalStartMs": 119650,
+      "originalEndMs": 122900,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 119650,
+          "endMs": 122900
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "అర్థార్థీ చార్థమాప్నుయాత్",
+      "reviewText": "అర్థార్థీ చార్థమాప్నుయాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 33,
+      "referenceEndIndex": 34,
+      "referenceNextIndex": 35,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 33,
+      "suggestedEndIndex": 34,
+      "slokaNumber": 4,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B15",
+      "segmentId": "s16-a014",
+      "segmentIndex": 14,
+      "startMs": 38600,
+      "endMs": 41930,
+      "originalStartMs": 131700,
+      "originalEndMs": 135030,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 131700,
+          "endMs": 135030
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "కామానవాప్నుయాత్ కామీ",
+      "reviewText": "కామానవాప్నుయాత్ కామీ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 35,
+      "referenceEndIndex": 36,
+      "referenceNextIndex": 37,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 35,
+      "suggestedEndIndex": 36,
+      "slokaNumber": 4,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B16",
+      "segmentId": "s16-a015",
+      "segmentIndex": 15,
+      "startMs": 41930,
+      "endMs": 45130,
+      "originalStartMs": 141980,
+      "originalEndMs": 145180,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 141980,
+          "endMs": 145180
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "ప్రజార్థీ ప్రాప్నుయాత్ ప్రజామ్",
+      "reviewText": "ప్రజార్థీ ప్రాప్నుయాత్ ప్రజామ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 37,
+      "referenceEndIndex": 39,
+      "referenceNextIndex": 40,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 37,
+      "suggestedEndIndex": 39,
+      "slokaNumber": 4,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B17",
+      "segmentId": "s16-a016",
+      "segmentIndex": 16,
+      "startMs": 45130,
+      "endMs": 48190,
+      "originalStartMs": 152120,
+      "originalEndMs": 155180,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 152120,
+          "endMs": 155180
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "భక్తిమాన్ యః సదోత్థాయ",
+      "reviewText": "భక్తిమాన్ యః సదోత్థాయ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 40,
+      "referenceEndIndex": 42,
+      "referenceNextIndex": 43,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 40,
+      "suggestedEndIndex": 42,
+      "slokaNumber": 5,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B18",
+      "segmentId": "s16-a017",
+      "segmentIndex": 17,
+      "startMs": 48190,
+      "endMs": 50770,
+      "originalStartMs": 161700,
+      "originalEndMs": 164280,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 161700,
+          "endMs": 164280
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "శుచిస్తద్గతమానసః",
+      "reviewText": "శుచిస్తద్గతమానసః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 43,
+      "referenceEndIndex": 43,
+      "referenceNextIndex": 44,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 43,
+      "suggestedEndIndex": 43,
+      "slokaNumber": 5,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B19",
+      "segmentId": "s16-a018",
+      "segmentIndex": 18,
+      "startMs": 50770,
+      "endMs": 53450,
+      "originalStartMs": 170230,
+      "originalEndMs": 172910,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 170230,
+          "endMs": 172910
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "సహస్రం వాసుదేవస్య",
+      "reviewText": "సహస్రం వాసుదేవస్య",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 44,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 44,
+      "suggestedEndIndex": 45,
+      "slokaNumber": 5,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B20",
+      "segmentId": "s16-a019",
+      "segmentIndex": 19,
+      "startMs": 53450,
+      "endMs": 56720,
+      "originalStartMs": 178900,
+      "originalEndMs": 182170,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 178900,
+          "endMs": 182170
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "నామ్నామేతత్ ప్రకీర్తయేత్",
+      "reviewText": "నామ్నామేతత్ ప్రకీర్తయేత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 47,
+      "referenceNextIndex": 48,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 47,
+      "slokaNumber": 5,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B21",
+      "segmentId": "s16-a020",
+      "segmentIndex": 20,
+      "startMs": 56720,
+      "endMs": 59560,
+      "originalStartMs": 189430,
+      "originalEndMs": 192270,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 189430,
+          "endMs": 192270
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "యశః ప్రాప్నోతి విపులం",
+      "reviewText": "యశః ప్రాప్నోతి విపులం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 48,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 48,
+      "suggestedEndIndex": 50,
+      "slokaNumber": 6,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B22",
+      "segmentId": "s16-a021",
+      "segmentIndex": 21,
+      "startMs": 59560,
+      "endMs": 62860,
+      "originalStartMs": 198170,
+      "originalEndMs": 201470,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 198170,
+          "endMs": 201470
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "యాతి ప్రాధాన్యమేవ చ",
+      "reviewText": "యాతి ప్రాధాన్యమేవ చ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 53,
+      "referenceNextIndex": 54,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 53,
+      "slokaNumber": 6,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B23",
+      "segmentId": "s16-a022",
+      "segmentIndex": 22,
+      "startMs": 62860,
+      "endMs": 65830,
+      "originalStartMs": 208640,
+      "originalEndMs": 211610,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 208640,
+          "endMs": 211610
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "అచలాం శ్రియమాప్నోతి",
+      "reviewText": "అచలాం శ్రియమాప్నోతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 54,
+      "referenceEndIndex": 55,
+      "referenceNextIndex": 56,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 54,
+      "suggestedEndIndex": 55,
+      "slokaNumber": 6,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B24",
+      "segmentId": "s16-a023",
+      "segmentIndex": 23,
+      "startMs": 65830,
+      "endMs": 69130,
+      "originalStartMs": 217950,
+      "originalEndMs": 221250,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 217950,
+          "endMs": 221250
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "శ్రేయః ప్రాప్నోత్యనుత్తమమ్",
+      "reviewText": "శ్రేయః ప్రాప్నోత్యనుత్తమమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 56,
+      "referenceEndIndex": 57,
+      "referenceNextIndex": 58,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 56,
+      "suggestedEndIndex": 57,
+      "slokaNumber": 6,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B25",
+      "segmentId": "s16-a024",
+      "segmentIndex": 24,
+      "startMs": 69130,
+      "endMs": 71970,
+      "originalStartMs": 228640,
+      "originalEndMs": 231480,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 228640,
+          "endMs": 231480
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "న భయం క్వచిదాప్నోతి",
+      "reviewText": "న భయం క్వచిదాప్నోతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 58,
+      "referenceEndIndex": 60,
+      "referenceNextIndex": 61,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 58,
+      "suggestedEndIndex": 60,
+      "slokaNumber": 7,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B26",
+      "segmentId": "s16-a025",
+      "segmentIndex": 25,
+      "startMs": 71970,
+      "endMs": 75270,
+      "originalStartMs": 237400,
+      "originalEndMs": 240700,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 237400,
+          "endMs": 240700
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "వీర్యం తేజశ్చ విందతి",
+      "reviewText": "వీర్యం తేజశ్చ విందతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 61,
+      "referenceEndIndex": 63,
+      "referenceNextIndex": 64,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 61,
+      "suggestedEndIndex": 63,
+      "slokaNumber": 7,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B27",
+      "segmentId": "s16-a026",
+      "segmentIndex": 26,
+      "startMs": 75270,
+      "endMs": 78200,
+      "originalStartMs": 247550,
+      "originalEndMs": 250480,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 247550,
+          "endMs": 250480
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "భవత్యరోగో ద్యుతిమాన్",
+      "reviewText": "భవత్యరోగో ద్యుతిమాన్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 64,
+      "referenceEndIndex": 65,
+      "referenceNextIndex": 66,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 64,
+      "suggestedEndIndex": 65,
+      "slokaNumber": 7,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B28",
+      "segmentId": "s16-a027",
+      "segmentIndex": 27,
+      "startMs": 78200,
+      "endMs": 80670,
+      "originalStartMs": 256530,
+      "originalEndMs": 259000,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 256530,
+          "endMs": 259000
+        }
+      ],
+      "sourcePage": 26,
+      "proposedText": "బలరూపగుణాన్వితః",
+      "reviewText": "బలరూపగుణాన్వితః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 66,
+      "referenceEndIndex": 66,
+      "referenceNextIndex": 67,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 66,
+      "suggestedEndIndex": 66,
+      "slokaNumber": 7,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B29",
+      "segmentId": "s16-a028",
+      "segmentIndex": 28,
+      "startMs": 80670,
+      "endMs": 83850,
+      "originalStartMs": 265400,
+      "originalEndMs": 268580,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 265400,
+          "endMs": 268580
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "రోగార్తో ముచ్యతే రోగాత్",
+      "reviewText": "రోగార్తో ముచ్యతే రోగాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 67,
+      "referenceEndIndex": 69,
+      "referenceNextIndex": 70,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 67,
+      "suggestedEndIndex": 69,
+      "slokaNumber": 8,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B30",
+      "segmentId": "s16-a029",
+      "segmentIndex": 29,
+      "startMs": 83850,
+      "endMs": 86910,
+      "originalStartMs": 275450,
+      "originalEndMs": 278510,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 275450,
+          "endMs": 278510
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "బద్ధో ముచ్యేత బంధనాత్",
+      "reviewText": "బద్ధో ముచ్యేత బంధనాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 70,
+      "referenceEndIndex": 72,
+      "referenceNextIndex": 73,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 70,
+      "suggestedEndIndex": 72,
+      "slokaNumber": 8,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B31",
+      "segmentId": "s16-a030",
+      "segmentIndex": 30,
+      "startMs": 86910,
+      "endMs": 89680,
+      "originalStartMs": 285360,
+      "originalEndMs": 288130,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 285360,
+          "endMs": 288130
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "భయాన్ముచ్యేత భీతస్తు",
+      "reviewText": "భయాన్ముచ్యేత భీతస్తు",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 73,
+      "referenceEndIndex": 74,
+      "referenceNextIndex": 75,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 73,
+      "suggestedEndIndex": 74,
+      "slokaNumber": 8,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B32",
+      "segmentId": "s16-a031",
+      "segmentIndex": 31,
+      "startMs": 89680,
+      "endMs": 92560,
+      "originalStartMs": 294360,
+      "originalEndMs": 297240,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 294360,
+          "endMs": 297240
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "ముచ్యేతాపన్న ఆపదః",
+      "reviewText": "ముచ్యేతాపన్న ఆపదః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 75,
+      "referenceEndIndex": 76,
+      "referenceNextIndex": 77,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 75,
+      "suggestedEndIndex": 76,
+      "slokaNumber": 8,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B33",
+      "segmentId": "s16-a032",
+      "segmentIndex": 32,
+      "startMs": 92560,
+      "endMs": 95160,
+      "originalStartMs": 303490,
+      "originalEndMs": 306090,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 303490,
+          "endMs": 306090
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "దుర్గాణ్యతితరత్యాశు",
+      "reviewText": "దుర్గాణ్యతితరత్యాశు",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 77,
+      "referenceEndIndex": 77,
+      "referenceNextIndex": 78,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 77,
+      "suggestedEndIndex": 77,
+      "slokaNumber": 9,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B34",
+      "segmentId": "s16-a033",
+      "segmentIndex": 33,
+      "startMs": 95160,
+      "endMs": 97610,
+      "originalStartMs": 311780,
+      "originalEndMs": 314230,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 311780,
+          "endMs": 314230
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "పురుషః పురుషోత్తమమ్",
+      "reviewText": "పురుషః పురుషోత్తమమ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 78,
+      "referenceEndIndex": 79,
+      "referenceNextIndex": 80,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 78,
+      "suggestedEndIndex": 79,
+      "slokaNumber": 9,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B35",
+      "segmentId": "s16-a034",
+      "segmentIndex": 34,
+      "startMs": 97610,
+      "endMs": 100020,
+      "originalStartMs": 319240,
+      "originalEndMs": 321650,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 319240,
+          "endMs": 321650
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "స్తువన్నామసహస్రేణ",
+      "reviewText": "స్తువన్నామసహస్రేణ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 80,
+      "referenceEndIndex": 80,
+      "referenceNextIndex": 81,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 80,
+      "suggestedEndIndex": 80,
+      "slokaNumber": 9,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    },
+    {
+      "blockId": "S16-B36",
+      "segmentId": "s16-a035",
+      "segmentIndex": 35,
+      "startMs": 100020,
+      "endMs": 102800,
+      "originalStartMs": 327030,
+      "originalEndMs": 329810,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 327030,
+          "endMs": 329810
+        }
+      ],
+      "sourcePage": 27,
+      "proposedText": "నిత్యం భక్తిసమన్వితః",
+      "reviewText": "నిత్యం భక్తిసమన్వితః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "priorReviewStatus": "matches",
+      "referenceStartIndex": 81,
+      "referenceEndIndex": 82,
+      "referenceNextIndex": 83,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "suggestedStartIndex": 81,
+      "suggestedEndIndex": 82,
+      "slokaNumber": 9,
+      "confirmationSource": "User confirmed in chat “Section 16 is good”."
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "ఇతీదం",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "కీర్తనీయస్య",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "కేశవస్య",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "మహాత్మనః",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "నామ్నాం",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "సహస్రం",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "దివ్యానామ్",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "అశేషేణ",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "ప్రకీర్తితమ్",
+      "group": "Uttara Pithika · Sloka 1"
+    },
+    {
+      "word": "య",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "ఇదం",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "శృణుయాన్నిత్యం",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "యశ్చాపి",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "పరికీర్తయేత్",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "నాశుభం",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "ప్రాప్నుయాత్",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "కించిత్",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "సోఽముత్రేహ",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "మానవః",
+      "group": "Uttara Pithika · Sloka 2"
+    },
+    {
+      "word": "వేదాంతగో",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "బ్రాహ్మణః",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "స్యాత్",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "క్షత్రియో",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "విజయీ",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "భవేత్",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "వైశ్యో",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "ధనసమృద్ధః",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "స్యాత్",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "శూద్రః",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "సుఖమవాప్నుయాత్",
+      "group": "Uttara Pithika · Sloka 3"
+    },
+    {
+      "word": "ధర్మార్థీ",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "ప్రాప్నుయాద్ధర్మమ్",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "అర్థార్థీ",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "చార్థమాప్నుయాత్",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "కామానవాప్నుయాత్",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "కామీ",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "ప్రజార్థీ",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "ప్రాప్నుయాత్",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "ప్రజామ్",
+      "group": "Uttara Pithika · Sloka 4"
+    },
+    {
+      "word": "భక్తిమాన్",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "యః",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "సదోత్థాయ",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "శుచిస్తద్గతమానసః",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "సహస్రం",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "వాసుదేవస్య",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "నామ్నామేతత్",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "ప్రకీర్తయేత్",
+      "group": "Uttara Pithika · Sloka 5"
+    },
+    {
+      "word": "యశః",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "ప్రాప్నోతి",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "విపులం",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "యాతి",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "ప్రాధాన్యమేవ",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "అచలాం",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "శ్రియమాప్నోతి",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "శ్రేయః",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "ప్రాప్నోత్యనుత్తమమ్",
+      "group": "Uttara Pithika · Sloka 6"
+    },
+    {
+      "word": "న",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "భయం",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "క్వచిదాప్నోతి",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "వీర్యం",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "తేజశ్చ",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "విందతి",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "భవత్యరోగో",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "ద్యుతిమాన్",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "బలరూపగుణాన్వితః",
+      "group": "Uttara Pithika · Sloka 7"
+    },
+    {
+      "word": "రోగార్తో",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "ముచ్యతే",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "రోగాత్",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "బద్ధో",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "ముచ్యేత",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "బంధనాత్",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "భయాన్ముచ్యేత",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "భీతస్తు",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "ముచ్యేతాపన్న",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "ఆపదః",
+      "group": "Uttara Pithika · Sloka 8"
+    },
+    {
+      "word": "దుర్గాణ్యతితరత్యాశు",
+      "group": "Uttara Pithika · Sloka 9"
+    },
+    {
+      "word": "పురుషః",
+      "group": "Uttara Pithika · Sloka 9"
+    },
+    {
+      "word": "పురుషోత్తమమ్",
+      "group": "Uttara Pithika · Sloka 9"
+    },
+    {
+      "word": "స్తువన్నామసహస్రేణ",
+      "group": "Uttara Pithika · Sloka 9"
+    },
+    {
+      "word": "నిత్యం",
+      "group": "Uttara Pithika · Sloka 9"
+    },
+    {
+      "word": "భక్తిసమన్వితః",
+      "group": "Uttara Pithika · Sloka 9"
+    }
+  ]
+}

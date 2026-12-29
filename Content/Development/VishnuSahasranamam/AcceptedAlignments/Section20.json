@@ -1,0 +1,969 @@
+{
+  "draftSchemaVersion": 1,
+  "stotraId": "vishnu-sahasranamam",
+  "sectionId": "section-20",
+  "sectionTitle": "Vishnu Sahasranamam — Section 20 · Uttara Pithika",
+  "textScript": "Telugu",
+  "status": "user-verified-alignment",
+  "reference": {
+    "edition": "User-supplied Telugu Vishnu Sahasranamam book photos",
+    "pages": [
+      31,
+      32
+    ],
+    "photos": [
+      "IMG_6507 2.webp",
+      "IMG_6508 2.webp"
+    ],
+    "notes": [
+      "Uttara Pithika slokas 31–33 from user-supplied Telugu book pages 31–32; Blocks 01–12 approved by listening.",
+      "Blocks 13–20 use the user-supplied Kshamapana verses instead of the printed colophon, which does not match the recording. Phrase divisions proposed from the eight existing repetition groups; punctuation omitted for phrase display.",
+      "All 20 phrase texts approved by user listening. Block 20 has residual student voice at the end, deferred to consolidated audio cleanup. No audio or timing changes."
+    ],
+    "userSuppliedClosingText": "యదక్షర పదభ్రష్టం మాత్రాహీనం తు యద్భవేత్\nతత్సర్వం క్షమ్యతాం దేవ నారాయణ నమోఽస్తు తే ।\nవిసర్గ బిందు మాత్రాణి పదపాదాక్షరాణి చ\nన్యూనాని చాతిరిక్తాని క్షమస్వ పురుషోత్తమ ॥"
+  },
+  "audio": {
+    "assetName": "Section20_Teacher_Only.mp3",
+    "sha256": "e22cc7ebc1a62d6b76bede296dd8c0cb85e755d11d6097bb372c450d77e6f002",
+    "byteCount": 769004,
+    "containerDurationMs": 64056,
+    "decodedEditDurationMs": 64000,
+    "sourceAssetName": "Section 20.mp3",
+    "sourceSha256": "be522eeb1a7753c0d1aee6959f4f88748253c6656ec4dc61dc16f1bbff923c64",
+    "edgeFadeMs": 6,
+    "gainDbByBlock": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3
+    ],
+    "crossfadeMs": 0,
+    "distributionRightsVerified": false,
+    "reviewPlayerEncoding": "PCM WAV; sample-exact cuts from same master as MP3"
+  },
+  "blockCount": 20,
+  "expectedBlockCount": 20,
+  "unverifiedExtraCandidates": [],
+  "missingAudioBlocks": [],
+  "wordTimingStatus": "not-available",
+  "reviewRevision": 2,
+  "reviewSummary": {
+    "verifiedBlocks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "pendingBlocks": [],
+    "audioBoundaryReviewStatus": "accepted-with-deferred-fine-refinements",
+    "reviewPlayer": "sample-sliced Web Audio PCM buffer playback",
+    "audioQualityReviewStatus": "fine-refinements-deferred",
+    "audioQualityNote": "Block 20: slight student voice at the end. Review during consolidated cleanup; do not cut the teacher’s final syllable. MP3 and all timings unchanged.",
+    "nativePlaybackVerified": false,
+    "confirmationSource": "User: Yes this one matches , there is bit of studnet voice at the end 20",
+    "deferredAudioIssues": [
+      {
+        "blockId": "S20-B20",
+        "issue": "student-voice-spill-at-end",
+        "status": "deferred"
+      }
+    ]
+  },
+  "phrases": [
+    {
+      "blockId": "S20-B01",
+      "segmentId": "s20-a000",
+      "segmentIndex": 0,
+      "slokaNumber": 31,
+      "sourcePage": 31,
+      "textRole": "sloka",
+      "startMs": 0,
+      "endMs": 3110,
+      "originalStartMs": 0,
+      "originalEndMs": 3110,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 0,
+          "endMs": 3110
+        }
+      ],
+      "proposedText": "పరిత్రాణాయ సాధూనాం",
+      "reviewText": "పరిత్రాణాయ సాధూనాం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 0,
+      "referenceEndIndex": 1,
+      "referenceNextIndex": 2,
+      "suggestedStartIndex": 0,
+      "suggestedEndIndex": 1,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B02",
+      "segmentId": "s20-a001",
+      "segmentIndex": 1,
+      "slokaNumber": 31,
+      "sourcePage": 31,
+      "textRole": "sloka",
+      "startMs": 3110,
+      "endMs": 5850,
+      "originalStartMs": 9430,
+      "originalEndMs": 12170,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 9430,
+          "endMs": 12170
+        }
+      ],
+      "proposedText": "వినాశాయ చ దుష్కృతామ్",
+      "reviewText": "వినాశాయ చ దుష్కృతామ్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 2,
+      "referenceEndIndex": 4,
+      "referenceNextIndex": 5,
+      "suggestedStartIndex": 2,
+      "suggestedEndIndex": 4,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B03",
+      "segmentId": "s20-a002",
+      "segmentIndex": 2,
+      "slokaNumber": 31,
+      "sourcePage": 31,
+      "textRole": "sloka",
+      "startMs": 5850,
+      "endMs": 8970,
+      "originalStartMs": 18380,
+      "originalEndMs": 21500,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 18380,
+          "endMs": 21500
+        }
+      ],
+      "proposedText": "ధర్మసంస్థాపనార్థాయ",
+      "reviewText": "ధర్మసంస్థాపనార్థాయ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 5,
+      "referenceEndIndex": 5,
+      "referenceNextIndex": 6,
+      "suggestedStartIndex": 5,
+      "suggestedEndIndex": 5,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B04",
+      "segmentId": "s20-a003",
+      "segmentIndex": 3,
+      "slokaNumber": 31,
+      "sourcePage": 31,
+      "textRole": "sloka",
+      "startMs": 8970,
+      "endMs": 11670,
+      "originalStartMs": 27820,
+      "originalEndMs": 30520,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 27820,
+          "endMs": 30520
+        }
+      ],
+      "proposedText": "సంభవామి యుగే యుగే",
+      "reviewText": "సంభవామి యుగే యుగే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 6,
+      "referenceEndIndex": 8,
+      "referenceNextIndex": 9,
+      "suggestedStartIndex": 6,
+      "suggestedEndIndex": 8,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B05",
+      "segmentId": "s20-a004",
+      "segmentIndex": 4,
+      "slokaNumber": 32,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 11670,
+      "endMs": 15660,
+      "originalStartMs": 36320,
+      "originalEndMs": 40310,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 36320,
+          "endMs": 40310
+        }
+      ],
+      "proposedText": "ఆర్తా విషణ్ణాః శిథిలాశ్చ భీతాః",
+      "reviewText": "ఆర్తా విషణ్ణాః శిథిలాశ్చ భీతాః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 9,
+      "referenceEndIndex": 12,
+      "referenceNextIndex": 13,
+      "suggestedStartIndex": 9,
+      "suggestedEndIndex": 12,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B06",
+      "segmentId": "s20-a005",
+      "segmentIndex": 5,
+      "slokaNumber": 32,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 15660,
+      "endMs": 19780,
+      "originalStartMs": 48900,
+      "originalEndMs": 53020,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 48900,
+          "endMs": 53020
+        }
+      ],
+      "proposedText": "ఘోరేషు చ వ్యాధిషు వర్తమానాః",
+      "reviewText": "ఘోరేషు చ వ్యాధిషు వర్తమానాః",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 13,
+      "referenceEndIndex": 16,
+      "referenceNextIndex": 17,
+      "suggestedStartIndex": 13,
+      "suggestedEndIndex": 16,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B07",
+      "segmentId": "s20-a006",
+      "segmentIndex": 6,
+      "slokaNumber": 32,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 19780,
+      "endMs": 23550,
+      "originalStartMs": 61250,
+      "originalEndMs": 65020,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 61250,
+          "endMs": 65020
+        }
+      ],
+      "proposedText": "సంకీర్త్య నారాయణశబ్దమాత్రం",
+      "reviewText": "సంకీర్త్య నారాయణశబ్దమాత్రం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 17,
+      "referenceEndIndex": 18,
+      "referenceNextIndex": 19,
+      "suggestedStartIndex": 17,
+      "suggestedEndIndex": 18,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B08",
+      "segmentId": "s20-a007",
+      "segmentIndex": 7,
+      "slokaNumber": 32,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 23550,
+      "endMs": 26590,
+      "originalStartMs": 74680,
+      "originalEndMs": 77720,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 74680,
+          "endMs": 77720
+        }
+      ],
+      "proposedText": "విముక్తదుఃఖాః సుఖినో భవంతి",
+      "reviewText": "విముక్తదుఃఖాః సుఖినో భవంతి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 19,
+      "referenceEndIndex": 21,
+      "referenceNextIndex": 22,
+      "suggestedStartIndex": 19,
+      "suggestedEndIndex": 21,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B09",
+      "segmentId": "s20-a008",
+      "segmentIndex": 8,
+      "slokaNumber": 33,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 26590,
+      "endMs": 30240,
+      "originalStartMs": 85290,
+      "originalEndMs": 88940,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 85290,
+          "endMs": 88940
+        }
+      ],
+      "proposedText": "కాయేన వాచా మనసేంద్రియైర్వా",
+      "reviewText": "కాయేన వాచా మనసేంద్రియైర్వా",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 22,
+      "referenceEndIndex": 24,
+      "referenceNextIndex": 25,
+      "suggestedStartIndex": 22,
+      "suggestedEndIndex": 24,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B10",
+      "segmentId": "s20-a009",
+      "segmentIndex": 9,
+      "slokaNumber": 33,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 30240,
+      "endMs": 34150,
+      "originalStartMs": 96250,
+      "originalEndMs": 100160,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 96250,
+          "endMs": 100160
+        }
+      ],
+      "proposedText": "బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్",
+      "reviewText": "బుద్ధ్యాత్మనా వా ప్రకృతేః స్వభావాత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 25,
+      "referenceEndIndex": 28,
+      "referenceNextIndex": 29,
+      "suggestedStartIndex": 25,
+      "suggestedEndIndex": 28,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B11",
+      "segmentId": "s20-a010",
+      "segmentIndex": 10,
+      "slokaNumber": 33,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 34150,
+      "endMs": 37330,
+      "originalStartMs": 108580,
+      "originalEndMs": 111760,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 108580,
+          "endMs": 111760
+        }
+      ],
+      "proposedText": "కరోమి యద్యత్ సకలం పరస్మై",
+      "reviewText": "కరోమి యద్యత్ సకలం పరస్మై",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 29,
+      "referenceEndIndex": 32,
+      "referenceNextIndex": 33,
+      "suggestedStartIndex": 29,
+      "suggestedEndIndex": 32,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B12",
+      "segmentId": "s20-a011",
+      "segmentIndex": 11,
+      "slokaNumber": 33,
+      "sourcePage": 32,
+      "textRole": "sloka",
+      "startMs": 37330,
+      "endMs": 40870,
+      "originalStartMs": 118350,
+      "originalEndMs": 121890,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 118350,
+          "endMs": 121890
+        }
+      ],
+      "proposedText": "నారాయణాయేతి సమర్పయామి",
+      "reviewText": "నారాయణాయేతి సమర్పయామి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 33,
+      "referenceEndIndex": 34,
+      "referenceNextIndex": 35,
+      "suggestedStartIndex": 33,
+      "suggestedEndIndex": 34,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "matches",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B13",
+      "segmentId": "s20-a012",
+      "segmentIndex": 12,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 40870,
+      "endMs": 43340,
+      "originalStartMs": 129150,
+      "originalEndMs": 131620,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 129150,
+          "endMs": 131620
+        }
+      ],
+      "proposedText": "యదక్షర పదభ్రష్టం",
+      "reviewText": "యదక్షర పదభ్రష్టం",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 35,
+      "referenceEndIndex": 36,
+      "referenceNextIndex": 37,
+      "suggestedStartIndex": 35,
+      "suggestedEndIndex": 36,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B14",
+      "segmentId": "s20-a013",
+      "segmentIndex": 13,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 43340,
+      "endMs": 46420,
+      "originalStartMs": 136570,
+      "originalEndMs": 139650,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 136570,
+          "endMs": 139650
+        }
+      ],
+      "proposedText": "మాత్రాహీనం తు యద్భవేత్",
+      "reviewText": "మాత్రాహీనం తు యద్భవేత్",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 37,
+      "referenceEndIndex": 39,
+      "referenceNextIndex": 40,
+      "suggestedStartIndex": 37,
+      "suggestedEndIndex": 39,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B15",
+      "segmentId": "s20-a014",
+      "segmentIndex": 14,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 46420,
+      "endMs": 49390,
+      "originalStartMs": 146290,
+      "originalEndMs": 149260,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 146290,
+          "endMs": 149260
+        }
+      ],
+      "proposedText": "తత్సర్వం క్షమ్యతాం దేవ",
+      "reviewText": "తత్సర్వం క్షమ్యతాం దేవ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 40,
+      "referenceEndIndex": 42,
+      "referenceNextIndex": 43,
+      "suggestedStartIndex": 40,
+      "suggestedEndIndex": 42,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B16",
+      "segmentId": "s20-a015",
+      "segmentIndex": 15,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 49390,
+      "endMs": 52180,
+      "originalStartMs": 155270,
+      "originalEndMs": 158060,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 155270,
+          "endMs": 158060
+        }
+      ],
+      "proposedText": "నారాయణ నమోఽస్తు తే",
+      "reviewText": "నారాయణ నమోఽస్తు తే",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 43,
+      "referenceEndIndex": 45,
+      "referenceNextIndex": 46,
+      "suggestedStartIndex": 43,
+      "suggestedEndIndex": 45,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B17",
+      "segmentId": "s20-a016",
+      "segmentIndex": 16,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 52180,
+      "endMs": 54780,
+      "originalStartMs": 163550,
+      "originalEndMs": 166150,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 163550,
+          "endMs": 166150
+        }
+      ],
+      "proposedText": "విసర్గ బిందు మాత్రాణి",
+      "reviewText": "విసర్గ బిందు మాత్రాణి",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 46,
+      "referenceEndIndex": 48,
+      "referenceNextIndex": 49,
+      "suggestedStartIndex": 46,
+      "suggestedEndIndex": 48,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B18",
+      "segmentId": "s20-a017",
+      "segmentIndex": 17,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 54780,
+      "endMs": 57520,
+      "originalStartMs": 171670,
+      "originalEndMs": 174410,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 171670,
+          "endMs": 174410
+        }
+      ],
+      "proposedText": "పదపాదాక్షరాణి చ",
+      "reviewText": "పదపాదాక్షరాణి చ",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 49,
+      "referenceEndIndex": 50,
+      "referenceNextIndex": 51,
+      "suggestedStartIndex": 49,
+      "suggestedEndIndex": 50,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B19",
+      "segmentId": "s20-a018",
+      "segmentIndex": 18,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 57520,
+      "endMs": 60080,
+      "originalStartMs": 179780,
+      "originalEndMs": 182340,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 179780,
+          "endMs": 182340
+        }
+      ],
+      "proposedText": "న్యూనాని చాతిరిక్తాని",
+      "reviewText": "న్యూనాని చాతిరిక్తాని",
+      "reviewStatus": "matches",
+      "reviewNote": "",
+      "wordTimings": null,
+      "referenceStartIndex": 51,
+      "referenceEndIndex": 52,
+      "referenceNextIndex": 53,
+      "suggestedStartIndex": 51,
+      "suggestedEndIndex": 52,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review)."
+    },
+    {
+      "blockId": "S20-B20",
+      "segmentId": "s20-a019",
+      "segmentIndex": 19,
+      "slokaNumber": null,
+      "sourcePage": null,
+      "textRole": "kshamapana",
+      "startMs": 60080,
+      "endMs": 64000,
+      "originalStartMs": 187960,
+      "originalEndMs": 191880,
+      "originalSourceRangesMs": [
+        {
+          "startMs": 187960,
+          "endMs": 191880
+        }
+      ],
+      "proposedText": "క్షమస్వ పురుషోత్తమ",
+      "reviewText": "క్షమస్వ పురుషోత్తమ",
+      "reviewStatus": "matches",
+      "reviewNote": "User reports a little student voice at the end of Block 20. Preserve current audio and timings; trim only during consolidated cleanup after verifying full teacher phrase.",
+      "wordTimings": null,
+      "referenceStartIndex": 53,
+      "referenceEndIndex": 54,
+      "referenceNextIndex": 55,
+      "suggestedStartIndex": 53,
+      "suggestedEndIndex": 54,
+      "repeatExcerpt": false,
+      "anchor": false,
+      "priorReviewStatus": "pending",
+      "confirmationSource": "User listening approval (blocks 01–12 in initial review; blocks 13–20 in revised Kshamapana review).",
+      "audioQualityReviewStatus": "student-voice-spill-deferred"
+    }
+  ],
+  "sourceReferenceTokens": [
+    {
+      "word": "పరిత్రాణాయ",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "సాధూనాం",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "వినాశాయ",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "దుష్కృతామ్",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "ధర్మసంస్థాపనార్థాయ",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "సంభవామి",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "యుగే",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "యుగే",
+      "group": "Uttara Pithika · Sloka 31"
+    },
+    {
+      "word": "ఆర్తా",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "విషణ్ణాః",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "శిథిలాశ్చ",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "భీతాః",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "ఘోరేషు",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "చ",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "వ్యాధిషు",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "వర్తమానాః",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "సంకీర్త్య",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "నారాయణశబ్దమాత్రం",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "విముక్తదుఃఖాః",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "సుఖినో",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "భవంతి",
+      "group": "Uttara Pithika · Sloka 32"
+    },
+    {
+      "word": "కాయేన",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "వాచా",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "మనసేంద్రియైర్వా",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "బుద్ధ్యాత్మనా",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "వా",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "ప్రకృతేః",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "స్వభావాత్",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "కరోమి",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "యద్యత్",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "సకలం",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "పరస్మై",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "నారాయణాయేతి",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "సమర్పయామి",
+      "group": "Uttara Pithika · Sloka 33"
+    },
+    {
+      "word": "యదక్షర",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "పదభ్రష్టం",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "మాత్రాహీనం",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "తు",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "యద్భవేత్",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "తత్సర్వం",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "క్షమ్యతాం",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "దేవ",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "నారాయణ",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "నమోఽస్తు",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "తే",
+      "group": "Closing · Kshamapana 1"
+    },
+    {
+      "word": "విసర్గ",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "బిందు",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "మాత్రాణి",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "పదపాదాక్షరాణి",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "చ",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "న్యూనాని",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "చాతిరిక్తాని",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "క్షమస్వ",
+      "group": "Closing · Kshamapana 2"
+    },
+    {
+      "word": "పురుషోత్తమ",
+      "group": "Closing · Kshamapana 2"
+    }
+  ]
+}

@@ -54,12 +54,12 @@ extension CandidateSectionTests {
         return try Data(contentsOf: url.appendingPathComponent("Content/Development/VishnuSahasranamam/additional-audio-catalogue.json"))
     }
 
-    func testEightAdditionalSectionsAndExactTimingCoverage() throws {
+    func testNineteenAdditionalSectionsAndExactTimingCoverage() throws {
         let additional = try AdditionalCandidateCatalogue.decode(additionalFixture())
-        XCTAssertEqual(additional.map(\.sectionId), ["section-02", "section-03", "section-04", "section-05", "section-06", "section-07", "section-08", "section-09"])
-        XCTAssertEqual(additional.map(\.segmentCount), [17, 49, 13, 36, 36, 36, 40, 40])
-        XCTAssertEqual(additional.reduce(0) { $0 + $1.segmentCount }, 267)
-        XCTAssertEqual(additional.map { $0.audio.decodedEditDurationMs }, [71950, 163010, 45410, 110910, 112270, 110880, 122870, 132480])
+        XCTAssertEqual(additional.map(\.sectionId), (2...20).map { String(format: "section-%02d", $0) })
+        XCTAssertEqual(additional.map(\.segmentCount), [17, 49, 13, 36, 36, 36, 40, 40, 40, 40, 40, 40, 40, 33, 35, 40, 31, 27, 20])
+        XCTAssertEqual(additional.reduce(0) { $0 + $1.segmentCount }, 653)
+        XCTAssertEqual(additional.map { $0.audio.decodedEditDurationMs }, [71950, 163010, 45410, 110910, 112270, 110880, 122870, 132480, 139030, 131080, 129290, 127130, 120290, 96930, 102800, 119770, 93940, 82680, 64000])
         for section in additional {
             XCTAssertEqual(section.segments.first?.kind, "teacher-phrase-candidate")
             XCTAssertFalse(section.audio.distributionRightsVerified)
