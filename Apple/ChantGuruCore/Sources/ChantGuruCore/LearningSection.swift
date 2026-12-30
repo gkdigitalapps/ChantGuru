@@ -72,8 +72,23 @@ public struct LearningSection: Decodable, Sendable {
     // Practice keys are local to a section. Parts have no printed verse
     // number. The single Om in Section 04 has its own unnumbered key.
     public var isPassage: Bool { sectionId == "section-02" || sectionId == "section-03" }
-    public var lessons: [Item] { sectionId == "section-01" ? slokas : items }
-    public var lessonNumbers: [Int] { lessons.compactMap { key(for: $0) } }
+    /// The raw opening Harih Om remains in the source recording, but Section 01
+    /// begins with the first numbered sloka in the learning and chanting UI.
+    public var visibleItems: [Item] {
+        items.filter { !(sectionId == "section-01" && $0.kind == "opening") }
+    }
+    public var lessons: [Item] { visibleItems }
+    public var lessonNumbers: [Int] { lessons.compactMap { learningKey(for: $0) } }
+
+    /// Unnumbered Learn passages have stable, section-local negative keys.
+    /// Printed verse keys and the existing Chant Along item keys stay unchanged.
+    public func learningKey(for item: Item) -> Int? {
+        if let existing = key(for: item) { return existing }
+        if ["opening", "invocation", "speaker"].contains(item.kind) {
+            return -(item.firstIndex + 1)
+        }
+        return nil
+    }
     public func key(for item: Item) -> Int? {
         if item.kind == "passage" { return item.learningOrder }
         if item.kind == "kshamapana" { return item.learningOrder.map { 30 + $0 } }
@@ -81,9 +96,14 @@ public struct LearningSection: Decodable, Sendable {
         return item.printedVerseNumber
     }
     public func lesson(_ number: Int) -> Item? {
-        lessons.first { key(for: $0) == number }
+        lessons.first { learningKey(for: $0) == number }
     }
     public func label(_ number: Int) -> String {
+        if number < 0, let item = lesson(number) {
+            if item.kind == "opening" { return "Opening invocation" }
+            if item.kind == "speaker" { return item.phrases.first?.text ?? "Speaker introduction" }
+            return "Invocation"
+        }
         if number == 0 { return "Om" }
         if sectionId == "section-20", number == 34 || number == 35 { return "Kshamapana \(number - 33)" }
         return isPassage ? "Part \(number)" : "Sloka \(number)"
@@ -213,7 +233,7 @@ public struct LearningSection: Decodable, Sendable {
             guard let item = sloka(number: number) else { return nil }
             first = item.firstIndex
         } else {
-            first = 0
+            first = visibleItems.first?.firstIndex ?? 0
         }
         return clip(first: first, last: catalogue.segments.count - 1, catalogue: catalogue)
     }

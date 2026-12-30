@@ -154,7 +154,7 @@ final class LearningSession: ObservableObject {
     var isPassage: Bool { section?.isPassage == true }
     func label(_ number: Int) -> String { section?.label(number) ?? "" }
     func modeTitle(_ mode: LearnMode) -> String {
-        guard isPassage || selectedSlokaNumber == 0 else { return mode.rawValue }
+        guard isPassage || selectedSlokaNumber <= 0 else { return mode.rawValue }
         return mode == .whole ? "Full part" : "Phrase by phrase"
     }
     func savedNumber(_ entry: CourseSection) -> Int {
@@ -198,7 +198,9 @@ final class LearningSession: ObservableObject {
     var slokas: [LearningSection.Item] { section?.lessons ?? [] }
     var selectedSloka: LearningSection.Item? { section?.lesson(selectedSlokaNumber) }
     var printedNumbers: [Int] { section?.lessonNumbers ?? [] }
-    var learningPosition: Int { selectedSloka?.learningOrder ?? 1 }
+    var learningPosition: Int {
+        (printedNumbers.firstIndex(of: selectedSlokaNumber) ?? 0) + 1
+    }
     var groups: [LearningSection.LearningGroup] { section?.groups ?? [] }
     var courseIndex: Int { course.firstIndex(where: { $0.id == current?.id }) ?? 0 }
     var canGoBack: Bool { learningPosition > 1 || courseIndex > 0 }
@@ -242,15 +244,16 @@ final class LearningSession: ObservableObject {
     }
     var chantClip: LearningSection.Clip? {
         guard let section, let catalogue else { return nil }
-        let first = chantStartNumber.flatMap { section.lesson($0)?.firstIndex } ?? 0
+        let first = chantStartNumber.flatMap { section.lesson($0)?.firstIndex }
+            ?? section.visibleItems.first?.firstIndex ?? 0
         return section.clip(first: first, last: catalogue.segmentCount - 1, catalogue: catalogue)
     }
     // Always show the complete reading text so that one can jump backward
     // or forward; only the playback clip is narrowed to the chosen start.
-    var chantItems: [LearningSection.Item] { section?.items ?? [] }
+    var chantItems: [LearningSection.Item] { section?.visibleItems ?? [] }
     var chantStartItemID: String? {
         if let number = chantStartNumber { return section?.lesson(number)?.id }
-        return section?.items.first?.id
+        return section?.visibleItems.first?.id
     }
     var chantStartLabel: String {
         if let number = chantStartNumber { return label(number) }

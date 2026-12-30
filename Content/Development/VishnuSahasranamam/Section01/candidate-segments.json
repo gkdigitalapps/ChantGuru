@@ -5,8 +5,8 @@
   "alignmentStatus": "acoustic-candidate",
   "audio": {
     "assetName": "Section 01 - Teacher Only.mp3",
-    "sha256": "1ed6341f24f5c011ef921bb5ce31916dbe6b58bf8415dcb5f4307a0f0cff7a51",
-    "byteCount": 6493911,
+    "sha256": "313b378c5657b1a04e4cb67b78cc5e695c7c02545a61f8570bb69cd717ccd0c9",
+    "byteCount": 10823149,
     "containerDurationMs": 270550,
     "decodedEditDurationMs": 270501,
     "crossfadeMs": 35,

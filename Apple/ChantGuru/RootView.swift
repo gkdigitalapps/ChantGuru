@@ -570,6 +570,9 @@ private struct StotraCalendar: View {
                                 }.buttonStyle(.plain)
                                  .accessibilityAddTraits(selected ? .isSelected : [])
                             }
+                            if !chanting {
+                                unnumberedLessons(entry)
+                            }
                             grid(entry)
                             if !entry.text.omittedPrintedVerses.isEmpty {
                                 Text("Not in this recording: " + entry.text.omittedPrintedVerses.map(String.init).joined(separator: ", "))
@@ -585,8 +588,37 @@ private struct StotraCalendar: View {
         }
     }
 
+    @ViewBuilder
+    private func unnumberedLessons(_ entry: CourseSection) -> some View {
+        let extras = entry.text.lessonNumbers.filter { $0 < 0 }
+        if !extras.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Invocations and introductions")
+                    .font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+                ForEach(extras, id: \.self) { number in
+                    let selected = session.current?.id == entry.id && session.selectedSlokaNumber == number
+                    Button { choose(entry, number) } label: {
+                        HStack {
+                            Text(entry.text.label(number))
+                                .multilineTextAlignment(.leading)
+                            Spacer()
+                            if selected { Image(systemName: "checkmark") }
+                        }
+                        .font(.subheadline.weight(.medium))
+                        .padding(10).frame(minHeight: 44)
+                        .foregroundStyle(selected ? Palette.buttonText : Palette.accent)
+                        .background(selected ? Palette.button : Palette.soft,
+                                    in: RoundedRectangle(cornerRadius: 9))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+        }
+    }
+
     private func grid(_ entry: CourseSection) -> some View {
-        let numbers = entry.text.lessonNumbers
+        let numbers = entry.text.lessonNumbers.filter { $0 >= 0 }
         let first = numbers.min() ?? 1
         let last = numbers.max() ?? first
         return LazyVGrid(columns: [
@@ -739,7 +771,7 @@ private struct LearnScreen: View {
         GeometryReader { viewport in
             ScrollViewReader { proxy in
                 ScrollView {
-                    readingArea(minimumHeight: max(0, viewport.size.height - 36))
+                    readingArea(minimumHeight: max(0, viewport.size.height - 8))
                         .padding(.vertical, 2)
                         .frame(minHeight: viewport.size.height, alignment: .center)
                 }
@@ -752,8 +784,19 @@ private struct LearnScreen: View {
                 }
                 .onChange(of: session.activeSegmentIndex) { _, index in
                     guard session.page == .learn, session.selectedWord == nil, let index else { return }
+                    if let phrase = session.selectedSloka?.phrases.first(where: { $0.segmentIndex == index }),
+                       let word = BookWord.words(in: [phrase]).last {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+                            proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex))
+                        }
+                    }
+                }
+                .onChange(of: session.selectedWord?.segmentIndex) { _, index in
+                    guard let index,
+                          let phrase = session.selectedSloka?.phrases.first(where: { $0.segmentIndex == index }),
+                          let word = BookWord.words(in: [phrase]).last else { return }
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: 0))
+                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex))
                     }
                 }
             }
@@ -764,8 +807,8 @@ private struct LearnScreen: View {
         VStack(spacing: 8) {
             if let sloka = session.selectedSloka {
                 Surface(horizontalPadding: 10, verticalPadding: 8) {
-                    VStack(spacing: 1) {
-                        VStack(spacing: 8) {
+                    VStack(spacing: 2) {
+                        VStack(spacing: 3) {
                             let size = fittedVerseFont(for: sloka)
                             ForEach(Array(sloka.displayLines.enumerated()), id: \.offset) { entry in
                                 let line = entry.element
@@ -778,7 +821,23 @@ private struct LearnScreen: View {
                                             }.buttonStyle(.plain)
                                             .accessibilityLabel("Play phrase " + String(phrase.segmentIndex + 1))
                                         }
-                                        bookLine(line, fontSize: size)
+                                        if phrase.text == nil {
+                                            VStack(spacing: 6) {
+                                                Text("Opening invocation")
+                                                    .font(.headline).foregroundStyle(Palette.accent)
+                                                Text("Text pending")
+                                                    .font(.subheadline).foregroundStyle(.secondary)
+                                                if showWordIDs, let catalogue = session.catalogue,
+                                                   catalogue.segments.indices.contains(phrase.segmentIndex) {
+                                                    Text(catalogue.segments[phrase.segmentIndex].segmentId.uppercased())
+                                                        .font(.caption.monospaced())
+                                                        .foregroundStyle(.secondary)
+                                                }
+                                            }
+                                            .frame(maxWidth: .infinity)
+                                        } else {
+                                            bookLine(line, fontSize: size)
+                                        }
                                     }
                                 } else {
                                     bookLine(line, fontSize: size)
@@ -786,12 +845,14 @@ private struct LearnScreen: View {
                             }
                         }
                         .frame(maxWidth: .infinity)
-                        // The fixed footer remains present so selection does not
-                        // shift the verse; no extra space is inserted after the last line.
-                        verseFooter
+                        // Reclaim the idle footer space; a selected pada or repeat
+                        // still shows its existing controls, with their full tap targets.
+                        if session.selectedWord != nil || session.repeatCount > 1 {
+                            verseFooter
+                        }
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: max(0, minimumHeight - 16), alignment: .center)
+                    .frame(minHeight: max(0, minimumHeight - 16), alignment: .top)
                     .background {
                         GeometryReader { geometry in
                             Color.clear.preference(key: VerseWidthKey.self, value: geometry.size.width)
@@ -1004,6 +1065,7 @@ private struct LearnScreen: View {
                 VStack(spacing: 2) {
                     HStack(spacing: 5) {
                         Text(session.label(session.selectedSlokaNumber)).font(.title3.weight(.semibold))
+                            .lineLimit(1).minimumScaleFactor(0.7)
                         Image(systemName: "square.grid.3x3").font(.subheadline.weight(.medium))
                     }
                     Text("Select sloka").font(.caption2.weight(.medium))
@@ -1058,13 +1120,17 @@ private struct LearnScreen: View {
         // The audio unit is the complete pada. Every word in it gets one
         // identical, simultaneous highlight; the tapped ID is only for review.
         let fill: Color = selected ? Palette.selection : (speaking ? Palette.soft : Color.clear)
+        let speakerHeading = session.selectedSloka?.phrases.first(where: {
+            $0.segmentIndex == word.segmentIndex
+        })?.text?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("వాచ") == true
         return Button {
             session.selectPracticePhrase(phraseIndex: word.segmentIndex, wordIndex: word.wordIndex)
         } label: {
             labeledBookWord(word, size: fontSize, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil)
-                .foregroundStyle(Palette.accent).multilineTextAlignment(.center)
+                .foregroundStyle(speakerHeading ? Palette.speaker : Palette.accent)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 2).padding(.vertical, 3).frame(minHeight: 44)
+                .padding(.horizontal, 2).padding(.vertical, 1).frame(minHeight: 44)
                 .background(fill, in: RoundedRectangle(cornerRadius: 6))
                 .animation(nil, value: selected)
         }.buttonStyle(.plain)
@@ -1073,7 +1139,7 @@ private struct LearnScreen: View {
     }
 
     private func bookLine(_ phrases: [LearningSection.Phrase], fontSize: CGFloat) -> some View {
-        WordFlowLayout(spacing: 3) {
+        WordFlowLayout(spacing: 3, rowSpacing: 1) {
             ForEach(BookWord.words(in: phrases)) { word in
                 bookWord(word, fontSize: fontSize)
                     .id(WordScrollAnchor(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex))
@@ -1161,15 +1227,25 @@ private struct BookWord: Identifiable {
 private func labeledBookWord(_ word: BookWord, size: CGFloat, reviewID: String?) -> some View {
     let wordText = Text(word.text).font(TeluguTypography.font(size: size))
     if let reviewID {
-        VStack(spacing: 1) {
-            wordText
-            Text(reviewID)
-                .font(.system(size: 10, weight: .semibold, design: .monospaced))
+        // The word determines its own horizontal size. The review caption
+        // uses the reserved space below it rather than expanding the layout.
+        wordText
+            .padding(.bottom, 13)
+            .overlay(alignment: .bottom) {
+                ViewThatFits(in: .horizontal) {
+                    Text(reviewID).fixedSize(horizontal: true, vertical: false)
+                    Text(reviewID.split(separator: "-").dropFirst().joined(separator: "-"))
+                        .fixedSize(horizontal: true, vertical: false)
+                    Text(String(reviewID.split(separator: "-").last ?? ""))
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
+                .font(.system(size: 9, weight: .medium, design: .monospaced))
                 .foregroundStyle(Palette.accent)
                 .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-        }
-        .accessibilityElement(children: .combine)
+                .allowsHitTesting(false)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(word.text + ", " + reviewID)
     } else {
         wordText
     }
@@ -1214,6 +1290,7 @@ private func fittedBookFont(lines: [[LearningSection.Phrase]], base: CGFloat, wi
 /// every word vertically, and preserve each word's individual tap action.
 private struct WordFlowLayout: Layout {
     var spacing: CGFloat = 3
+    var rowSpacing: CGFloat = 3
 
     private struct Row {
         var entries: [(Int, CGSize)] = []
@@ -1249,20 +1326,20 @@ private struct WordFlowLayout: Layout {
         let width = max(1, suggested.isFinite ? suggested : natural)
         let lines = rows(width: width, subviews: subviews)
         return CGSize(width: width, height: lines.reduce(CGFloat(0)) { $0 + $1.height }
-                      + CGFloat(max(0, lines.count - 1)) * spacing)
+                      + CGFloat(max(0, lines.count - 1)) * rowSpacing)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var y = bounds.minY
         for row in rows(width: max(1, bounds.width), subviews: subviews) {
-            var x = bounds.minX + max(0, (bounds.width - row.width) / 2)
+            var x = bounds.minX
             for (index, size) in row.entries {
                 subviews[index].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
                                       anchor: .topLeading,
                                       proposal: ProposedViewSize(width: size.width, height: size.height))
                 x += size.width + spacing
             }
-            y += row.height + spacing
+            y += row.height + rowSpacing
         }
     }
 }

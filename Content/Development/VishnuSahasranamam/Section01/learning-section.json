@@ -5,7 +5,7 @@
   "sectionId": "section-01",
   "title": "Purva Pithika",
   "script": "Telugu",
-  "audioSHA256": "1ed6341f24f5c011ef921bb5ce31916dbe6b58bf8415dcb5f4307a0f0cff7a51",
+  "audioSHA256": "313b378c5657b1a04e4cb67b78cc5e695c7c02545a61f8570bb69cd717ccd0c9",
   "printedSlokaCount": 22,
   "omittedPrintedVerses": [
     6
@@ -141,30 +141,10 @@
         {
           "text": "విష్ణవే ప్రభవిష్ణవే",
           "segmentIndex": 20
-        }
-      ]
-    },
-    {
-      "id": "invocation-after-5",
-      "kind": "invocation",
-      "printedVerseNumber": null,
-      "learningOrder": null,
-      "phrases": [
+        },
         {
           "text": "ఓం నమో విష్ణవే ప్రభవిష్ణవే",
           "segmentIndex": 21
-        }
-      ]
-    },
-    {
-      "id": "speaker-vaishampayana",
-      "kind": "speaker",
-      "printedVerseNumber": null,
-      "learningOrder": null,
-      "phrases": [
-        {
-          "text": "వైశంపాయన ఉవాచ",
-          "segmentIndex": 22
         }
       ]
     },
@@ -174,6 +154,10 @@
       "printedVerseNumber": 7,
       "learningOrder": 6,
       "phrases": [
+        {
+          "text": "శ్రీ వైశంపాయన ఉవాచ",
+          "segmentIndex": 22
+        },
         {
           "text": "శ్రుత్వా ధర్మానశేషేణ",
           "segmentIndex": 23
@@ -193,23 +177,15 @@
       ]
     },
     {
-      "id": "speaker-yudhishthira",
-      "kind": "speaker",
-      "printedVerseNumber": null,
-      "learningOrder": null,
-      "phrases": [
-        {
-          "text": "యుధిష్ఠిర ఉవాచ",
-          "segmentIndex": 27
-        }
-      ]
-    },
-    {
       "id": "printed-08",
       "kind": "sloka",
       "printedVerseNumber": 8,
       "learningOrder": 7,
       "phrases": [
+        {
+          "text": "శ్రీ యుధిష్ఠిర ఉవాచ",
+          "segmentIndex": 27
+        },
         {
           "text": "కిమేకం దైవతం లోకే",
           "segmentIndex": 28
@@ -253,23 +229,15 @@
       ]
     },
     {
-      "id": "speaker-bhishma",
-      "kind": "speaker",
-      "printedVerseNumber": null,
-      "learningOrder": null,
-      "phrases": [
-        {
-          "text": "శ్రీ భీష్మ ఉవాచ",
-          "segmentIndex": 36
-        }
-      ]
-    },
-    {
       "id": "printed-10",
       "kind": "sloka",
       "printedVerseNumber": 10,
       "learningOrder": 9,
       "phrases": [
+        {
+          "text": "శ్రీ భీష్మ ఉవాచ",
+          "segmentIndex": 36
+        },
         {
           "text": "జగత్ప్రభుం దేవదేవమ్",
           "segmentIndex": 37
