@@ -6,6 +6,12 @@ import ChantGuruCore
 import Combine
 
 private enum Palette {
+    static let speaker = Color(uiColor: UIColor { tc in
+        tc.userInterfaceStyle == .dark
+            ? UIColor(red: 0.88, green: 0.72, blue: 0.43, alpha: 1)
+            : UIColor(red: 0.545, green: 0.396, blue: 0.188, alpha: 1)
+    })
+
     static let paper = Color(uiColor: UIColor { tc in
         tc.userInterfaceStyle == .dark ? UIColor(red: 0.075, green: 0.11, blue: 0.09, alpha: 1) : UIColor(red: 0.973, green: 0.961, blue: 0.929, alpha: 1)
     })
@@ -541,9 +547,7 @@ private struct StotraCalendar: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if chanting {
-                        Toggle("Continue through Section 20", isOn: $session.continueChant)
-                    }
+
                     ForEach(session.course) { entry in
                         VStack(alignment: .leading, spacing: 10) {
                             Text(entry.heading)
@@ -1379,17 +1383,14 @@ private struct PlaybackControls: View {
                     Image(systemName: session.isPlaying ? "pause.fill" : "play.fill")
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(Palette.buttonText)
-                        .frame(width: session.page == .learn ? 56 : 62, height: session.page == .learn ? 56 : 62)
+                        .frame(width: session.page == .learn ? 56 : 50, height: session.page == .learn ? 56 : 50)
                         .background(Palette.button, in: Circle())
                 }
                 .accessibilityLabel(session.isPlaying ? "Pause" : "Play")
                 if session.page == .chant {
-                    Button { session.setChantLoop(!session.chantLoop) } label: {
-                        Image(systemName: "repeat").font(.title2)
-                            .frame(width: 44, height: 44)
-                            .background(session.chantLoop ? Palette.soft : Color.clear, in: RoundedRectangle(cornerRadius: 10))
-                    }.accessibilityLabel(session.chantLoop ? "Turn off repeat" : "Repeat selection")
-                        .accessibilityAddTraits(session.chantLoop ? .isSelected : [])
+                    Color.clear
+                        .frame(width: 44, height: 44)
+                        .accessibilityHidden(true)
                 } else {
                     Menu {
                         ForEach([1, 3, 5, 10], id: \.self) { count in
@@ -1418,12 +1419,32 @@ private struct PlaybackControls: View {
     }
 }
 
+
+private struct ChantStartFrame: Equatable, Sendable {
+    let revision: Int
+    let rect: CGRect
+}
+
+private struct ChantStartFrameKey: PreferenceKey {
+    static let defaultValue: ChantStartFrame? = nil
+
+    static func reduce(
+        value: inout ChantStartFrame?,
+        nextValue: () -> ChantStartFrame?
+    ) {
+        if let next = nextValue() { value = next }
+    }
+}
+
 @MainActor
 private struct ChantScreen: View {
     @ObservedObject var session: LearningSession
     let importAudio: () -> Void
     let showWordIDs: Bool
     @State private var showStart = false
+    @State private var queuedStart: (entry: CourseSection, number: Int?)?
+    @State private var pendingStartRevision: Int?
+    @State private var visibleStartRevision: Int?
     @State private var chantVerseWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .title2) private var chantVerseFont: CGFloat = 22
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -1435,77 +1456,111 @@ private struct ChantScreen: View {
             StotraHeading(title: session.stotraTitle)
             if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
             Button {
+                pendingStartRevision = nil
+                visibleStartRevision = nil
+                queuedStart = nil
                 session.pause()
                 showStart = true
             } label: {
                 HStack(spacing: 10) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("Start at").font(.caption.weight(.medium))
-                        Text(session.chantStartLabel).font(.headline)
-                        Text(session.sectionTitle).font(.caption)
-                        if session.continueChant { Text("Through Section 20").font(.caption) }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Start at: \(chantStartDisplay)")
+                            .font(.subheadline.weight(.semibold))
+                        Text(chantSectionCaption)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
-                    Image(systemName: "square.grid.3x3").font(.title2.weight(.medium))
+                    Image(systemName: "square.grid.3x3").font(.title3.weight(.medium))
                 }
                 .foregroundStyle(Palette.accent)
-                .padding(12).frame(minHeight: 44)
+                .padding(.horizontal, 12).padding(.vertical, 5).frame(minHeight: 44)
                 .background(Palette.soft, in: RoundedRectangle(cornerRadius: 13))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Choose starting point, current \(session.chantStartLabel)")
 
-            Text("Tap a passage to start there.")
-                .font(.caption).foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
 
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 15) {
-                        ForEach(session.chantItems) { item in
-                            selectableItem(item).id(item.id)
+            GeometryReader { viewport in
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 6) {
+                            ForEach(session.chantItems) { item in
+                                selectableItem(item)
+                                    .background {
+                                        if let revision = pendingStartRevision,
+                                           item.id == session.chantStartItemID {
+                                            GeometryReader { geometry in
+                                                Color.clear.preference(
+                                                    key: ChantStartFrameKey.self,
+                                                    value: ChantStartFrame(
+                                                        revision: revision,
+                                                        rect: geometry.frame(
+                                                            in: .named("chantViewport")
+                                                        )
+                                                    )
+                                                )
+                                            }
+                                        }
+                                    }
+                                    .id(item.id)
+                            }
                         }
-                    }
-                    .background {
-                        GeometryReader { geometry in
-                            Color.clear.preference(key: VerseWidthKey.self, value: geometry.size.width)
+                        .background {
+                            GeometryReader { geometry in
+                                Color.clear.preference(key: VerseWidthKey.self, value: geometry.size.width)
+                            }
                         }
+                        .onPreferenceChange(VerseWidthKey.self) { width in
+                            if width > 0, abs(chantVerseWidth - width) > 0.5 { chantVerseWidth = width }
+                        }
+                        .padding(.horizontal, 6).padding(.vertical, 10)
                     }
-                    .onPreferenceChange(VerseWidthKey.self) { width in
-                        if width > 0, abs(chantVerseWidth - width) > 0.5 { chantVerseWidth = width }
+                    .coordinateSpace(name: "chantViewport")
+                    .onPreferenceChange(ChantStartFrameKey.self) { frame in
+                        confirmStartVisibility(frame, height: viewport.size.height)
                     }
-                    .padding(14)
-                }
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: 18))
-                .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Palette.outline, lineWidth: 1.1) }
-                .onAppear {
-                    if let id = session.chantStartItemID { proxy.scrollTo(id, anchor: .top) }
-                }
-                .onChange(of: session.page) { _, page in
-                    if page == .chant, let id = session.chantStartItemID {
-                        proxy.scrollTo(id, anchor: .top)
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                    .background(Palette.card, in: RoundedRectangle(cornerRadius: 18))
+                    .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Palette.outline, lineWidth: 1.1) }
+                    .onAppear {
+                        if let id = session.chantStartItemID { proxy.scrollTo(id, anchor: .top) }
                     }
-                }
-                .onChange(of: session.chantStartRevision) { _, _ in
-                    if session.page == .chant, let id = session.chantStartItemID {
-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                    .onChange(of: session.page) { _, page in
+                        if page == .chant, let id = session.chantStartItemID {
                             proxy.scrollTo(id, anchor: .top)
                         }
                     }
-                }
-                .onChange(of: session.activeItemID) { _, new in
-                    if session.page == .chant, let id = new {
-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
-                            proxy.scrollTo(id, anchor: .top)
+                    .onChange(of: session.chantStartRevision) { _, revision in
+                        if session.page == .chant, let id = session.chantStartItemID {
+                            if pendingStartRevision == revision {
+                                proxy.scrollTo(id, anchor: .top)
+                            } else {
+                                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                                    proxy.scrollTo(id, anchor: .top)
+                                }
+                            }
+                        }
+                    }
+                    .onChange(of: session.activeItemID) { _, new in
+                        if session.page == .chant, let id = new {
+                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                                proxy.scrollTo(id, anchor: .top)
+                            }
                         }
                     }
                 }
             }
-            if session.hasAudio { PlaybackControls(session: session, action: session.toggleChantPlayback) }
+            if session.hasAudio { PlaybackControls(session: session) {
+                pendingStartRevision = nil
+                visibleStartRevision = nil
+                session.toggleChantPlayback()
+            } }
             else { AudioImportNotice(action: importAudio) }
         }
         .padding(16).padding(.bottom, 14).frame(maxWidth: 740).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .sheet(isPresented: $showStart) { startSheet }
+        .sheet(isPresented: $showStart, onDismiss: finishStartSelection) { startSheet }
     }
 
     @ViewBuilder
@@ -1531,10 +1586,12 @@ private struct ChantScreen: View {
     }
 
     private func chantItem(_ item: LearningSection.Item) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: 4) {
             if let number = session.section?.key(for: item) {
                 HStack {
-                    Text(item.isSloka ? "శ్లోకం \(number)" : session.label(number)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                    Text(item.isSloka ? "శ్లోకం \(number)" : session.label(number))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Palette.accent)
                     Spacer()
                     if number == session.chantStartNumber {
                         Label("Start", systemImage: "play.circle")
@@ -1543,20 +1600,36 @@ private struct ChantScreen: View {
                 }
             }
             if item.usesBookLines {
-                let size = fittedBookFont(lines: item.displayLines, base: dynamicTypeSize.isAccessibilitySize ? chantVerseFont : 32, width: chantVerseWidth,
-                                          allowShrink: !dynamicTypeSize.isAccessibilitySize)
-                ForEach(Array(item.displayLines.enumerated()), id: \.offset) { entry in
-                    WordFlowLayout(spacing: 3) {
-                        ForEach(BookWord.words(in: entry.element)) { word in
-                            labeledBookWord(word, size: size, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil)
-                                .foregroundStyle(Palette.accent)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.horizontal, 2).padding(.vertical, 5)
-                                .background(session.isPlaying && !session.isLearnerTurn &&
-                                            session.activeSegmentIndex == word.segmentIndex ? Palette.soft : Color.clear,
-                                            in: RoundedRectangle(cornerRadius: 6))
-                        }
+                if showWordIDs || dynamicTypeSize.isAccessibilitySize {
+                    chantBookRows(
+                        item.displayLines,
+                        size: dynamicTypeSize.isAccessibilitySize
+                            ? chantVerseFont : 22,
+                        wrap: true
+                    )
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        chantBookRows(item.displayLines, size: 34, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 30, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 27, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 25, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 23, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 21, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 19, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 18, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 17, wrap: false)
+                            .fixedSize(horizontal: true, vertical: false)
+                        chantBookRows(item.displayLines, size: 17, wrap: true)
                     }
+                    .frame(maxWidth: .infinity)
                 }
             } else {
                 ForEach(item.phrases) { phrase in
@@ -1575,7 +1648,9 @@ private struct ChantScreen: View {
                                 .font(session.isPassage ? .title2 : .body)
                         }
                     }
-                    .foregroundStyle(session.isPassage ? Palette.accent : .secondary)
+                    .foregroundStyle(isSpeakerLine(phrase.text ?? "")
+                        ? Palette.speaker
+                        : (session.isPassage ? Palette.accent : .secondary))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(5)
                     .background(session.isPlaying && !session.isLearnerTurn &&
@@ -1585,16 +1660,152 @@ private struct ChantScreen: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.bottom, 7)
-        .overlay(alignment: .bottom) { Divider() }
+        .padding(.top, 6)
+        .padding(.bottom, 6)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(Palette.outline.opacity(0.65))
+                .frame(height: 0.8)
+        }
+    }
+
+    private func isSpeakerLine(_ text: String) -> Bool {
+        let trim = CharacterSet.whitespacesAndNewlines
+            .union(.punctuationCharacters)
+            .union(CharacterSet(charactersIn: "।॥"))
+        return text.trimmingCharacters(in: trim)
+            .hasSuffix("ఉవాచ")
+    }
+
+    private func chantBookRows(
+        _ lines: [[LearningSection.Phrase]],
+        size: CGFloat,
+        wrap: Bool
+    ) -> some View {
+        VStack(spacing: 5) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { entry in
+                let words = BookWord.words(in: entry.element)
+                let heading = isSpeakerLine(
+                    entry.element.compactMap(\.text).joined(separator: " ")
+                )
+
+                Group {
+                    if wrap {
+                        WordFlowLayout(spacing: 2) {
+                            chantBookWords(
+                                words, size: size,
+                                heading: heading, wrap: true
+                            )
+                        }
+                    } else {
+                        HStack(spacing: 2) {
+                            chantBookWords(
+                                words, size: size,
+                                heading: heading, wrap: false
+                            )
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func chantBookWords(
+        _ words: [BookWord],
+        size: CGFloat,
+        heading: Bool,
+        wrap: Bool
+    ) -> some View {
+        ForEach(words) { word in
+            labeledBookWord(
+                word,
+                size: size,
+                reviewID: showWordIDs
+                    ? word.reviewID(in: session.catalogue) : nil
+            )
+            .foregroundStyle(heading ? Palette.speaker : Palette.accent)
+            .fixedSize(horizontal: !wrap, vertical: true)
+            .padding(.horizontal, 1)
+            .padding(.vertical, 2)
+            .background(
+                session.isPlaying && !session.isLearnerTurn &&
+                session.activeSegmentIndex == word.segmentIndex
+                    ? Palette.soft : Color.clear,
+                in: RoundedRectangle(cornerRadius: 6)
+            )
+        }
+    }
+
+    private var chantStartDisplay: String {
+        if session.chantStartNumber == nil,
+           let first = session.chantItems.first,
+           let number = session.section?.key(for: first) {
+            return session.label(number)
+        }
+        return session.chantStartLabel
+    }
+
+    private var chantSectionCaption: String {
+        let title = session.sectionTitle.replacingOccurrences(
+            of: #"^Section\s+\d+\s*[·:–-]\s*"#,
+            with: "",
+            options: .regularExpression
+        )
+        return title
     }
 
     private func startSheetChoice(_ entry: CourseSection, _ number: Int?) {
+        queuedStart = (entry, number)
         showStart = false
-        if session.current?.id != entry.id {
-            session.chooseSection(entry, page: .chant)
+    }
+
+    private func finishStartSelection() {
+        guard let selection = queuedStart else { return }
+        queuedStart = nil
+        guard session.page == .chant else { return }
+
+        if session.current?.id != selection.entry.id {
+            session.chooseSection(selection.entry, page: .chant)
         }
-        session.startChant(from: number)
+
+        session.startChant(from: selection.number, autoplay: false)
+        visibleStartRevision = nil
+        pendingStartRevision = session.hasAudio
+            ? session.chantStartRevision : nil
+    }
+
+    private func confirmStartVisibility(_ frame: ChantStartFrame?, height: CGFloat) {
+        guard let frame,
+              pendingStartRevision == frame.revision,
+              session.chantStartRevision == frame.revision,
+              frame.rect.minY >= -1,
+              frame.rect.minY + min(40, frame.rect.height) <= height,
+              height > 0 else {
+            visibleStartRevision = nil
+            return
+        }
+
+        guard visibleStartRevision != frame.revision else { return }
+        visibleStartRevision = frame.revision
+
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 100_000_000)
+
+            guard pendingStartRevision == frame.revision,
+                  visibleStartRevision == frame.revision,
+                  session.chantStartRevision == frame.revision,
+                  session.page == .chant,
+                  !showStart else { return }
+
+            pendingStartRevision = nil
+            visibleStartRevision = nil
+
+            if session.hasAudio && !session.isPlaying {
+                session.toggleChantPlayback()
+            }
+        }
     }
 
     private var startSheet: some View {

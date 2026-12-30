@@ -46,7 +46,7 @@ final class LearningSession: ObservableObject {
     private var beforeAutoAdvance: CourseSection?
     private var chantStarts: [String: Int] = [:]
     private var chantOrigin: (id: String, number: Int?)?
-    @Published var continueChant = false
+    let continueChant = true
     @Published private(set) var selectedSlokaNumber = 1
     @Published private(set) var positionMs = 0
     @Published private(set) var isPlaying = false
@@ -288,8 +288,11 @@ final class LearningSession: ObservableObject {
             recordPractisedChant()
         }
         if page == .learn {
-            if let previous = beforeAutoAdvance {
-                beforeAutoAdvance = nil
+            let saved = defaults.string(forKey: sectionKey)
+            let previous = course.first(where: { $0.id == saved })
+                ?? beforeAutoAdvance
+            beforeAutoAdvance = nil
+            if let previous, current?.id != previous.id {
                 load(previous)
             }
             if let current { defaults.set(current.id, forKey: sectionKey) }
@@ -359,7 +362,7 @@ final class LearningSession: ObservableObject {
     }
     /// Select a start position and begin uninterrupted playback to the end.
     /// The currently loaded teacher recording and Learn bookmark are untouched.
-    func startChant(from number: Int?) {
+    func startChant(from number: Int?, autoplay: Bool = true) {
         guard page == .chant, let current,
               number == nil || current.text.lesson(number ?? -1) != nil else { return }
         resetPlayback()
@@ -368,7 +371,7 @@ final class LearningSession: ObservableObject {
         chantStartNumber = number
         chantStartRevision += 1
         seek(to: chantClip?.startMs ?? 0)
-        if hasAudio { toggleChantPlayback() }
+        if autoplay && hasAudio { toggleChantPlayback() }
     }
     func setChantLoop(_ enabled: Bool) {
         chantLoop = enabled
@@ -396,7 +399,7 @@ final class LearningSession: ObservableObject {
         if plan != nil { resume(); return }
         if let clip = chantClip, let current {
             chantOrigin = (current.id, chantStartNumber)
-            begin(Plan(clips: [clip], learnerGap: false, looping: chantLoop))
+            begin(Plan(clips: [clip], learnerGap: false, looping: false))
         }
     }
     func restart() {
@@ -479,7 +482,7 @@ final class LearningSession: ObservableObject {
         if clipIndex + 1 < plan.clips.count {
             clipIndex += 1
             startClip()
-        } else if page == .chant && continueChant && (courseIndex + 1 < course.count || plan.looping) {
+        } else if page == .chant && courseIndex + 1 < course.count {
             let next: CourseSection
             let number: Int?
             if courseIndex + 1 < course.count {
@@ -498,7 +501,7 @@ final class LearningSession: ObservableObject {
                 return
             }
             begin(Plan(clips: [clip], learnerGap: false, looping: plan.looping))
-        } else if plan.looping {
+        } else if page != .chant && plan.looping {
             clipIndex = 0
             startClip()
         } else {
