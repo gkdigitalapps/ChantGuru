@@ -99,7 +99,57 @@ final class LearningSession: ObservableObject {
         } catch { report(error) }
     }
 
+    enum LibraryCategory: String, CaseIterable {
+        case stotras = "Stotras"
+        case mantras = "Mantras"
+        case otherPrayers = "Other Prayers"
+    }
+
+    struct LibraryChant: Identifiable {
+        let category: LibraryCategory
+        let id: String
+        let title: String
+        let teluguTitle: String
+        let detail: String
+    }
+
+    private var stotraID: String { "vishnu-sahasranamam" }
+
     var stotraTitle: String { "Vishnu Sahasranamam" }
+
+    @Published private(set) var lastPractisedChantID: String? =
+        UserDefaults.standard.string(
+            forKey: "chantguru.lastPractisedChantID"
+        )
+
+    var libraryChants: [LibraryChant] {
+        let available = [
+            LibraryChant(
+                category: .stotras,
+                id: stotraID,
+                title: stotraTitle,
+                teluguTitle: "విష్ణు సహస్రనామం",
+                detail: "108 main slokas"
+            )
+        ]
+
+        guard let recent = lastPractisedChantID else {
+            return available
+        }
+
+        return available.filter { $0.id == recent }
+             + available.filter { $0.id != recent }
+    }
+
+    private func recordPractisedChant() {
+        guard lastPractisedChantID != stotraID else { return }
+
+        lastPractisedChantID = stotraID
+        defaults.set(
+            stotraID,
+            forKey: "chantguru.lastPractisedChantID"
+        )
+    }
     var sectionTitle: String { current?.heading ?? "" }
     var isPassage: Bool { section?.isPassage == true }
     func label(_ number: Int) -> String { section?.label(number) ?? "" }
@@ -111,10 +161,16 @@ final class LearningSession: ObservableObject {
         if let n = defaults.object(forKey: entry.bookmark) as? Int, entry.text.lesson(n) != nil { return n }
         return entry.text.lessonNumbers.first ?? 1
     }
-    func openStotra() {
+    func openStotra(
+        _ chantID: String? = nil,
+        page destination: Page = .learn
+    ) {
+        guard chantID == nil || chantID == stotraID else { return }
         let saved = defaults.string(forKey: sectionKey)
         guard let entry = course.first(where: { $0.id == saved }) ?? course.first else { return }
-        chooseSection(entry)
+
+        recordPractisedChant()
+        chooseSection(entry, page: destination)
     }
     func chooseSection(_ entry: CourseSection, page destination: Page = .learn) {
         beforeAutoAdvance = nil
@@ -228,6 +284,9 @@ final class LearningSession: ObservableObject {
 
     func didChangePage() {
         resetPlayback()
+        if page != .catalogue, current != nil {
+            recordPractisedChant()
+        }
         if page == .learn {
             if let previous = beforeAutoAdvance {
                 beforeAutoAdvance = nil

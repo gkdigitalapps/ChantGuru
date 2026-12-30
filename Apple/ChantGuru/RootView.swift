@@ -51,7 +51,7 @@ struct RootView: View {
                     screen(page)
                         .toolbar(.hidden, for: .navigationBar)
                 }
-                .tabItem { Label(page.rawValue, systemImage: page.icon) }
+                .tabItem { Label(page == .catalogue ? "Library" : page.rawValue, systemImage: page.icon) }
                 .tag(page)
             }
         }
@@ -404,56 +404,113 @@ private struct StotraPortrait: View {
 private struct CatalogueScreen: View {
     @ObservedObject var session: LearningSession
     @Binding var showWordIDs: Bool
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Brand()
-                Text("Catalogue").font(.title2.bold()).foregroundStyle(Palette.accent)
-                Button { session.openStotra() } label: {
+
+                ForEach(session.libraryChants) { chant in
                     Surface {
-                        HStack(spacing: 12) {
-                            StotraPortrait(size: 52)
-                            Text(session.stotraTitle).font(.headline).foregroundStyle(Palette.accent)
-                            Spacer(minLength: 2)
-                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack(spacing: 12) {
+                                StotraPortrait(size: 46)
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(chant.teluguTitle)
+                                        .font(TeluguTypography.font(
+                                            size: 19, bold: true))
+                                        .foregroundStyle(Palette.accent)
+
+                                    Text(chant.title)
+                                        .font(.headline)
+                                        .foregroundStyle(Palette.accent)
+
+                                    Text(chant.detail)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .fixedSize(horizontal: false, vertical: true)
+
+                                Spacer(minLength: 0)
+                            }
+
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 10) {
+                                    learnButton(chant.id)
+                                    chantButton(chant.id)
+                                }
+
+                                VStack(spacing: 10) {
+                                    learnButton(chant.id)
+                                    chantButton(chant.id)
+                                }
+                            }
                         }
                     }
                 }
-                .buttonStyle(.plain)
-                Surface {
-                    HStack(spacing: 12) {
-                        Image(systemName: "book")
-                            .frame(width: 44, height: 44)
-                            .foregroundStyle(.secondary)
-                            .background(Palette.soft.opacity(0.5), in: Circle())
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Lalita Sahasranamam").font(.headline).foregroundStyle(.secondary)
-                            Text("Not yet available").font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 2)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
+
                 #if DEBUG
                 Surface {
                     VStack(alignment: .leading, spacing: 7) {
                         Toggle("Developer review", isOn: $showWordIDs)
-                            .font(.headline).tint(Palette.accent)
+                            .font(.headline)
+                            .tint(Palette.accent)
+
                         Text("Show stable word IDs in Learn and Chant Along.")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                 }
                 #endif
-            }.padding(16).frame(maxWidth: 680).frame(maxWidth: .infinity)
+            }
+            .padding(16)
+            .frame(maxWidth: 680)
+            .frame(maxWidth: .infinity)
         }
+    }
+
+    private func learnButton(_ id: String) -> some View {
+        PrimaryAction(title: "Learn", icon: "book") {
+            session.openStotra(id, page: .learn)
+        }
+    }
+
+    private func chantButton(_ id: String) -> some View {
+        Button {
+            session.openStotra(id, page: .chant)
+        } label: {
+            Label("Chant Along", systemImage: "headphones")
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: true, vertical: false)
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(Palette.accent)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 13)
+                        .strokeBorder(Palette.outline, lineWidth: 1.1)
+                }
+        }
+        .buttonStyle(.plain)
     }
 }
 
 private struct StotraHeading: View {
     let title: String
+    var isLibrary = false
     var body: some View {
         HStack(spacing: 8) {
-            StotraPortrait(size: 46)
+            Group {
+                if isLibrary {
+                    Image(systemName: "books.vertical")
+                        .font(.system(size: 23))
+                        .foregroundStyle(Palette.accent)
+                        .frame(width: 46, height: 46)
+                } else {
+                    StotraPortrait(size: 46)
+                }
+            }
+            .accessibilityHidden(true)
             Text(title)
                 .font(.headline.weight(.semibold))
                 .foregroundStyle(Palette.accent)
@@ -621,7 +678,7 @@ private struct LearnScreen: View {
                     compactPlayback
                     compactControls.padding(.top, 5)
                 }
-                .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 38)
+                .padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 38)
                 .frame(maxWidth: 670).frame(maxWidth: .infinity)
             }
         }
@@ -630,8 +687,10 @@ private struct LearnScreen: View {
 
     private var compactHeader: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Brand()
-            StotraHeading(title: session.stotraTitle)
+            VStack(spacing: 12) {
+                Brand()
+                StotraHeading(title: session.stotraTitle)
+            }
             navigation
             if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
         }
