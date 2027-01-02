@@ -29,6 +29,10 @@
           {
             "text": "అనుష్టుప్ ఛందః",
             "segmentIndex": 2
+          },
+          {
+            "text": "శ్రీమహావిష్ణుః పరమాత్మా",
+            "segmentIndex": 3
           }
         ]
       },
@@ -39,21 +43,9 @@
         "learningOrder": 2,
         "phrases": [
           {
-            "text": "శ్రీమహావిష్ణుః పరమాత్మా",
-            "segmentIndex": 3
-          },
-          {
             "text": "శ్రీమన్నారాయణో దేవతా",
             "segmentIndex": 4
-          }
-        ]
-      },
-      {
-        "id": "s02-item-03",
-        "kind": "passage",
-        "printedVerseNumber": null,
-        "learningOrder": 3,
-        "phrases": [
+          },
           {
             "text": "అమృతాంశూద్భవో భానురితి బీజమ్",
             "segmentIndex": 5
@@ -65,10 +57,26 @@
           {
             "text": "ఉద్భవః క్షోభణో దేవ ఇతి పరమో మంత్రః",
             "segmentIndex": 7
-          },
+          }
+        ]
+      },
+      {
+        "id": "s02-item-03",
+        "kind": "passage",
+        "printedVerseNumber": null,
+        "learningOrder": 3,
+        "phrases": [
           {
             "text": "శంఖభృన్నందకీ చక్రీతి కీలకమ్",
             "segmentIndex": 8
+          },
+          {
+            "text": "శార్ఙ్గధన్వా గదాధర ఇత్యస్త్రమ్",
+            "segmentIndex": 9
+          },
+          {
+            "text": "రథాంగపాణిరక్షోభ్య ఇతి నేత్రమ్",
+            "segmentIndex": 10
           }
         ]
       },
@@ -79,16 +87,16 @@
         "learningOrder": 4,
         "phrases": [
           {
-            "text": "శార్ఙ్గధన్వా గదాధర ఇత్యస్త్రమ్",
-            "segmentIndex": 9
-          },
-          {
-            "text": "రథాంగపాణిరక్షోభ్య ఇతి నేత్రమ్",
-            "segmentIndex": 10
-          },
-          {
             "text": "త్రిసామా సామగః సామేతి కవచమ్",
             "segmentIndex": 11
+          },
+          {
+            "text": "ఆనందం పరబ్రహ్మేతి యోనిః",
+            "segmentIndex": 12
+          },
+          {
+            "text": "ఋతుస్సుదర్శనః కాల ఇతి దిగ్బంధః",
+            "segmentIndex": 13
           }
         ]
       },
@@ -99,25 +107,9 @@
         "learningOrder": 5,
         "phrases": [
           {
-            "text": "ఆనందం పరబ్రహ్మేతి యోనిః",
-            "segmentIndex": 12
-          },
-          {
-            "text": "ఋతుస్సుదర్శనః కాల ఇతి దిగ్బంధః",
-            "segmentIndex": 13
-          },
-          {
             "text": "శ్రీవిశ్వరూప ఇతి ధ్యానమ్",
             "segmentIndex": 14
-          }
-        ]
-      },
-      {
-        "id": "s02-item-06",
-        "kind": "passage",
-        "printedVerseNumber": null,
-        "learningOrder": 6,
-        "phrases": [
+          },
           {
             "text": "శ్రీ మహావిష్ణు ప్రీత్యర్థే",
             "segmentIndex": 15
@@ -160,15 +152,7 @@
           {
             "text": "ధ్యానమ్",
             "segmentIndex": 0
-          }
-        ]
-      },
-      {
-        "id": "s03-item-02",
-        "kind": "passage",
-        "printedVerseNumber": null,
-        "learningOrder": 2,
-        "phrases": [
+          },
           {
             "text": "క్షీరోదన్వత్ప్రదేశే",
             "segmentIndex": 1
@@ -211,7 +195,7 @@
         "id": "s03-item-03",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 3,
+        "learningOrder": 2,
         "phrases": [
           {
             "text": "పాదౌ యస్య నాభిః",
@@ -259,20 +243,12 @@
         "id": "s03-item-04",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 4,
+        "learningOrder": 3,
         "phrases": [
           {
             "text": "ఓం నమో భగవతే వాసుదేవాయ",
             "segmentIndex": 20
-          }
-        ]
-      },
-      {
-        "id": "s03-item-05",
-        "kind": "passage",
-        "printedVerseNumber": null,
-        "learningOrder": 5,
-        "phrases": [
+          },
           {
             "text": "శాంతాకారం భుజగశయనం",
             "segmentIndex": 21
@@ -311,7 +287,7 @@
         "id": "s03-item-06",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 6,
+        "learningOrder": 4,
         "phrases": [
           {
             "text": "మేఘశ్యామం పీతకౌశేయవాసం",
@@ -335,7 +311,7 @@
         "id": "s03-item-07",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 7,
+        "learningOrder": 5,
         "phrases": [
           {
             "text": "నమః సమస్తభూతానామ్",
@@ -359,7 +335,7 @@
         "id": "s03-item-08",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 8,
+        "learningOrder": 6,
         "phrases": [
           {
             "text": "సశంఖచక్రం సకిరీటకుండలం",
@@ -383,7 +359,7 @@
         "id": "s03-item-09",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 9,
+        "learningOrder": 7,
         "phrases": [
           {
             "text": "ఛాయాయాం పారిజాతస్య",
@@ -407,7 +383,7 @@
         "id": "s03-item-10",
         "kind": "passage",
         "printedVerseNumber": null,
-        "learningOrder": 10,
+        "learningOrder": 8,
         "phrases": [
           {
             "text": "చంద్రాననం చతుర్బాహుం",
@@ -451,23 +427,15 @@
     "reviewSHA256": "a6931b6d7ff61c36e39b92708b41bab2489562bed9c314887fa308ca9a3616c9",
     "items": [
       {
-        "id": "s04-item-01",
-        "kind": "invocation",
-        "printedVerseNumber": null,
+        "id": "s04-item-02",
+        "kind": "sloka",
+        "printedVerseNumber": 1,
         "learningOrder": 1,
         "phrases": [
           {
             "text": "ఓం",
             "segmentIndex": 0
-          }
-        ]
-      },
-      {
-        "id": "s04-item-02",
-        "kind": "sloka",
-        "printedVerseNumber": 1,
-        "learningOrder": 2,
-        "phrases": [
+          },
           {
             "text": "విశ్వం విష్ణుర్వషట్కారో",
             "segmentIndex": 1
@@ -490,7 +458,7 @@
         "id": "s04-item-03",
         "kind": "sloka",
         "printedVerseNumber": 2,
-        "learningOrder": 3,
+        "learningOrder": 2,
         "phrases": [
           {
             "text": "పూతాత్మా పరమాత్మా చ",
@@ -514,7 +482,7 @@
         "id": "s04-item-04",
         "kind": "sloka",
         "printedVerseNumber": 3,
-        "learningOrder": 4,
+        "learningOrder": 3,
         "phrases": [
           {
             "text": "యోగో యోగవిదాం నేతా",

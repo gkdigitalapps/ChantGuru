@@ -193,6 +193,14 @@ private struct Brand: View {
     }
 }
 
+private func isReadingHeading(_ text: String) -> Bool {
+    let trim = CharacterSet.whitespacesAndNewlines
+        .union(.punctuationCharacters)
+        .union(CharacterSet(charactersIn: "।॥"))
+    let clean = text.trimmingCharacters(in: trim)
+    return clean == "ధ్యానమ్" || clean.hasSuffix("వాచ")
+}
+
 /// Use the native Telugu font where available, and the system's fallback
 /// otherwise. Use the same underlying font for fitting and display.
 private enum TeluguTypography {
@@ -728,7 +736,7 @@ private struct LearnScreen: View {
                 StotraHeading(title: session.stotraTitle)
             }
             navigation
-            if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
+            if showWordIDs { LearnReviewHeading(session: session) }
         }
     }
 
@@ -756,7 +764,7 @@ private struct LearnScreen: View {
                 .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Palette.outline, lineWidth: 1.1) }
                 VStack(alignment: .leading, spacing: 12) {
                     navigation
-                    if showWordIDs { ReviewModeHeading(section: session.current?.number ?? "") }
+                    if showWordIDs { LearnReviewHeading(session: session) }
                     scrollReading.frame(maxHeight: .infinity)
                     playback
                     DevelopmentNote()
@@ -785,18 +793,20 @@ private struct LearnScreen: View {
                 .onChange(of: session.activeSegmentIndex) { _, index in
                     guard session.page == .learn, session.selectedWord == nil, let index else { return }
                     if let phrase = session.selectedSloka?.phrases.first(where: { $0.segmentIndex == index }),
-                       let word = BookWord.words(in: [phrase]).last {
+                       let word = BookWord.visualRows(in: [phrase]).last?.last {
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                            proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex))
+                            proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex,
+                                                            fragmentIndex: word.fragmentIndex))
                         }
                     }
                 }
                 .onChange(of: session.selectedWord?.segmentIndex) { _, index in
                     guard let index,
                           let phrase = session.selectedSloka?.phrases.first(where: { $0.segmentIndex == index }),
-                          let word = BookWord.words(in: [phrase]).last else { return }
+                          let word = BookWord.visualRows(in: [phrase]).last?.last else { return }
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex))
+                        proxy.scrollTo(WordScrollAnchor(segmentIndex: index, wordIndex: word.wordIndex,
+                                                            fragmentIndex: word.fragmentIndex))
                     }
                 }
             }
@@ -808,39 +818,34 @@ private struct LearnScreen: View {
             if let sloka = session.selectedSloka {
                 Surface(horizontalPadding: 10, verticalPadding: 8) {
                     VStack(spacing: 2) {
-                        VStack(spacing: 3) {
-                            let size = fittedVerseFont(for: sloka)
-                            ForEach(Array(sloka.displayLines.enumerated()), id: \.offset) { entry in
+                        let rowHeight = compactRowHeight(for: sloka)
+                        VStack(spacing: rowHeight < 44 ? 2 : 3) {
+                            let bodySize = fittedLessonFont(for: sloka, rowHeight: rowHeight)
+                            ForEach(Array(sloka.learnDisplayLines.enumerated()), id: \.offset) { entry in
                                 let line = entry.element
-                                if !sloka.usesBookLines, let phrase = line.first {
-                                    HStack(alignment: .center, spacing: 3) {
-                                        if session.current?.number != "01" && session.hasAudio {
-                                            Button { session.playPhrase(phrase) } label: {
-                                                Image(systemName: "play.circle").font(.title3)
-                                                    .foregroundStyle(Palette.accent).frame(width: 44, height: 44)
-                                            }.buttonStyle(.plain)
-                                            .accessibilityLabel("Play phrase " + String(phrase.segmentIndex + 1))
-                                        }
-                                        if phrase.text == nil {
-                                            VStack(spacing: 6) {
-                                                Text("Opening invocation")
-                                                    .font(.headline).foregroundStyle(Palette.accent)
-                                                Text("Text pending")
-                                                    .font(.subheadline).foregroundStyle(.secondary)
-                                                if showWordIDs, let catalogue = session.catalogue,
-                                                   catalogue.segments.indices.contains(phrase.segmentIndex) {
-                                                    Text(catalogue.segments[phrase.segmentIndex].segmentId.uppercased())
-                                                        .font(.caption.monospaced())
-                                                        .foregroundStyle(.secondary)
-                                                }
+                                let size = fittedVerseFont(for: line, bodySize: bodySize, compact: rowHeight < 44)
+                                if line.count == 1, let phrase = line.first, phrase.text == nil {
+                                    Button { session.playPhrase(phrase) } label: {
+                                        VStack(spacing: 6) {
+                                            Text("Opening invocation")
+                                                .font(.headline).foregroundStyle(Palette.accent)
+                                            Text("Text pending")
+                                                .font(.subheadline).foregroundStyle(.secondary)
+                                            if showWordIDs, let catalogue = session.catalogue,
+                                               catalogue.segments.indices.contains(phrase.segmentIndex) {
+                                                Text(catalogue.segments[phrase.segmentIndex].segmentId.uppercased())
+                                                    .font(.caption.monospaced())
+                                                    .foregroundStyle(.secondary)
                                             }
-                                            .frame(maxWidth: .infinity)
-                                        } else {
-                                            bookLine(line, fontSize: size)
                                         }
+                                        .frame(maxWidth: .infinity, minHeight: 44)
                                     }
+                                    .buttonStyle(.plain)
+                                    .disabled(!session.hasAudio)
+                                    .accessibilityHint("Plays the opening audio")
+                                    .id(WordScrollAnchor(segmentIndex: phrase.segmentIndex, wordIndex: 0))
                                 } else {
-                                    bookLine(line, fontSize: size)
+                                    bookLine(line, fontSize: size, rowHeight: rowHeight)
                                 }
                             }
                         }
@@ -868,20 +873,54 @@ private struct LearnScreen: View {
         }
     }
 
-    // Fit the longest printed line. Do not shrink accessibility-sized text;
-    // longer lines wrap by word without changing the logical verse lines.
-    private func fittedVerseFont(for sloka: LearningSection.Item) -> CGFloat {
-        // Maximise book text from the available width, without a manual size selector.
-        let base: CGFloat = dynamicTypeSize.isAccessibilitySize ? accessibleVerseFont :
-            (horizontalSizeClass == .regular ? 44 : 36)
-        let control: CGFloat = !sloka.usesBookLines && session.current?.number != "01" && session.hasAudio ? 47 : 0
-        let fitted = fittedBookFont(lines: sloka.displayLines, base: base, width: verseAvailableWidth - control,
-                                    allowShrink: !dynamicTypeSize.isAccessibilitySize)
-        // Prioritise legibility over forcing two physical rows. Keep the two
-        // logical book lines, and wrap each at word boundaries as needed.
-        guard sloka.usesBookLines, !dynamicTypeSize.isAccessibilitySize, verseAvailableWidth > 0 else { return fitted }
-        let readingSize = min(base, max(28, verseAvailableWidth / 12))
-        return max(fitted, readingSize)
+    // Keep the standard 44-point tap row on ordinary lessons and for
+    // accessibility text. Dense passages may use a compact row instead of
+    // hiding the final padas below the playback controls. Scrolling remains.
+    private func compactRowHeight(for sloka: LearningSection.Item) -> CGFloat {
+        guard !dynamicTypeSize.isAccessibilitySize, horizontalSizeClass != .regular else { return 44 }
+        if session.section?.sectionId == "section-03", sloka.phrases.count > 4 { return 32 }
+        if sloka.learnDisplayLines.count >= 6 { return 38 }
+        return 44
+    }
+
+    // Fit the longest printed line; retain a readable fallback with wrapping.
+    private func isIntroLine(_ line: [LearningSection.Phrase]) -> Bool {
+        guard line.count == 1, let text = line.first?.text else { return false }
+        return isReadingHeading(text) || text == "ఓం నమో భగవతే వాసుదేవాయ" || text == "ఓం"
+    }
+
+    private func fittedLessonFont(for sloka: LearningSection.Item, rowHeight: CGFloat) -> CGFloat {
+        if dynamicTypeSize.isAccessibilitySize { return accessibleVerseFont }
+        // Use the calmer, readable phone size from the approved reference.
+        // Keep iPad and accessibility typography, and retain width fitting.
+        let normalBase: CGFloat = horizontalSizeClass == .regular ? 40 : 26
+        let automaticBase: CGFloat = rowHeight <= 32 ? 24 : (rowHeight < 44 ? 26 : normalBase)
+        // Page-specific developer choices are a maximum, not forced clipping.
+        // Width fitting, accessibility sizes and iPad remain available.
+        let base: CGFloat
+        if horizontalSizeClass != .regular, let points = session.effectiveLearnReviewFont(for: sloka) {
+            base = points == 0 ? automaticBase : CGFloat(points)
+        } else {
+            base = automaticBase
+        }
+        let bodyLines = sloka.learnDisplayLines.filter { !isIntroLine($0) }
+        let fitted = fittedBookFont(lines: bodyLines, base: base, width: verseAvailableWidth,
+                                    allowShrink: true, minimumWordWidth: showWordIDs ? 26 : 0)
+        // For an unusually long line, allow a local reduction rather than
+        // forcing every other line in the lesson to be unnecessarily small.
+        let minimumBody: CGFloat = rowHeight < 44 ? 20 : (horizontalSizeClass == .regular ? 30 : 24)
+        return max(fitted, min(base, minimumBody))
+    }
+
+    private func fittedVerseFont(for line: [LearningSection.Phrase], bodySize: CGFloat, compact: Bool) -> CGFloat {
+        if dynamicTypeSize.isAccessibilitySize { return bodySize }
+        let preferred: CGFloat = isIntroLine(line) ? min(bodySize, 25) : bodySize
+        let fitted = fittedBookFont(lines: [line], base: preferred, width: verseAvailableWidth,
+                                    allowShrink: true, minimumWordWidth: showWordIDs ? 26 : 0)
+        // The explicitly split Mantra Viniyoga compound may use the normal
+        // fitter's 17-point floor to keep Asya with the first half on a phone.
+        let minimum: CGFloat = BookWord.visualRows(in: line).count > 1 ? 17 : (compact ? 18 : 20)
+        return max(fitted, min(preferred, minimum))
     }
 
     private var playback: some View {
@@ -1059,20 +1098,7 @@ private struct LearnScreen: View {
         HStack(spacing: 5) {
             navButton("chevron.left", "Previous lesson", disabled: !session.canGoBack) { session.moveSloka(-1) }
             Spacer(minLength: 0)
-            Button {
-                session.pause(); showSlokas = true
-            } label: {
-                VStack(spacing: 2) {
-                    HStack(spacing: 5) {
-                        Text(session.label(session.selectedSlokaNumber)).font(.title3.weight(.semibold))
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                        Image(systemName: "square.grid.3x3").font(.subheadline.weight(.medium))
-                    }
-                    Text("Select sloka").font(.caption2.weight(.medium))
-                }
-                .frame(minHeight: 44)
-                .foregroundStyle(Palette.accent)
-            }.buttonStyle(.plain).accessibilityLabel("Select sloka, " + session.sectionTitle + ", " + session.label(session.selectedSlokaNumber))
+            navigationPicker
             Spacer(minLength: 0)
             navButton("chevron.right", "Next lesson", disabled: !session.canGoForward) { session.moveSloka(1) }
         }
@@ -1080,6 +1106,38 @@ private struct LearnScreen: View {
         .background(Palette.card, in: RoundedRectangle(cornerRadius: 13))
         .overlay { RoundedRectangle(cornerRadius: 13).strokeBorder(Palette.outline, lineWidth: 1.1) }
     }
+    // Keep the picker in its own expression to avoid Swift's type-check
+    // timeout in the containing navigation HStack (CG10.9).
+    private var navigationPicker: some View {
+        Button(action: openLessonPicker) {
+            navigationPickerLabel
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(session.learnNavigationAccessibilityLabel)
+    }
+
+    private func openLessonPicker() {
+        session.pause()
+        showSlokas = true
+    }
+
+    private var navigationPickerLabel: some View {
+        VStack(spacing: 2) {
+            HStack(spacing: 5) {
+                Text(session.learnNavigationTitle)
+                    .font(.title3.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Image(systemName: "square.grid.3x3")
+                    .font(.subheadline.weight(.medium))
+            }
+            Text(session.learnNavigationSubtitle)
+                .font(.caption2.weight(.medium))
+        }
+        .frame(minHeight: 44)
+        .foregroundStyle(Palette.accent)
+    }
+
     private func navButton(_ icon: String, _ label: String, disabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon).font(.title3.weight(.medium))
@@ -1104,12 +1162,12 @@ private struct LearnScreen: View {
                 }
             }
             .background(Palette.paper)
-            .navigationTitle("Select sloka").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(session.learnSelectionTitle).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { showSlokas = false } } }
         }
     }
 
-    private func bookWord(_ word: BookWord, fontSize: CGFloat) -> some View {
+    private func bookWord(_ word: BookWord, fontSize: CGFloat, rowHeight: CGFloat) -> some View {
         // Manual pada selection owns the highlight, even after one-shot
         // playback ends. Never show an unrelated transport highlight while
         // a word is selected. The containing pada remains the audio unit.
@@ -1120,17 +1178,19 @@ private struct LearnScreen: View {
         // The audio unit is the complete pada. Every word in it gets one
         // identical, simultaneous highlight; the tapped ID is only for review.
         let fill: Color = selected ? Palette.selection : (speaking ? Palette.soft : Color.clear)
-        let speakerHeading = session.selectedSloka?.phrases.first(where: {
+        let headingText = session.selectedSloka?.phrases.first(where: {
             $0.segmentIndex == word.segmentIndex
-        })?.text?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("వాచ") == true
+        })?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let speakerHeading = isReadingHeading(headingText ?? "")
         return Button {
             session.selectPracticePhrase(phraseIndex: word.segmentIndex, wordIndex: word.wordIndex)
         } label: {
-            labeledBookWord(word, size: fontSize, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil)
+            labeledBookWord(word, size: fontSize, reviewID: showWordIDs ? word.reviewID(in: session.catalogue) : nil,
+                            minimumReviewWidth: 26)
                 .foregroundStyle(speakerHeading ? Palette.speaker : Palette.accent)
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 2).padding(.vertical, 1).frame(minHeight: 44)
+                .padding(.horizontal, 2).padding(.vertical, 1).frame(minHeight: rowHeight)
                 .background(fill, in: RoundedRectangle(cornerRadius: 6))
                 .animation(nil, value: selected)
         }.buttonStyle(.plain)
@@ -1138,11 +1198,26 @@ private struct LearnScreen: View {
             .accessibilityHint("Plays the entire highlighted phrase")
     }
 
-    private func bookLine(_ phrases: [LearningSection.Phrase], fontSize: CGFloat) -> some View {
+    @ViewBuilder
+    private func bookLine(_ phrases: [LearningSection.Phrase], fontSize: CGFloat, rowHeight: CGFloat) -> some View {
+        let rows = BookWord.visualRows(in: phrases)
+        if rows.count == 2 {
+            VStack(alignment: .leading, spacing: 1) {
+                bookWordRow(rows[0], fontSize: fontSize, rowHeight: rowHeight)
+                bookWordRow(rows[1], fontSize: fontSize, rowHeight: rowHeight)
+            }
+            .frame(maxWidth: .infinity)
+        } else {
+            bookWordRow(rows[0], fontSize: fontSize, rowHeight: rowHeight)
+        }
+    }
+
+    private func bookWordRow(_ words: [BookWord], fontSize: CGFloat, rowHeight: CGFloat) -> some View {
         WordFlowLayout(spacing: 3, rowSpacing: 1) {
-            ForEach(BookWord.words(in: phrases)) { word in
-                bookWord(word, fontSize: fontSize)
-                    .id(WordScrollAnchor(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex))
+            ForEach(words) { word in
+                bookWord(word, fontSize: fontSize, rowHeight: rowHeight)
+                    .id(WordScrollAnchor(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex,
+                                         fragmentIndex: word.fragmentIndex))
             }
         }
         .frame(maxWidth: .infinity)
@@ -1161,14 +1236,14 @@ private struct LearnScreen: View {
                 let reviewID = showWordIDs && word.wordIndex >= 0 ?
                     selectedReviewID(segmentIndex: word.segmentIndex, wordIndex: word.wordIndex) : nil
                 Button { session.clearPractice() } label: {
-                    Label(reviewID ?? "Full sloka", systemImage: "xmark.circle.fill")
+                    Label(reviewID ?? session.modeTitle(.whole), systemImage: "xmark.circle.fill")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(Palette.accent)
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Clear pada selection")
-                .accessibilityHint("Returns to the sloka")
+                .accessibilityHint("Returns to the complete lesson")
             }
             Spacer(minLength: 0)
             if session.repeatCount > 1 {
@@ -1194,6 +1269,7 @@ private struct VerseWidthKey: PreferenceKey {
 private struct WordScrollAnchor: Hashable {
     let segmentIndex: Int
     let wordIndex: Int
+    var fragmentIndex: Int = 0
 }
 
 /// One visual word keeps its original pada and local word index.
@@ -1202,13 +1278,37 @@ private struct BookWord: Identifiable {
     let segmentIndex: Int
     let wordIndex: Int
     let hasSourceText: Bool
-    var id: String { "\(segmentIndex)-\(wordIndex)" }
+    // Visual fragments retain the same source word and audio identity,
+    // but need distinct SwiftUI identities and scroll anchors.
+    var fragmentIndex: Int = 0
+    var id: String {
+        "\(segmentIndex)-\(wordIndex)" + (fragmentIndex == 0 ? "" : "-fragment-\(fragmentIndex)")
+    }
 
     func reviewID(in catalogue: CandidateSection?) -> String? {
         guard hasSourceText, let catalogue,
               catalogue.segments.indices.contains(segmentIndex) else { return nil }
         return catalogue.segments[segmentIndex].segmentId.uppercased()
             + "-W" + String(format: "%02d", wordIndex + 1)
+    }
+
+    // Deliberate printed break within the opening Mantra Viniyoga compound.
+    // This is NOT a new source word, phrase, segment, or timestamp.
+    static func visualRows(in phrases: [LearningSection.Phrase]) -> [[BookWord]] {
+        let source = words(in: phrases)
+        let firstHalf = "శ్రీవిష్ణోర్దివ్యసహస్రనామస్తోత్ర"
+        let secondHalf = "మహామంత్రస్య"
+        guard phrases.count == 1, let phrase = phrases.first,
+              phrase.segmentIndex == 0, source.count == 2,
+              source[0].text == "అస్య",
+              source[1].text == firstHalf + secondHalf else { return [source] }
+        let original = source[1]
+        let first = BookWord(text: firstHalf, segmentIndex: original.segmentIndex,
+                             wordIndex: original.wordIndex, hasSourceText: original.hasSourceText)
+        let continuation = BookWord(text: secondHalf, segmentIndex: original.segmentIndex,
+                                     wordIndex: original.wordIndex, hasSourceText: original.hasSourceText,
+                                     fragmentIndex: 1)
+        return [[source[0], first], [continuation]]
     }
 
     static func words(in phrases: [LearningSection.Phrase]) -> [BookWord] {
@@ -1224,12 +1324,14 @@ private struct BookWord: Identifiable {
 
 /// The caption is purely a review identifier, never a word timestamp.
 @ViewBuilder
-private func labeledBookWord(_ word: BookWord, size: CGFloat, reviewID: String?) -> some View {
+private func labeledBookWord(_ word: BookWord, size: CGFloat, reviewID: String?,
+                             minimumReviewWidth: CGFloat? = nil) -> some View {
     let wordText = Text(word.text).font(TeluguTypography.font(size: size))
     if let reviewID {
         // The word determines its own horizontal size. The review caption
         // uses the reserved space below it rather than expanding the layout.
         wordText
+            .frame(minWidth: minimumReviewWidth)
             .padding(.bottom, 13)
             .overlay(alignment: .bottom) {
                 ViewThatFits(in: .horizontal) {
@@ -1251,6 +1353,70 @@ private func labeledBookWord(_ word: BookWord, size: CGFloat, reviewID: String?)
     }
 }
 
+// The font menu is available only when Developer Review is enabled.
+// Saved choices are also applied in the normal Debug preview without IDs.
+@MainActor
+private struct LearnReviewHeading: View {
+    @ObservedObject var session: LearningSession
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text("Developer review · Section " + (session.current?.number ?? ""))
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+            Spacer(minLength: 4)
+            fontMenu
+        }
+        .foregroundStyle(Palette.accent)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var fontMenu: some View {
+        Menu {
+            Button { session.setLearnReviewFont(nil) } label: {
+                choiceLabel("Recommended default", selected: session.currentLearnReviewFont == nil)
+            }
+            Button { session.setLearnReviewFont(0) } label: {
+                choiceLabel("Automatic", selected: session.currentLearnReviewFont == 0)
+            }
+            ForEach(LearningSession.reviewFontChoices, id: \.self) { size in
+                Button { session.setLearnReviewFont(size) } label: {
+                    choiceLabel("\(size) pt maximum", selected: session.currentLearnReviewFont == size)
+                }
+            }
+            Divider()
+            Button("Copy saved font choices") {
+                UIPasteboard.general.string = session.learnReviewFontReport
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(session.learnReviewFontLabel)
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                Image(systemName: "chevron.down")
+                    .font(.caption2.weight(.medium))
+            }
+            .padding(.horizontal, 8)
+            .frame(minHeight: 28)
+            .background(Palette.soft, in: RoundedRectangle(cornerRadius: 7))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Review font size")
+        .accessibilityValue(session.learnReviewFontLabel)
+        .accessibilityHint("Choose the maximum font size for this page")
+    }
+
+    @ViewBuilder
+    private func choiceLabel(_ title: String, selected: Bool) -> some View {
+        if selected {
+            Label(title, systemImage: "checkmark")
+        } else {
+            Text(title)
+        }
+    }
+}
+
 private struct ReviewModeHeading: View {
     let section: String
     var body: some View {
@@ -1262,17 +1428,29 @@ private struct ReviewModeHeading: View {
 }
 
 private func fittedBookFont(lines: [[LearningSection.Phrase]], base: CGFloat, width: CGFloat,
-                            allowShrink: Bool) -> CGFloat {
+                            allowShrink: Bool, minimumWordWidth: CGFloat = 0,
+                            wordPadding: CGFloat = 4, wordSpacing: CGFloat = 3) -> CGFloat {
     guard allowShrink, width > 0 else { return base }
     let minimum = min(base, 17)
-    let words = lines.map { BookWord.words(in: $0) }
+    let words: [[BookWord]] = lines.flatMap { BookWord.visualRows(in: $0) }
     func fits(_ size: CGFloat) -> Bool {
         let font = TeluguTypography.measurementFont(size: size)
-        let widest = words.map { line -> CGFloat in
-            line.reduce(CGFloat(0)) { sum, word in
-                sum + (word.text as NSString).size(withAttributes: [.font: font]).width + 4
-            } + CGFloat(max(0, line.count - 1)) * 3
-        }.max() ?? 0
+        // Explicit types and simple loops avoid an expensive generic
+        // map/reduce expression in the Swift compiler.
+        let attributes: [NSAttributedString.Key: Any] = [.font: font]
+        var widest: CGFloat = 0
+        for line in words {
+            var lineWidth: CGFloat = 0
+            for word in line {
+                let measured: CGFloat = (word.text as NSString).size(withAttributes: attributes).width
+                let wordWidth: CGFloat = Swift.max(minimumWordWidth, measured)
+                lineWidth += wordWidth
+                lineWidth += wordPadding
+            }
+            let gaps: Int = Swift.max(0, line.count - 1)
+            lineWidth += CGFloat(gaps) * wordSpacing
+            widest = Swift.max(widest, lineWidth)
+        }
         return widest + 5 <= width
     }
     if fits(base) { return base }
@@ -1522,7 +1700,6 @@ private struct ChantScreen: View {
     @State private var queuedStart: (entry: CourseSection, number: Int?)?
     @State private var pendingStartRevision: Int?
     @State private var visibleStartRevision: Int?
-    @State private var chantVerseWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .title2) private var chantVerseFont: CGFloat = 22
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -1564,7 +1741,7 @@ private struct ChantScreen: View {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 6) {
                             ForEach(session.chantItems) { item in
-                                selectableItem(item)
+                                selectableItem(item, verseWidth: max(1, viewport.size.width - 12))
                                     .background {
                                         if let revision = pendingStartRevision,
                                            item.id == session.chantStartItemID {
@@ -1583,14 +1760,6 @@ private struct ChantScreen: View {
                                     }
                                     .id(item.id)
                             }
-                        }
-                        .background {
-                            GeometryReader { geometry in
-                                Color.clear.preference(key: VerseWidthKey.self, value: geometry.size.width)
-                            }
-                        }
-                        .onPreferenceChange(VerseWidthKey.self) { width in
-                            if width > 0, abs(chantVerseWidth - width) > 0.5 { chantVerseWidth = width }
                         }
                         .padding(.horizontal, 6).padding(.vertical, 10)
                     }
@@ -1641,12 +1810,12 @@ private struct ChantScreen: View {
     }
 
     @ViewBuilder
-    private func selectableItem(_ item: LearningSection.Item) -> some View {
+    private func selectableItem(_ item: LearningSection.Item, verseWidth: CGFloat) -> some View {
         if let number = session.section?.key(for: item) {
             Button {
                 session.startChant(from: number)
             } label: {
-                chantItem(item).contentShape(Rectangle())
+                chantItem(item, verseWidth: verseWidth).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
@@ -1654,60 +1823,39 @@ private struct ChantScreen: View {
         } else if item.kind == "opening" {
             Button {
                 session.startChant(from: nil)
-            } label: { chantItem(item).contentShape(Rectangle()) }
+            } label: { chantItem(item, verseWidth: verseWidth).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .accessibilityHint("Start from the beginning")
         } else {
-            chantItem(item)
+            chantItem(item, verseWidth: verseWidth)
         }
     }
 
-    private func chantItem(_ item: LearningSection.Item) -> some View {
+    private func chantItem(_ item: LearningSection.Item, verseWidth: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             if let number = session.section?.key(for: item) {
                 HStack {
                     Text(item.isSloka ? "శ్లోకం \(number)" : session.label(number))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Palette.accent)
-                    Spacer()
+                    Spacer(minLength: 4)
+                    if let page = session.pageNumber(for: item) {
+                        Text("Page \(page)")
+                            .font(.caption)
+                            .foregroundStyle(Palette.accent)
+                    }
                     if number == session.chantStartNumber {
                         Label("Start", systemImage: "play.circle")
                             .font(.caption.weight(.medium)).foregroundStyle(Palette.accent)
                     }
                 }
             }
-            if item.usesBookLines {
-                if showWordIDs || dynamicTypeSize.isAccessibilitySize {
-                    chantBookRows(
-                        item.displayLines,
-                        size: dynamicTypeSize.isAccessibilitySize
-                            ? chantVerseFont : 22,
-                        wrap: true
-                    )
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        chantBookRows(item.displayLines, size: 34, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 30, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 27, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 25, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 23, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 21, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 19, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 18, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 17, wrap: false)
-                            .fixedSize(horizontal: true, vertical: false)
-                        chantBookRows(item.displayLines, size: 17, wrap: true)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
+            if item.usesBookLines || session.isPassage {
+                let lines = item.usesBookLines ? item.displayLines : item.learnDisplayLines
+                let size = chantFittedFont(for: item, lines: lines, width: verseWidth)
+                // Keep logical printed lines and exact phrase IDs. Wrap only
+                // those that genuinely do not fit at the readable font floor.
+                chantBookRows(lines, size: size, wrap: true)
             } else {
                 ForEach(item.phrases) { phrase in
                     Group {
@@ -1746,12 +1894,18 @@ private struct ChantScreen: View {
         }
     }
 
+    private func chantFittedFont(for item: LearningSection.Item,
+                                 lines: [[LearningSection.Phrase]],
+                                 width: CGFloat) -> CGFloat {
+        if dynamicTypeSize.isAccessibilitySize { return chantVerseFont }
+        if showWordIDs && item.id != "s02-item-01" { return 22 }
+        let base: CGFloat = showWordIDs ? 22 : (item.usesBookLines ? 34 : 26)
+        return fittedBookFont(lines: lines, base: base, width: width,
+                              allowShrink: true, wordPadding: 2, wordSpacing: 2)
+    }
+
     private func isSpeakerLine(_ text: String) -> Bool {
-        let trim = CharacterSet.whitespacesAndNewlines
-            .union(.punctuationCharacters)
-            .union(CharacterSet(charactersIn: "।॥"))
-        return text.trimmingCharacters(in: trim)
-            .hasSuffix("ఉవాచ")
+        isReadingHeading(text)
     }
 
     private func chantBookRows(
@@ -1759,33 +1913,42 @@ private struct ChantScreen: View {
         size: CGFloat,
         wrap: Bool
     ) -> some View {
-        VStack(spacing: 5) {
+        VStack(alignment: .leading, spacing: 5) {
             ForEach(Array(lines.enumerated()), id: \.offset) { entry in
-                let words = BookWord.words(in: entry.element)
-                let heading = isSpeakerLine(
-                    entry.element.compactMap(\.text).joined(separator: " ")
-                )
-
-                Group {
-                    if wrap {
-                        WordFlowLayout(spacing: 2) {
-                            chantBookWords(
-                                words, size: size,
-                                heading: heading, wrap: true
-                            )
-                        }
-                    } else {
-                        HStack(spacing: 2) {
-                            chantBookWords(
-                                words, size: size,
-                                heading: heading, wrap: false
-                            )
-                        }
-                    }
-                }
-                .frame(maxWidth: .infinity)
+                chantLogicalRow(entry.element, size: size, wrap: wrap)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func chantLogicalRow(_ phrases: [LearningSection.Phrase], size: CGFloat, wrap: Bool) -> some View {
+        let heading = isSpeakerLine(phrases.compactMap(\.text).joined(separator: " "))
+        let rows = BookWord.visualRows(in: phrases)
+        if rows.count == 2 {
+            VStack(alignment: .leading, spacing: 2) {
+                chantVisualRow(rows[0], size: size, heading: heading, wrap: wrap)
+                chantVisualRow(rows[1], size: size, heading: heading, wrap: wrap)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            chantVisualRow(rows[0], size: size, heading: heading, wrap: wrap)
+        }
+    }
+
+    private func chantVisualRow(_ words: [BookWord], size: CGFloat, heading: Bool, wrap: Bool) -> some View {
+        Group {
+            if wrap {
+                WordFlowLayout(spacing: 2) {
+                    chantBookWords(words, size: size, heading: heading, wrap: true)
+                }
+            } else {
+                HStack(spacing: 2) {
+                    chantBookWords(words, size: size, heading: heading, wrap: false)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder

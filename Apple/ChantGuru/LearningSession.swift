@@ -59,6 +59,12 @@ final class LearningSession: ObservableObject {
     @Published private(set) var speed: Float = 1.0
     @Published private(set) var selectedWord: WordSelection?
     @Published private(set) var repeatCount = 1
+
+    // Debug review preferences are stored per logical lesson, not page index.
+    // They do not alter source text, acoustic segments, or release defaults.
+    static let reviewFontChoices = [18, 20, 22, 24, 26, 28, 30, 32, 34]
+    private let reviewFontKey = "chantguru.review.learn-font-overrides.v1"
+    @Published private(set) var learnReviewFonts: [String: Int] = [:]
     // nil = beginning of recording, including the opening invocation.
     // Start choice is session-only, independent of saved Learn progress.
     @Published private(set) var chantStartNumber: Int?
@@ -75,6 +81,11 @@ final class LearningSession: ObservableObject {
     private let fileManager = FileManager.default
 
     init() {
+        #if DEBUG
+        if let saved = defaults.dictionary(forKey: reviewFontKey) as? [String: Int] {
+            learnReviewFonts = saved.filter { $0.value == 0 || Self.reviewFontChoices.contains($0.value) }
+        }
+        #endif
         do {
             func resource(_ name: String) throws -> Data {
                 guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
@@ -153,9 +164,22 @@ final class LearningSession: ObservableObject {
     var sectionTitle: String { current?.heading ?? "" }
     var isPassage: Bool { section?.isPassage == true }
     func label(_ number: Int) -> String { section?.label(number) ?? "" }
+    var isLearnPassage: Bool {
+        selectedSloka?.usesBookLines == false || isPassage || selectedSlokaNumber <= 0
+    }
+
+    var learnSelectionTitle: String { isLearnPassage ? "Select passage" : "Select sloka" }
+
+    var learnNavigationTitle: String {
+        if isPassage, let title = section?.title {
+            return title + " · " + String(selectedSlokaNumber)
+        }
+        return label(selectedSlokaNumber)
+    }
+
     func modeTitle(_ mode: LearnMode) -> String {
-        guard isPassage || selectedSlokaNumber <= 0 else { return mode.rawValue }
-        return mode == .whole ? "Full part" : "Phrase by phrase"
+        if mode == .guided { return "Phrase-wise (Pada)" }
+        return isLearnPassage ? "Full passage" : "Full sloka"
     }
     func savedNumber(_ entry: CourseSection) -> Int {
         if let n = defaults.object(forKey: entry.bookmark) as? Int, entry.text.lesson(n) != nil { return n }
@@ -200,6 +224,85 @@ final class LearningSession: ObservableObject {
     var printedNumbers: [Int] { section?.lessonNumbers ?? [] }
     var learningPosition: Int {
         (printedNumbers.firstIndex(of: selectedSlokaNumber) ?? 0) + 1
+    }
+    // Global review page uses the same logical lesson in Learn and Chant Along.
+    func pageNumber(for item: LearningSection.Item) -> Int? {
+        guard let sectionID = current?.id else { return nil }
+        return CourseSection.reviewPage(in: course, sectionID: sectionID, itemID: item.id)
+    }
+    var learnPageNumber: Int? {
+        guard let item = selectedSloka else { return nil }
+        return pageNumber(for: item)
+    }
+    func learnReviewFont(for item: LearningSection.Item) -> Int? {
+        #if DEBUG
+        guard let sectionID = current?.id else { return nil }
+        return learnReviewFonts[sectionID + "/" + item.id]
+        #else
+        return nil
+        #endif
+    }
+    var currentLearnReviewFont: Int? {
+        guard let item = selectedSloka else { return nil }
+        return learnReviewFont(for: item)
+    }
+    // A normal four-pada lesson starts with exactly the same maximum
+    // as manually choosing 34 pt. Only genuinely dense pages start smaller.
+    // The Section 02 compound uses two visual rows for its first line.
+    func recommendedLearnFont(for item: LearningSection.Item) -> Int {
+        let rows = item.learnDisplayLines.count + (item.id == "s02-item-01" ? 1 : 0)
+        switch rows {
+        case 0...4: return 34
+        case 5: return 30
+        case 6: return 26
+        default: return 24
+        }
+    }
+
+    func effectiveLearnReviewFont(for item: LearningSection.Item) -> Int? {
+        #if DEBUG
+        return learnReviewFont(for: item) ?? recommendedLearnFont(for: item)
+        #else
+        return nil
+        #endif
+    }
+
+    var learnReviewFontLabel: String {
+        guard let item = selectedSloka, let points = effectiveLearnReviewFont(for: item),
+              points != 0 else { return "Font Auto" }
+        return "Max \(points) pt"
+    }
+    func setLearnReviewFont(_ points: Int?) {
+        #if DEBUG
+        guard let sectionID = current?.id, let item = selectedSloka else { return }
+        if let points, points != 0, !Self.reviewFontChoices.contains(points) { return }
+        let key = sectionID + "/" + item.id
+        learnReviewFonts[key] = points
+        defaults.set(learnReviewFonts, forKey: reviewFontKey)
+        #endif
+    }
+    var learnReviewFontReport: String {
+        var lines = ["ChantGuru Learn font review", "Default phone maximum: 34 pt (5 rows: 30; 6 rows: 26; 7+: 24). Auto or manual overrides below."]
+        for entry in course {
+            for item in entry.text.lessons {
+                let key = entry.id + "/" + item.id
+                guard let points = learnReviewFonts[key],
+                      let page = CourseSection.reviewPage(in: course, sectionID: entry.id, itemID: item.id) else { continue }
+                let choice = points == 0 ? "Auto" : "Max \(points) pt"
+                lines.append("Page \(page) | \(key) | \(choice)")
+            }
+        }
+        if lines.count == 2 { lines.append("No page-specific overrides.") }
+        return lines.joined(separator: "\n")
+    }
+    var learnNavigationSubtitle: String {
+        guard let page = learnPageNumber else { return learnSelectionTitle }
+        return "\(learnSelectionTitle) · Page \(page)"
+    }
+    var learnNavigationAccessibilityLabel: String {
+        var parts = [learnSelectionTitle, sectionTitle, label(selectedSlokaNumber)]
+        if let page = learnPageNumber { parts.append("Page \(page)") }
+        return parts.joined(separator: ", ")
     }
     var groups: [LearningSection.LearningGroup] { section?.groups ?? [] }
     var courseIndex: Int { course.firstIndex(where: { $0.id == current?.id }) ?? 0 }

@@ -22,15 +22,16 @@ final class CourseTests: XCTestCase {
     func testAllSectionsAndBookmarks() throws {
         let course = try load()
         XCTAssertEqual(course.map { $0.audio.segmentCount }, [89, 17, 49, 13, 36, 36, 36, 40, 40, 40, 40, 40, 40, 40, 33, 35, 40, 31, 27, 20])
-        XCTAssertEqual(course.map { $0.text.lessons.count }, [21, 6, 10, 4, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 8, 9, 10, 6, 5, 5])
+        XCTAssertEqual(course.map { $0.text.lessons.count }, [21, 5, 8, 3, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 8, 9, 10, 6, 5, 5])
         XCTAssertEqual(course.first?.bookmark, "chantguru.section01.last-sloka")
         XCTAssertEqual(Set(course.map(\.bookmark)).count, 20)
         XCTAssertEqual(Set(course.map(\.audioFile)).count, 20)
         XCTAssertEqual(course.last?.audioFile, "teacher-section20.mp3")
         XCTAssertNil(course[0].text.lesson(6))
         XCTAssertEqual(course[3].text.label(0), "Om")
-        XCTAssertEqual(course[3].text.lesson(0)?.phrases.first?.text, "ఓం")
-        XCTAssertEqual(course[3].text.lesson(1)?.firstIndex, 1)
+        XCTAssertNil(course[3].text.lesson(0))
+        XCTAssertEqual(course[3].text.lesson(1)?.phrases.first?.text, "ఓం")
+        XCTAssertEqual(course[3].text.lesson(1)?.firstIndex, 0)
         XCTAssertTrue(course[1].text.slokas.isEmpty && course[2].text.slokas.isEmpty)
         XCTAssertEqual(course[3..<15].flatMap { $0.text.slokas.compactMap(\.printedVerseNumber) }, Array(1...108))
         XCTAssertEqual(course[15..<20].flatMap { $0.text.slokas.compactMap(\.printedVerseNumber) }, Array(1...33))
@@ -38,6 +39,34 @@ final class CourseTests: XCTestCase {
         XCTAssertEqual(course[19].text.label(34), "Kshamapana 1")
         XCTAssertEqual(course[19].text.lesson(35)?.phrases.last?.text, "క్షమస్వ పురుషోత్తమ")
         XCTAssertEqual(course[8].text.item(containing: 8)?.phrases.first?.text, "రామో విరామో విరతో")
+    }
+
+    func testContinuousReviewPageNumbers() throws {
+        let course = try load()
+        let pages = course.flatMap { entry in
+            entry.text.lessons.compactMap { item in
+                CourseSection.reviewPage(in: course, sectionID: entry.id, itemID: item.id)
+            }
+        }
+        XCTAssertEqual(pages, Array(1...177))
+        XCTAssertEqual(CourseSection.reviewPage(in: course, sectionID: "section-02", itemID: "s02-item-01"), 22)
+        XCTAssertEqual(CourseSection.reviewPage(in: course, sectionID: "section-02", itemID: "s02-item-05"), 26)
+        XCTAssertEqual(CourseSection.reviewPage(in: course, sectionID: "section-03", itemID: "s03-item-01"), 27)
+        XCTAssertNil(CourseSection.reviewPage(in: course, sectionID: "section-01", itemID: "opening"))
+        XCTAssertNil(CourseSection.reviewPage(in: course, sectionID: "section-99", itemID: "missing"))
+    }
+
+    func testMantraViniyogaRegrouping() throws {
+        let entry = try load()[1]
+        XCTAssertEqual(entry.text.sectionId, "section-02")
+        XCTAssertEqual(entry.text.lessonNumbers, [1, 2, 3, 4, 5])
+        XCTAssertEqual(entry.text.lessons.map { $0.phrases.count }, [4, 4, 3, 3, 3])
+        XCTAssertEqual(entry.text.lessons.flatMap { $0.phrases.map(\.segmentIndex) }, Array(0...16))
+        for item in entry.text.lessons {
+            let clip = try XCTUnwrap(entry.text.clip(for: item, catalogue: entry.audio))
+            XCTAssertEqual(clip.startMs, entry.audio.segments[item.firstIndex].startMs)
+            XCTAssertEqual(clip.endMs, entry.audio.segments[item.lastIndex].endMs)
+        }
     }
 
     func testPrintedLineGroupsPreserveAudioOrder() throws {

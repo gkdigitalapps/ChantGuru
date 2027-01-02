@@ -20,14 +20,43 @@ public struct LearningSection: Decodable, Sendable {
         /// Book-order visual lines, independent of the original sound intervals.
         /// Speaker headings and repeated ending refrains retain separate rows.
         public var usesBookLines: Bool { isSloka || kind == "kshamapana" }
+        public var learnDisplayLines: [[Phrase]] {
+            let indexes = phrases.map(\.segmentIndex)
+            if id == "s03-item-01", indexes == Array(0...9) {
+                return [Array(phrases[0..<1]),
+                        Array(phrases[1..<4]),
+                        Array(phrases[4..<6]),
+                        Array(phrases[6..<8]),
+                        Array(phrases[8..<10])]
+            }
+            if id == "s03-item-03", indexes == Array(10...19) {
+                return [Array(phrases[0..<2]),
+                        Array(phrases[2..<4]),
+                        Array(phrases[4..<7]),
+                        Array(phrases[7..<10])]
+            }
+            if id == "s03-item-04", indexes == Array(20...28) {
+                return [Array(phrases[0..<1]),
+                        Array(phrases[1..<3]),
+                        Array(phrases[3..<5]),
+                        Array(phrases[5..<7]),
+                        Array(phrases[7..<9])]
+            }
+            // Numbered slokas usually have four padas. Keep extra headings,
+            // invocations, and recorded endings as distinct source lines.
+            return phrases.map { [$0] }
+        }
+
         public var displayLines: [[Phrase]] {
             guard usesBookLines else { return phrases.map { [$0] } }
             if phrases.count == 3, phrases.first?.sourceBlockId == "S16-B02" {
                 // The first pada of Uttara Pithika 1 has no teacher audio.
                 return [Array(phrases.prefix(1)), Array(phrases.dropFirst(1))]
             }
+            let firstText = phrases.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
             let hasHeading = phrases.count > 4 &&
-                (phrases.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("వాచ") ?? false)
+                (firstText?.hasSuffix("వాచ") == true ||
+                 (id == "s04-item-02" && firstText == "ఓం"))
             let start = hasHeading ? 1 : 0
             guard phrases.count >= start + 4 else { return phrases.map { [$0] } }
             var lines: [[Phrase]] = hasHeading ? [Array(phrases.prefix(1))] : []
@@ -198,9 +227,10 @@ public struct LearningSection: Decodable, Sendable {
                     throw CandidateError.invalid("Expected an unnumbered passage")
                 }
             } else if sectionId == "section-04" && index == 0 {
-                guard item.kind == "invocation", item.printedVerseNumber == nil,
-                      item.phrases.count == 1, item.phrases.first?.text == "ఓం" else {
-                    throw CandidateError.invalid("Invalid opening Om")
+                guard item.isSloka, item.printedVerseNumber == 1,
+                      item.phrases.count == 5, item.phrases.first?.text == "ఓం",
+                      item.phrases.first?.segmentIndex == 0 else {
+                    throw CandidateError.invalid("Invalid opening Om and first sloka")
                 }
             } else if sectionId == "section-20", item.kind == "kshamapana" {
                 guard item.printedVerseNumber == nil, item.phrases.count == 4, index == 3 || index == 4 else {
@@ -256,6 +286,20 @@ public struct CourseSection: Identifiable, Sendable {
     public var heading: String { "Section " + number + " · " + text.title }
     public var audioFile: String { "teacher-section" + number + ".mp3" }
     public var bookmark: String { "chantguru.section" + number + ".last-sloka" }
+
+    /// One continuous, one-based review page per visible lesson. The same
+    /// logical page number identifies the passage in either reading mode.
+    public static func reviewPage(in course: [Self], sectionID: String, itemID: String) -> Int? {
+        var offset = 0
+        for section in course {
+            if section.id == sectionID {
+                guard let index = section.text.lessons.firstIndex(where: { $0.id == itemID }) else { return nil }
+                return offset + index + 1
+            }
+            offset += section.text.lessons.count
+        }
+        return nil
+    }
 
     public static func load(firstAudio: Data, firstText: Data, extraAudio: Data, extraText: Data) throws -> [Self] {
         let first = try CandidateSection.decode(firstAudio)
